@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krims Store • Pro Passes, Custom Bot Fleets &amp; KR Packs</title>
+  <meta name="description" content="Official Krims Code Store for Pro Fleet Passes, Enterprise Lifetime Access, and KR Packs — separate from free Krims Rewards.">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <script type="module" src="/src/botid-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(13, 18, 32, 0.82);
+      --border: rgba(0, 242, 255, 0.18);
+      --cyan: #00f2ff;
+      --purple: #8b5cf6;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 242, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(139, 92, 246, 0.08), transparent 40%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 32px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(7, 10, 18, 0.9); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 800; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .nav a:hover, .nav a.active { color: var(--cyan); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 48px 20px 80px; }
+    .hero { text-align: center; margin-bottom: 40px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(0, 242, 255, 0.1); border: 1px solid rgba(0, 242, 255, 0.35);
+      color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: 12px; }
+    .sub { color: var(--muted); max-width: 680px; margin: 0 auto; line-height: 1.65; }
+    .notice {
+      margin: 26px auto 0; max-width: 760px; padding: 14px 18px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a; font-size: 0.9rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; margin-top: 34px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(0, 242, 255, 0.5); }
+    .card.featured { border-color: rgba(245, 158, 11, 0.5); }
+    .tier-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--cyan); font-weight: 700; margin-bottom: 8px; }
+    .card.featured .tier-tag { color: var(--gold); }
+    .card h2 { font-size: 1.35rem; margin-bottom: 8px; }
+    .price { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900; color: #fff; margin: 10px 0 14px; }
+    .price span { font-size: 0.85rem; color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; }
+    ul { list-style: none; margin-bottom: 22px; }
+    li { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 8px; }
+    .btn {
+      width: 100%; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer;
+      font-weight: 700; font-size: 0.95rem; text-align: center; text-decoration: none; display: inline-block;
+      background: linear-gradient(135deg, #00f2ff, #3b82f6); color: #050811;
+    }
+    .btn.secondary { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.14); margin-top: 10px; }
+    footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--cyan); text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand"><img src="/logo.png" alt="Krims Logo"><span>KRIMS STORE</span></a>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/store" class="active">Store</a>
+      <a href="/gift" style="color: #34d399;">🎄 Gift Store</a>
+      <a href="/rewards">Free Rewards</a>
+      <a href="/custombot">Custom Bot</a>
+      <a href="/wiki">Wiki</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="badge">OFFICIAL KRIMS STORE // SEPARATE FROM FREE REWARDS</div>
+      <h1>Upgrade Your Discord Fleet</h1>
+      <p class="sub">
+        Direct paid passes &amp; KR packs to support <strong>krims-code.net</strong> hosting and cloud shards.
+        Want to earn perks 100% free instead? Visit the <a href="/rewards" style="color: #00f2ff;">Krims Rewards Hub</a>.
+      </p>
+      <div class="notice" id="store-status-banner">
+        💳 <strong>Checkout Gateway Pending Activation:</strong> INR payout checkout (Razorpay / Paddle) is being linked. Passes remain redeemable free with KR points in <a href="/rewards" style="color:#00f2ff;">Rewards</a>!
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="tier-tag">7-DAY SPRINT</div>
+          <h2>👑 Premium Sprint Pass</h2>
+          <div class="price">$1.99 <span>/ 7 days</span></div>
+          <ul>
+            <li>✅ Priority Neural Compute</li>
+            <li>✅ 3.0x Server XP Multiplier</li>
+            <li>✅ Unlimited Level Role Milestones</li>
+          </ul>
+        </div>
+        <div>
+          <button class="btn" onclick="handleStoreBuy('premium_7d', 'Premium Sprint Pass ($1.99)')">Buy Now — $1.99</button>
+          <a class="btn secondary" href="/gift?item=premium_7d">🎄 Gift to a Friend</a>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div>
+          <div class="tier-tag">MOST POPULAR</div>
+          <h2>⚡ Pro Fleet Pass</h2>
+          <div class="price">$4.99 <span>/ 30 days</span></div>
+          <ul>
+            <li>✅ Up to 5 Custom Branded Bots</li>
+            <li>✅ 3.0x XP &amp; 25 Role Milestones</li>
+            <li>✅ Dedicated Cloud Shards</li>
+          </ul>
+        </div>
+        <div>
+          <button class="btn" onclick="handleStoreBuy('pro_30d', 'Pro Fleet Pass ($4.99)')">Buy Now — $4.99</button>
+          <a class="btn secondary" href="/gift?item=pro_30d">🎄 Gift to a Friend</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tier-tag">LIFETIME ACCESS</div>
+          <h2>💎 Enterprise Lifetime</h2>
+          <div class="price">$14.99 <span>/ one-time</span></div>
+          <ul>
+            <li>✅ Unlimited Custom Bot Fleet</li>
+            <li>✅ Full White-Labeling</li>
+            <li>✅ Priority Founder Support</li>
+          </ul>
+        </div>
+        <div>
+          <button class="btn" onclick="handleStoreBuy('enterprise_life', 'Enterprise Lifetime Pass ($14.99)')">Buy Now — $14.99</button>
+          <a class="btn secondary" href="/gift?item=enterprise_life">🎄 Gift to a Friend</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tier-tag">KR BUNDLE</div>
+          <h2>🪙 8,000 KR Pack</h2>
+          <div class="price">$4.99 <span>/ instant</span></div>
+          <ul>
+            <li>✅ 8,000 Krims Rewards (KR)</li>
+            <li>✅ Redeemable across any pass</li>
+            <li>✅ Works with Custom Bot modules</li>
+          </ul>
+        </div>
+        <div>
+          <button class="btn" onclick="handleStoreBuy('kr_8000', '8,000 KR Pack ($4.99)')">Buy Now — $4.99</button>
+          <a class="btn secondary" href="/gift?item=kr_8000">🎄 Gift to a Friend</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tier-tag">MEGA KR BUNDLE</div>
+          <h2>💰 25,000 KR Pack</h2>
+          <div class="price">$14.99 <span>/ instant</span></div>
+          <ul>
+            <li>✅ 25,000 Krims Rewards (KR)</li>
+            <li>✅ Enough for Lifetime Pass unlock</li>
+            <li>✅ Instant Discord Vault delivery</li>
+          </ul>
+        </div>
+        <div>
+          <button class="btn" onclick="handleStoreBuy('kr_25000', '25,000 KR Pack ($14.99)')">Buy Now — $14.99</button>
+          <a class="btn secondary" href="/gift?item=kr_25000">🎄 Gift to a Friend</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="/">Overview</a>
+    <a href="/rewards">Free Rewards</a>
+    <a href="/gift">Christmas Gift Store</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+  </footer>
+
+  <script>
+    function handleStoreBuy(itemKey, label) {
+      alert('💳 ' + label + '\\n\\nPaid checkout (Razorpay / Paddle INR payouts) is currently being finalized. You can unlock passes for free using KR points in /rewards, or join our Discord Support Server for early access!');
+    }
+  </script>
+</body>
+</html>
