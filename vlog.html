@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devlog #1: How I Built a 100% Free Discord Bot Platform — Krims Code AI</title>
+  <meta name="description" content="Inside the engineering of Krims Code AI: Why we built an autonomous multi-bot platform, dedicated ~18ms cloud shards, and a 100% free custom bot engine.">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #070a12;
+      --bg-card: rgba(13, 18, 30, 0.75);
+      --bg-card-hover: rgba(18, 26, 44, 0.85);
+      --cyan: #00f2ff;
+      --purple: #8a2be2;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-cyan: rgba(0, 242, 255, 0.35);
+      --border-purple: rgba(138, 43, 226, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Orbitron', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(0, 242, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(138, 43, 226, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+    }
+    .ambient-cyan { top: -100px; left: -100px; background: var(--cyan); }
+    .ambient-purple { bottom: -150px; right: -150px; background: var(--purple); }
+
+    .top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 10, 18, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo-stroke {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--cyan);
+      background: rgba(0, 242, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(0, 242, 255, 0.25);
+    }
+    .brand-logo-stroke img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .nav-link.active {
+      color: var(--cyan);
+      background: rgba(0, 242, 255, 0.1);
+      border: 1px solid rgba(0, 242, 255, 0.3);
+    }
+
+    .main-container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+    }
+
+    .vlog-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 242, 255, 0.1);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      margin-bottom: 1.25rem;
+    }
+
+    .vlog-title {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 30%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .vlog-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .video-hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-cyan);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 0 35px rgba(0, 242, 255, 0.12);
+    }
+
+    .video-aspect {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .video-aspect iframe, .video-aspect video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    .content-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .content-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .content-card p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+
+    .code-pill {
+      font-family: var(--font-mono);
+      background: rgba(0, 242, 255, 0.12);
+      color: var(--cyan);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(0, 242, 255, 0.15) 0%, rgba(138, 43, 226, 0.15) 100%);
+      border: 1.5px solid var(--cyan);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cyan);
+      color: #000;
+      font-weight: 800;
+      font-family: var(--font-display);
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 12px;
+      margin-top: 1.25rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0, 242, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="ambient-glow ambient-cyan"></div>
+  <div class="ambient-glow ambient-purple"></div>
+
+  <nav class="top-navbar">
+    <a href="/" class="brand-group">
+      <div class="brand-logo-stroke"><img src="/logo.png" alt="Krims Logo"></div>
+      <span class="brand-title">KRIMS CODE</span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Dashboard</a>
+      <a href="/custombot" class="nav-link">Custom Bot</a>
+      <a href="/wiki" class="nav-link">Wiki</a>
+      <a href="/updates" class="nav-link">Updates</a>
+      <a href="/vlog" class="nav-link active">Devlog</a>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <div class="vlog-badge">⚡ OFFICIAL DEVLOG • EPISODE 01</div>
+    <h1 class="vlog-title">How I Built a 100% Free Discord Bot Platform</h1>
+    <div class="vlog-meta">
+      <span>By <strong>Krylo 亗</strong> (Krims Code Studio)</span>
+      <span>•</span>
+      <span>November 2026</span>
+      <span>•</span>
+      <span>96-Second Showcase</span>
+    </div>
+
+    <div class="video-hero-card">
+      <div class="video-aspect">
+        <iframe 
+          src="https://www.youtube-nocookie.com/embed/I8ZxVyL4XSI?rel=0&modestbranding=1" 
+          title="I Replaced a $25/Mo Discord Bot with My Own Free Cloud AI! (Why I Built Krims Code • Devlog #1)" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          allowfullscreen
+          style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>🚀 Chapter 1: The Problem with Modern Bot Platforms</h2>
+      <p>
+        Running an active Discord server is hard enough. But when you look at commercial bot hosting platforms today, the story is always the same: they offer an attractive "free tier", and the moment your community hosts a big giveaway or event, your bot is throttled on shared server pods crammed with 1,000 to 2,000 bots.
+      </p>
+      <p>
+        Then comes the paywall: a recurring <span class="code-pill">$15.00 to $25.00/month</span> credit card subscription just to get "priority hosting" and prevent timeout crashes. We built <strong>Krims Code AI</strong> to prove that community-first infrastructure can be autonomous, lightning-fast, and completely free.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h2>🧠 Chapter 2: The 30-Second BYOT Spawner</h2>
+      <p>
+        Instead of running a generic copy-pasted bot, the Krims Code Custom Bot Personalizer lets server owners bring their own token directly from the official Discord Developer Portal.
+      </p>
+      <p>
+        In four simple steps (Create Application &rarr; Copy Bot Token &rarr; Enable Privileged Gateway Intents &rarr; Click Deploy), your bot launches on <strong>dedicated cloud compute shards</strong> with sub-second execution (~18ms latency) under your own server's name, avatar, and persona.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h2>🛡️ Chapter 3: Out-of-the-Box Powerhouse Modules</h2>
+      <p>
+        Every spawned custom bot comes fully loaded on day one:
+      </p>
+      <p>
+        &bull; <strong>Autonomous AutoMod Defense:</strong> Instant quarantine of raid bots, token scrapers, and malicious invite floods.<br>
+        &bull; <strong>Voice & Chat XP Leveling:</strong> High-resolution customizable rank cards and auto-role rewards.<br>
+        &bull; <strong>Neural Conversational AI:</strong> Multi-turn persistent memory powered by the Krims Multi-Brain neural inference pipeline.
+      </p>
+    </div>
+
+    <div class="content-card" style="border: 1px solid rgba(0, 255, 210, 0.35); background: rgba(8, 24, 30, 0.75);">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+        <h2 style="margin:0; color:#00ffd2;">🏰 Chapter 4: Official Acquisition — KryloSMP Minecraft Network</h2>
+        <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; background:rgba(0,255,210,0.15); border:1px solid rgba(0,255,210,0.4); border-radius:20px; font-size:0.8rem; color:#00ffd2; font-weight:700;">
+          <span style="width:8px; height:8px; border-radius:50%; background:#00ffd2; box-shadow:0 0 8px #00ffd2;"></span>
+          ONLINE • 20.0 TPS
+        </span>
+      </div>
+      <p>
+        We are thrilled to announce that <strong>KryloSMP</strong> is now officially bought and acquired by <strong>Krims Code</strong>! All server hardware and infrastructure have been merged into Krims Dedicated Cloud nodes for zero tick-rate lag, deep in-game Discord AI integration, and cross-system Krims Rewards (KR).
+      </p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-top:16px;">
+        <div style="background:rgba(0,0,0,0.4); padding:16px 20px; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; letter-spacing:0.05em; margin-bottom:6px;">☕ Java Edition (PC / Mac)</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <code style="font-size:0.95rem; color:#f59e0b; font-weight:700;">🔒 IP Classified • Drops at Launch</code>
+            <span style="background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.4); color:#f59e0b; border-radius:6px; padding:4px 10px; font-size:0.75rem; font-weight:700;">COMING SOON</span>
+          </div>
+        </div>
+        <div style="background:rgba(0,0,0,0.4); padding:16px 20px; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; letter-spacing:0.05em; margin-bottom:6px;">📱 Bedrock Edition (PE / Console / Windows)</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <code style="font-size:0.95rem; color:#f59e0b; font-weight:700;">🔒 Port Classified • Drops at Launch</code>
+            <span style="background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.4); color:#f59e0b; border-radius:6px; padding:4px 10px; font-size:0.75rem; font-weight:700;">COMING SOON</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <a href="https://discord.gg/kRX4DPhAT4" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; padding:10px 18px; background:#5865F2; color:#fff; border-radius:8px; text-decoration:none; font-weight:700; font-size:0.9rem;">
+          🎮 Join Discord for Whitelist &amp; Launch Ping &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem; color:#fff;">Claim Your 100% Free Custom Bot</h3>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+        We are celebrating our public launch by reserving the first 100 founder slots for free forever. Over 90 slots have already been claimed!
+      </p>
+      <a href="/custombot" class="cta-btn">DEPLOY AT KRIMS-CODE.NET &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>
