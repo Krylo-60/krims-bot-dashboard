@@ -560,6 +560,12 @@ function applySignedInUI(userData) {
   if (rankSimAvatar) rankSimAvatar.src = avatarUrl;
   if (rankSimUser) rankSimUser.innerText = displayName;
   if (rankSimDiscrim) rankSimDiscrim.innerText = userData.username ? `@${userData.username}` : '';
+  const rankMockImg = document.getElementById('rank-avatar-mock-img');
+  const rankMockUser = document.getElementById('rank-user-mock');
+  const rankMockTag = document.getElementById('rank-tag-mock');
+  if (rankMockImg) rankMockImg.src = avatarUrl;
+  if (rankMockUser) rankMockUser.innerText = displayName;
+  if (rankMockTag) rankMockTag.innerText = userData.username ? `@${userData.username}` : '';
   if (profileEl) {
     profileEl.style.display = 'flex';
     profileEl.style.cursor = 'pointer';
