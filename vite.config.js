@@ -15,6 +15,7 @@ export default defineConfig({
         rewards: resolve(__dirname, 'rewards.html'),
         store: resolve(__dirname, 'store.html'),
         gift: resolve(__dirname, 'gift.html'),
+        pricing: resolve(__dirname, 'pricing.html'),
         updates: resolve(__dirname, 'updates.html'),
         joindiscord: resolve(__dirname, 'joindiscord.html'),
         vlog: resolve(__dirname, 'vlog.html'),
