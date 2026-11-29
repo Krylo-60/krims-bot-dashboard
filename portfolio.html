@@ -63,6 +63,13 @@
     .card {
       background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(255,255,255,0.08);
       border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+      text-decoration: none; color: inherit; transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(0, 242, 255, 0.45); transform: translateY(-2px);
+    }
+    .card-link {
+      margin-top: auto; padding-top: 8px; font-size: 0.82rem; font-weight: 600; color: #00f2ff;
     }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .card h3 { font-size: 1.05rem; color: #f8fafc; }
@@ -107,46 +114,56 @@
 
     <h2>🚀 10 Completed Projects</h2>
     <section class="grid">
-      <div class="card">
+      <a class="card" href="https://github.com/Krylo-60/krims-discord-bot" target="_blank" rel="noopener">
         <div class="card-top"><h3>1. Krims Code AI Discord Bot</h3><span class="tag">Discord.js / AI</span></div>
         <p>Multi-purpose Discord bot with 90+ global slash commands, Gemini AI, leveling, economy, giveaways, and moderation.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">View Source on GitHub ↗</span>
+      </a>
+      <a class="card" href="https://www.krims-code.net" target="_blank" rel="noopener">
         <div class="card-top"><h3>2. Krims Live Web Dashboard</h3><span class="tag">Vite / Vercel</span></div>
         <p>Full-stack control panel at krims-code.net for server config, automod, welcome cards, rewards, and live telemetry.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">Open krims-code.net ↗</span>
+      </a>
+      <a class="card" href="https://www.krims-code.net/custombot" target="_blank" rel="noopener">
         <div class="card-top"><h3>3. Multi-Bot Fleet Spawner</h3><span class="tag">Cloud Infrastructure</span></div>
         <p>Automated custom Discord bot spawner allowing server owners to deploy and manage dedicated bots 24/7.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">Open Custom Bot Portal ↗</span>
+      </a>
+      <a class="card" href="https://www.krims-code.net/wiki" target="_blank" rel="noopener">
         <div class="card-top"><h3>4. Anti-Nuke &amp; Security Suite</h3><span class="tag">Server Security</span></div>
         <p>Real-time anti-raid, anti-link, anti-nuke protection, 1-click verification panels, and server backup snapshots.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">Read Documentation ↗</span>
+      </a>
+      <a class="card" href="https://discord.gg/u2bpcHe3eC" target="_blank" rel="noopener">
         <div class="card-top"><h3>5. Universal App Form &amp; Tickets</h3><span class="tag">Automation</span></div>
         <p>Custom modal-based staff application builder and ticket dispatch system with automated role grants.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">Test Live in Support HQ ↗</span>
+      </a>
+      <a class="card" href="https://t.me/krimscodebot" target="_blank" rel="noopener">
         <div class="card-top"><h3>6. Telegram Sync Bot</h3><span class="tag">grammY / SQLite</span></div>
         <p>Cross-platform Telegram companion bot synced with Discord KR wallets, AI chat, trivia, slots, and reminders.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">Open @krimscodebot ↗</span>
+      </a>
+      <a class="card" href="https://www.krims-code.net/rewards" target="_blank" rel="noopener">
         <div class="card-top"><h3>7. Top.gg Webhook &amp; Vote Engine</h3><span class="tag">HMAC-SHA256 / API</span></div>
         <p>Dual-secret Top.gg v2 webhook verification, streak multipliers, weekend boosts, and automated vote logging.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">Open Rewards Vault ↗</span>
+      </a>
+      <a class="card" href="https://www.krims-code.net" target="_blank" rel="noopener">
         <div class="card-top"><h3>8. Welcome Guide &amp; Role Picker</h3><span class="tag">Onboarding UI</span></div>
         <p>Interactive rules agreement ("I Agree") gate and self-assignable role button panels for Discord communities.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">Open Onboarding Builder ↗</span>
+      </a>
+      <a class="card" href="https://www.krims-code.net/fonts/KrimsDisplay.ttf" target="_blank" rel="noopener">
         <div class="card-top"><h3>9. KrimsDisplay.ttf &amp; Font Studio</h3><span class="tag">Typography / OpenType</span></div>
         <p>Custom-built geometric TrueType font file (78 glyphs) plus UTF-8 Unicode channel-name formatter.</p>
-      </div>
-      <div class="card">
+        <span class="card-link">Download KrimsDisplay.ttf ↗</span>
+      </a>
+      <a class="card" href="https://www.krims-code.net/store" target="_blank" rel="noopener">
         <div class="card-top"><h3>10. KryloSMP Network Systems</h3><span class="tag">Minecraft / Web</span></div>
         <p>Cross-platform Discord-to-Minecraft economy, clan applications, rank store integration, and live player tools.</p>
-      </div>
+        <span class="card-link">Open Krims Store ↗</span>
+      </a>
     </section>
 
     <h2>⭐ Verified Reviews &amp; Vouches</h2>
