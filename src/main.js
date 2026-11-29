@@ -2833,3 +2833,62 @@ function initCustomBotPersonalizer() {
   }
 }
 
+// Welcome Guide, Rules ("I Agree") & Role Picker Builder
+(() => {
+  const guideInput = document.getElementById('wg-guide-input');
+  const rulesInput = document.getElementById('wg-rules-input');
+  const rolesInput = document.getElementById('wg-roles-input');
+  const guidePrev = document.getElementById('wg-preview-guide');
+  const rulesPrev = document.getElementById('wg-preview-rules');
+  const rolesPrev = document.getElementById('wg-preview-roles');
+  const copyWgBtn = document.getElementById('btn-copy-wg-cmd');
+  const copyRolesBtn = document.getElementById('btn-copy-roles-cmd');
+  if (!guideInput || !rulesInput || !rolesInput) return;
+
+  const renderWgPreview = () => {
+    if (guidePrev) {
+      guidePrev.textContent = guideInput.value.trim() || 'Welcome! Read the rules below, click I Agree, and pick your roles to unlock the server.';
+    }
+    if (rulesPrev) {
+      const lines = (rulesInput.value.trim() || 'Be respectful to everyone\nNo spam, scams, or self-promo\nKeep chats SFW and follow Discord ToS')
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+      rulesPrev.textContent = lines.map((l, i) => `${i + 1}. ${l}`).join('\n');
+    }
+    if (rolesPrev) {
+      const roleNames = (rolesInput.value || '')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .slice(0, 5);
+      rolesPrev.innerHTML = '';
+      roleNames.forEach((name) => {
+        const chip = document.createElement('span');
+        chip.textContent = name;
+        chip.style.cssText = 'background:rgba(148,163,184,0.2); border:1px solid rgba(148,163,184,0.35); color:#f8fafc; font-size:0.8rem; font-weight:600; padding:0.32rem 0.7rem; border-radius:6px;';
+        rolesPrev.appendChild(chip);
+      });
+    }
+  };
+
+  [guideInput, rulesInput, rolesInput].forEach(el => el.addEventListener('input', renderWgPreview));
+  renderWgPreview();
+
+  copyWgBtn?.addEventListener('click', async () => {
+    const g = guideInput.value.trim();
+    const r = rulesInput.value.split('\n').map(s => s.trim()).filter(Boolean).join(' | ');
+    let cmd = '/verifypanel welcomeguide';
+    if (r) cmd += ` rules:${r}`;
+    if (g) cmd += ` guide:${g}`;
+    await navigator.clipboard?.writeText(cmd).catch(() => {});
+    if (typeof showToast === 'function') showToast('📋 Copied /verifypanel welcomeguide command!', 'success');
+  });
+
+  copyRolesBtn?.addEventListener('click', async () => {
+    const cmd = '/verifypanel roles';
+    await navigator.clipboard?.writeText(cmd).catch(() => {});
+    if (typeof showToast === 'function') showToast('🎭 Copied /verifypanel roles command!', 'success');
+  });
+})();
+
