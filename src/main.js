@@ -2918,7 +2918,17 @@ function initCustomBotPersonalizer() {
     n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'
   };
 
+  const toKrimsSignature = (s) =>
+    [...s].map((c) => {
+      const code = c.codePointAt(0);
+      if (code >= 65 && code <= 90) return String.fromCodePoint(0x1D5D4 + (code - 65)); // Bold Sans Capital
+      if (code >= 97 && code <= 122) return SMALL_CAPS[c] || c; // Small Caps Lowercase
+      if (code >= 48 && code <= 57) return String.fromCodePoint(0x1D7EC + (code - 48)); // Bold Sans Digit
+      return c;
+    }).join('');
+
   const STYLES = [
+    { id: 'signature', label: 'Krims Signature (UTF-8)', fn: toKrimsSignature },
     { id: 'sans', label: 'Krims Sans (HQ Channels)', fn: (s) => mapRange(s, 0x1D5A0, 0x1D5BA, 0x1D7E2) },
     { id: 'bold', label: 'Krims Bold Sans', fn: (s) => mapRange(s, 0x1D5D4, 0x1D5EE, 0x1D7EC) },
     { id: 'italic', label: 'Krims Sans Italic', fn: (s) => mapRange(s, 0x1D608, 0x1D622) },
