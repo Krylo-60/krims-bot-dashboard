@@ -6,12 +6,12 @@
 
 [![Cloud Deployment](https://img.shields.io/badge/Hosted%20on-Krims%20Cloud-00f2ff?style=for-the-badge)](https://krims-code.net)
 [![Vite](https://img.shields.io/badge/Built%20with-Vite%208-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
-[![Discord](https://img.shields.io/badge/Discord-Bot%20Fleet-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/sYaVJtXgQb)
-[![Top.gg](https://img.shields.io/badge/Top.gg-Verified%20Listing-FF3366?style=for-the-badge&logo=discord)](https://top.gg/discord/servers/899749083532460032)
+[![Discord](https://img.shields.io/badge/Discord-Bot%20Fleet-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/u2bpcHe3eC)
+[![Top.gg](https://img.shields.io/badge/Top.gg-Verified%20Listing-FF3366?style=for-the-badge&logo=discord)](https://top.gg/servers/1561174283294609479)
 [![DiscordBotList](https://img.shields.io/badge/DiscordBotList-Krims%20Code%20AI-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discordbotlist.com/bots/krims-code-ai)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary%20All%20Rights%20Reserved-00f2ff?style=for-the-badge)](./LICENSE)
 
-[**🌐 Live Dashboard**](https://krims-code.net) • [**🤖 Discord Bot**](https://github.com/Krylo-60/krims-discord-bot) • [**🗳️ DiscordBotList**](https://discordbotlist.com/bots/krims-code-ai) • [**💎 Krims Rewards Hub**](https://krims-code.net/rewards) • [**🤖 Custom Bot Portal**](https://krims-code.net/custombot) • [**📖 Documentation & Wiki**](https://krims-code.net/wiki) • [**💬 Discord Support**](https://discord.gg/sYaVJtXgQb)
+[**🌐 Live Dashboard**](https://www.krims-code.net) • [**💼 Developer Portfolio**](https://www.krims-code.net/portfolio) • [**🤖 Discord Bot**](https://github.com/Krylo-60/krims-discord-bot) • [**💎 Krims Rewards Hub**](https://www.krims-code.net/rewards) • [**🤖 Custom Bot Portal**](https://www.krims-code.net/custombot) • [**📖 Documentation & Wiki**](https://www.krims-code.net/wiki) • [**💬 Discord Support**](https://discord.gg/u2bpcHe3eC)
 
 ---
 
@@ -46,8 +46,14 @@
 * Dedicated token authentication and isolated server configurations.
 
 ### 4. 📖 Official Wiki & Command Matrix (`/wiki`)
-* Searchable encyclopedia covering all **91 Curated Slash Commands**.
+* Searchable encyclopedia covering **90 Global + 14 HQ Slash Commands**.
 * Category filtering for Moderation, Economy, KSMP Bedrock/Java Sync, AI Systems, and Voice Lounges.
+
+### 5. 🔤 Krims Font Studio & `KrimsDisplay.ttf`
+* Custom geometric cyber-tech display font (`public/fonts/KrimsDisplay.ttf`) plus a live UTF-8 Unicode channel/role font studio.
+
+### 6. 💼 Developer Portfolio (`/portfolio`)
+* Public showcase of 10+ completed production projects across Discord bots, cloud hosting, Telegram sync, and web dashboards.
 
 ---
 
