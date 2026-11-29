@@ -608,7 +608,7 @@ async function syncLandingAuthState() {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     if (userRes.status === 401) {
-      logout();
+      showSessionExpiredModal('Your Discord session expired. Please sign in again to continue.');
       return;
     }
     if (userRes.ok) {
@@ -707,7 +707,7 @@ async function loadDiscordData(token) {
     });
     
     if (userRes.status === 401) {
-      logout();
+      showSessionExpiredModal('Your Discord session expired. Please sign in again to continue.');
       return;
     }
 
@@ -2678,6 +2678,66 @@ function logout() {
   showToast('Logged out successfully.');
 }
 window.logout = logout;
+
+// ==========================================
+// PROFESSIONAL SESSION IDLE / EXPIRY GUARD
+// ==========================================
+const SESSION_IDLE_LIMIT_MS = 60 * 60 * 1000; // 60 minutes idle timeout
+let lastActivityTs = Date.now();
+let sessionExpiredShown = false;
+
+function showSessionExpiredModal(reason = 'Your dashboard session timed out due to inactivity.') {
+  if (sessionExpiredShown) return;
+  sessionExpiredShown = true;
+
+  localStorage.removeItem('discord_access_token');
+  localStorage.removeItem('krims_discord_user');
+
+  const existing = document.getElementById('krims-session-expired-modal');
+  if (existing) {
+    existing.style.display = 'flex';
+    return;
+  }
+
+  const overlay = document.createElement('div');
+  overlay.id = 'krims-session-expired-modal';
+  overlay.style.cssText =
+    'position:fixed;inset:0;z-index:99999;background:rgba(5,8,17,0.86);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;';
+  overlay.innerHTML = `
+    <div style="max-width:440px;width:100%;background:#0d1220;border:1px solid rgba(0,242,255,0.35);border-radius:16px;padding:28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <div style="font-size:2rem;margin-bottom:10px;">🔒</div>
+      <h3 style="color:#fff;font-size:1.25rem;font-weight:800;margin-bottom:8px;">Session Timed Out</h3>
+      <p style="color:#94a3b8;font-size:0.92rem;line-height:1.55;margin-bottom:22px;">${reason}</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="session-relogin-btn" style="padding:10px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:700;background:linear-gradient(135deg,#00f2ff,#3b82f6);color:#050811;">Reconnect Discord</button>
+        <button id="session-home-btn" style="padding:10px 18px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);cursor:pointer;font-weight:700;background:rgba(255,255,255,0.06);color:#fff;">Return Home</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  document.getElementById('session-relogin-btn')?.addEventListener('click', () => {
+    overlay.remove();
+    sessionExpiredShown = false;
+    loginWithDiscord();
+  });
+  document.getElementById('session-home-btn')?.addEventListener('click', () => {
+    overlay.remove();
+    sessionExpiredShown = false;
+    logout();
+  });
+}
+
+['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach((evt) => {
+  window.addEventListener(evt, () => { lastActivityTs = Date.now(); }, { passive: true });
+});
+
+setInterval(() => {
+  if (!document.body.classList.contains('in-dashboard')) return;
+  if (Date.now() - lastActivityTs >= SESSION_IDLE_LIMIT_MS) {
+    showSessionExpiredModal('You have been inactive for 60 minutes. Please reconnect your Discord account to continue.');
+  }
+}, 60 * 1000);
 
 // ==========================================
 // CUSTOM BOT PERSONALIZER (BYOT & MADE BY US)
