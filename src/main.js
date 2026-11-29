@@ -2892,3 +2892,90 @@ function initCustomBotPersonalizer() {
   });
 })();
 
+// Krims Font Studio (Unicode + KrimsDisplay.ttf live preview)
+(() => {
+  const textInput = document.getElementById('fs-text-input');
+  const emojiInput = document.getElementById('fs-emoji-input');
+  const titleCaseChk = document.getElementById('fs-titlecase');
+  const grid = document.getElementById('fs-outputs-grid');
+  const ttfPreview = document.getElementById('fs-ttf-preview');
+  if (!textInput || !grid) return;
+
+  const mapRange = (str, upperBase, lowerBase, digitBase = null) => {
+    let out = '';
+    for (const ch of str) {
+      const c = ch.codePointAt(0);
+      if (c >= 65 && c <= 90) out += String.fromCodePoint(upperBase + (c - 65));
+      else if (c >= 97 && c <= 122) out += String.fromCodePoint(lowerBase + (c - 97));
+      else if (digitBase !== null && c >= 48 && c <= 57) out += String.fromCodePoint(digitBase + (c - 48));
+      else out += ch;
+    }
+    return out;
+  };
+
+  const SMALL_CAPS = {
+    a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ғ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',
+    n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'
+  };
+
+  const STYLES = [
+    { id: 'sans', label: 'Krims Sans (HQ Channels)', fn: (s) => mapRange(s, 0x1D5A0, 0x1D5BA, 0x1D7E2) },
+    { id: 'bold', label: 'Krims Bold Sans', fn: (s) => mapRange(s, 0x1D5D4, 0x1D5EE, 0x1D7EC) },
+    { id: 'italic', label: 'Krims Sans Italic', fn: (s) => mapRange(s, 0x1D608, 0x1D622) },
+    { id: 'mono', label: 'Krims Monospace', fn: (s) => mapRange(s, 0x1D670, 0x1D68A, 0x1D7F6) },
+    { id: 'smallcaps', label: 'Krims Small Caps', fn: (s) => [...s].map(c => SMALL_CAPS[c.toLowerCase()] && c === c.toLowerCase() ? SMALL_CAPS[c] : c).join('') },
+    { id: 'script', label: 'Krims Script', fn: (s) => mapRange(s, 0x1D4D0, 0x1D4EA) },
+    { id: 'double', label: 'Krims Double-Struck', fn: (s) => mapRange(s, 0x1D538, 0x1D552, 0x1D7D8) },
+    { id: 'fullwidth', label: 'Krims Cyber Wide', fn: (s) => mapRange(s, 0xFF21, 0xFF41, 0xFF10) },
+  ];
+
+  const applyTitleCase = (str) => str.replace(/(^|[\s\-_])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+
+  const render = () => {
+    const raw = textInput.value || 'krims-code';
+    const base = titleCaseChk?.checked ? applyTitleCase(raw) : raw;
+    const emoji = emojiInput?.value?.trim() || '';
+    const prefix = emoji ? `${emoji}・` : '';
+
+    if (ttfPreview) {
+      ttfPreview.textContent = (raw || 'KRIMS CODE STUDIO').toUpperCase();
+    }
+
+    grid.innerHTML = '';
+    STYLES.forEach((st) => {
+      const formatted = `${prefix}${st.fn(base)}`;
+      const card = document.createElement('div');
+      card.style.cssText = 'background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:center; justify-content:space-between; gap:0.65rem;';
+
+      const left = document.createElement('div');
+      left.style.minWidth = '0';
+      const lbl = document.createElement('div');
+      lbl.textContent = st.label;
+      lbl.style.cssText = 'font-size:0.74rem; color:#94a3b8; margin-bottom:0.2rem;';
+      const val = document.createElement('div');
+      val.textContent = formatted;
+      val.style.cssText = 'font-size:0.98rem; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;';
+      left.appendChild(lbl);
+      left.appendChild(val);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.className = 'btn btn-secondary';
+      btn.style.cssText = 'padding:0.35rem 0.7rem; font-size:0.78rem; flex-shrink:0;';
+      btn.addEventListener('click', async () => {
+        await navigator.clipboard?.writeText(formatted).catch(() => {});
+        if (typeof showToast === 'function') showToast(`📋 Copied: ${formatted}`, 'success');
+      });
+
+      card.appendChild(left);
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  };
+
+  [textInput, emojiInput].forEach(el => el?.addEventListener('input', render));
+  titleCaseChk?.addEventListener('change', render);
+  render();
+})();
+

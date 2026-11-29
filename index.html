@@ -1680,6 +1680,46 @@
                   </div>
                 </div>
               </div>
+
+              <!-- Krims Font Studio & Custom KrimsDisplay.ttf -->
+              <div class="card module-box" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <span class="card-icon">🔤</span>
+                    <div>
+                      <h3>Krims Font Studio &amp; Custom Font (<code>KrimsDisplay.ttf</code>)</h3>
+                      <p>Style Discord channel names, roles, and bios with 1-click Unicode fonts, or preview &amp; download our custom <strong>Krims Display</strong> font.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; margin-bottom:1rem;">
+                  <div>
+                    <label for="fs-text-input" class="setting-title" style="display:block; margin-bottom:0.35rem;">Text / Channel Name</label>
+                    <input type="text" id="fs-text-input" class="form-input" value="general-chat" placeholder="e.g. general-chat or Krims Code">
+                  </div>
+                  <div>
+                    <label for="fs-emoji-input" class="setting-title" style="display:block; margin-bottom:0.35rem;">Optional Emoji Prefix</label>
+                    <input type="text" id="fs-emoji-input" class="form-input" value="💬" placeholder="e.g. 💬 or ⚡">
+                  </div>
+                  <div style="display:flex; align-items:flex-end; padding-bottom:0.45rem;">
+                    <label style="display:flex; align-items:center; gap:0.55rem; cursor:pointer; color:#e2e8f0; font-size:0.9rem;">
+                      <input type="checkbox" id="fs-titlecase" checked>
+                      <span>Capitalize First Letter of Words</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="fs-outputs-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:0.75rem; margin-bottom:1.1rem;"></div>
+
+                <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(0,242,255,0.28); border-radius:12px; padding:1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+                  <div>
+                    <div style="font-size:0.75rem; color:#00f2ff; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.35rem;">Custom TrueType Font Preview • KrimsDisplay.ttf</div>
+                    <div id="fs-ttf-preview" style="font-family: var(--font-krims); font-size:1.55rem; letter-spacing:0.06em; color:#ffffff;">KRIMS CODE STUDIO</div>
+                  </div>
+                  <a href="/fonts/KrimsDisplay.ttf" download="KrimsDisplay.ttf" class="btn btn-primary" style="text-decoration:none;">⬇️ Download KrimsDisplay.ttf</a>
+                </div>
+              </div>
             </section>
 
             <!-- TAB 5: TICKETS & SUPPORT -->
