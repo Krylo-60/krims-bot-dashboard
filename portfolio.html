@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krylo — Developer Portfolio & Projects | Krims Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'KrimsDisplay';
+      src: url('/fonts/KrimsDisplay.ttf') format('truetype');
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #082f49 0%, #070b14 55%);
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand {
+      font-family: 'KrimsDisplay', 'Orbitron', sans-serif;
+      font-size: 1.25rem; letter-spacing: 0.08em; color: #00f2ff; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; transition: 0.2s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, #00f2ff, #3b82f6); color: #04121d; }
+    .btn-secondary { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12); }
+    .hero { margin-bottom: 42px; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(0, 242, 255, 0.12); border: 1px solid rgba(0, 242, 255, 0.35);
+      color: #00f2ff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 12px; }
+    .sub { color: #94a3b8; max-width: 720px; font-size: 1.02rem; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 28px 0 42px;
+    }
+    .stat {
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 18px;
+    }
+    .stat-num { font-family: 'Orbitron', sans-serif; font-size: 1.6rem; color: #00f2ff; }
+    .stat-lbl { color: #94a3b8; font-size: 0.85rem; }
+    h2 { font-family: 'Orbitron', sans-serif; font-size: 1.35rem; margin-bottom: 18px; color: #fff; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 48px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card h3 { font-size: 1.05rem; color: #f8fafc; }
+    .tag {
+      font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.35);
+      white-space: nowrap;
+    }
+    .card p { color: #94a3b8; font-size: 0.9rem; }
+    .vouch-box {
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 16px; padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="/" class="brand">KRIMS STUDIO</a>
+      <nav class="nav-links">
+        <a href="https://github.com/Krylo-60" target="_blank" class="btn btn-secondary">GitHub (@Krylo-60)</a>
+        <a href="https://discord.gg/u2bpcHe3eC" target="_blank" class="btn btn-secondary">Discord Support HQ</a>
+        <a href="/" class="btn btn-primary">Open Live Dashboard</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">Discord &amp; Full-Stack Developer Portfolio</span>
+      <h1>Krylo — Completed Projects &amp; Systems</h1>
+      <p class="sub">
+        Discord bot architect, full-stack web developer, and Minecraft server systems builder. Creator of the
+        <strong>Krims Code AI</strong> ecosystem, custom bot fleet infrastructure, and live web telemetry portals.
+      </p>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-lbl">Completed Production Projects</div></div>
+      <div class="stat"><div class="stat-num">90+</div><div class="stat-lbl">Global Discord Slash Commands</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Cloud Hosting &amp; Multi-Bot Fleet</div></div>
+      <div class="stat"><div class="stat-num">Node / JS / Py</div><div class="stat-lbl">Core Engineering Stack</div></div>
+    </section>
+
+    <h2>🚀 10 Completed Projects</h2>
+    <section class="grid">
+      <div class="card">
+        <div class="card-top"><h3>1. Krims Code AI Discord Bot</h3><span class="tag">Discord.js / AI</span></div>
+        <p>Multi-purpose Discord bot with 90+ global slash commands, Gemini AI, leveling, economy, giveaways, and moderation.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>2. Krims Live Web Dashboard</h3><span class="tag">Vite / Vercel</span></div>
+        <p>Full-stack control panel at krims-code.net for server config, automod, welcome cards, rewards, and live telemetry.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>3. Multi-Bot Fleet Spawner</h3><span class="tag">Cloud Infrastructure</span></div>
+        <p>Automated custom Discord bot spawner allowing server owners to deploy and manage dedicated bots 24/7.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>4. Anti-Nuke &amp; Security Suite</h3><span class="tag">Server Security</span></div>
+        <p>Real-time anti-raid, anti-link, anti-nuke protection, 1-click verification panels, and server backup snapshots.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>5. Universal App Form &amp; Tickets</h3><span class="tag">Automation</span></div>
+        <p>Custom modal-based staff application builder and ticket dispatch system with automated role grants.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>6. Telegram Sync Bot</h3><span class="tag">grammY / SQLite</span></div>
+        <p>Cross-platform Telegram companion bot synced with Discord KR wallets, AI chat, trivia, slots, and reminders.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>7. Top.gg Webhook &amp; Vote Engine</h3><span class="tag">HMAC-SHA256 / API</span></div>
+        <p>Dual-secret Top.gg v2 webhook verification, streak multipliers, weekend boosts, and automated vote logging.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>8. Welcome Guide &amp; Role Picker</h3><span class="tag">Onboarding UI</span></div>
+        <p>Interactive rules agreement ("I Agree") gate and self-assignable role button panels for Discord communities.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>9. KrimsDisplay.ttf &amp; Font Studio</h3><span class="tag">Typography / OpenType</span></div>
+        <p>Custom-built geometric TrueType font file (78 glyphs) plus UTF-8 Unicode channel-name formatter.</p>
+      </div>
+      <div class="card">
+        <div class="card-top"><h3>10. KryloSMP Network Systems</h3><span class="tag">Minecraft / Web</span></div>
+        <p>Cross-platform Discord-to-Minecraft economy, clan applications, rank store integration, and live player tools.</p>
+      </div>
+    </section>
+
+    <h2>⭐ Verified Reviews &amp; Vouches</h2>
+    <section class="vouch-box">
+      <p style="color:#e2e8f0; margin-bottom:14px;">
+        All client reviews and community vouches are publicly verifiable in our Discord <strong>#⭐・𝗩ᴏᴜᴄʜᴇs</strong> channel and on our Top.gg listing.
+      </p>
+      <div class="nav-links">
+        <a href="https://discord.gg/u2bpcHe3eC" target="_blank" class="btn btn-primary">View #⭐・Vouches in Discord</a>
+        <a href="https://top.gg/servers/1561174283294609479" target="_blank" class="btn btn-secondary">Top.gg Reviews</a>
+        <a href="https://github.com/Krylo-60" target="_blank" class="btn btn-secondary">GitHub Repositories</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

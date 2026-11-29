@@ -19,6 +19,7 @@ export default defineConfig({
         updates: resolve(__dirname, 'updates.html'),
         joindiscord: resolve(__dirname, 'joindiscord.html'),
         vlog: resolve(__dirname, 'vlog.html'),
+        portfolio: resolve(__dirname, 'portfolio.html'),
       },
     },
   },
