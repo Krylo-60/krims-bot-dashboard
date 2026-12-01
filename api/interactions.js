@@ -120,7 +120,7 @@ export default async function handler(req, res) {
       const SUB_ROLE_ID = '1549918001380331632'; // 🔴 Skybase • Subbed to Krylo
       const FAN_ROLE_ID = '1549916920629825686'; // ⭐ Skybase • Krylo Fan
 
-      const verifyUrl = `https://krims-code-chatbot.vercel.app/api/youtube-verify?discord_id=${userId}`;
+      const verifyUrl = `https://www.krims-code.net/api/youtube-verify?discord_id=${userId}`;
       const verifyComponents = [
         {
           type: 1,
