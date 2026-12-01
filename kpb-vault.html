@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-  <title>Krishiv PB — Private Developer Portfolio &amp; Collab Vault</title>
+  <title>Krishiv PB — Private Portfolio &amp; Velocity Vault</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -39,7 +39,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at top right, #1e1b4b 0%, #070b14 58%);
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #04111d 45%, #070b14 100%);
       color: #f1f5f9;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       line-height: 1.65;
@@ -69,14 +69,14 @@
     .btn-primary { background: linear-gradient(135deg, #00f2ff, #6366f1); color: #04121d; }
     .btn-secondary { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); }
     .hero {
-      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(0, 242, 255, 0.22);
+      background: rgba(15, 23, 42, 0.74); border: 1px solid rgba(0, 242, 255, 0.24);
       border-radius: 18px; padding: 32px; margin-bottom: 34px;
     }
     h1 {
       font-family: 'KrimsDisplay', 'Orbitron', sans-serif;
       font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 12px 0; color: #ffffff;
     }
-    .sub { color: #cbd5e1; max-width: 780px; font-size: 1.02rem; }
+    .sub { color: #cbd5e1; max-width: 800px; font-size: 1.02rem; }
     .meta-row {
       display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;
     }
@@ -98,6 +98,35 @@
       font-family: 'KrimsDisplay', 'Orbitron', sans-serif;
       font-size: 1.35rem; margin-bottom: 16px; color: #ffffff; letter-spacing: 0.03em;
     }
+    .manifesto-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 42px;
+    }
+    .manifesto-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 27, 75, 0.65));
+      border: 1px solid rgba(0, 242, 255, 0.22);
+      border-radius: 14px; padding: 20px;
+    }
+    .rule-num {
+      font-family: 'KrimsDisplay', 'Orbitron', sans-serif;
+      font-size: 0.78rem; color: #00f2ff; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .manifesto-card h3 { font-size: 1.05rem; color: #fff; margin-bottom: 6px; }
+    .manifesto-card p { font-size: 0.88rem; color: #cbd5e1; }
+    .galaxy-box {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(0, 242, 255, 0.25);
+      border-radius: 16px; padding: 24px; margin-bottom: 44px;
+    }
+    .galaxy-chips {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+    }
+    .galaxy-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px;
+      background: rgba(0, 242, 255, 0.08); border: 1px solid rgba(0, 242, 255, 0.24);
+      color: #e2e8f0; font-size: 0.86rem; font-weight: 600; text-decoration: none;
+      transition: 0.18s ease;
+    }
+    .galaxy-chip:hover { background: rgba(0, 242, 255, 0.18); border-color: #00f2ff; transform: translateY(-1px); }
     .grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 44px;
     }
@@ -116,13 +145,6 @@
     }
     .card p { color: #94a3b8; font-size: 0.9rem; }
     .card-link { margin-top: auto; padding-top: 8px; font-size: 0.82rem; font-weight: 600; color: #00f2ff; }
-    .collab-box {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 27, 75, 0.82));
-      border: 1px solid rgba(0, 242, 255, 0.35);
-      border-radius: 16px; padding: 26px; margin-bottom: 32px;
-    }
-    .collab-box ul { margin: 12px 0 0 20px; color: #cbd5e1; }
-    .collab-box li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -130,6 +152,8 @@
     <header class="topbar">
       <a href="/" class="brand">KRISHIV PB // VAULT</a>
       <nav class="nav-links">
+        <a href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" class="btn btn-secondary">⚡ Krishiv Velocity</a>
+        <a href="https://www.youtube.com/@KryloBlox60" target="_blank" class="btn btn-secondary">🎮 YouTube (@KryloBlox60)</a>
         <a href="https://github.com/Krylo-60" target="_blank" class="btn btn-secondary">GitHub (@Krylo-60)</a>
         <a href="/portfolio" class="btn btn-secondary">Public Portfolio</a>
         <a href="/" class="btn btn-primary">Live Dashboard</a>
@@ -137,39 +161,67 @@
     </header>
 
     <section class="hero">
-      <span class="private-pill">🔒 Private / Unlisted • Family &amp; Collab Edition</span>
-      <h1>Krishiv PB (Krylo)</h1>
+      <span class="private-pill">🔒 Private / Unlisted • Krishiv PB Edition</span>
+      <h1>Hi, I’m Krishiv PB (Krylo)</h1>
       <p class="sub">
-        Student Full-Stack Developer, AI Systems Builder, Discord Bot Architect, and Minecraft Mod/Plugin Creator.
-        Founder of <strong>Krims Studio</strong> &amp; <strong>Krims Code AI</strong> — building production web apps,
-        multi-bot cloud fleets, desktop apps, custom typography, and game mods.
+        Student Developer, Creator, Discord Bot Architect, and Minecraft Mod/Plugin Builder.
+        I like building bold web experiences, useful apps, AI systems, game pages, and big ideas fast —
+        from <strong>100+ web apps</strong> on <em>Krishiv Velocity</em> to the <strong>Krims Code AI</strong> cloud ecosystem.
       </p>
       <div class="meta-row">
         <div class="meta-chip"><strong>Alias:</strong> Krylo / Krylo-60</div>
+        <div class="meta-chip"><strong>Web Universe:</strong> krishiv-new-portfoilo.vercel.app</div>
         <div class="meta-chip"><strong>Flagship:</strong> krims-code.net</div>
-        <div class="meta-chip"><strong>Stack:</strong> Node.js, Vite, Python, Java, Electron, SQLite</div>
-        <div class="meta-chip"><strong>Cloud:</strong> Cloudflare, Vercel, Render, GitHub</div>
+        <div class="meta-chip"><strong>Stack:</strong> JS, Node.js, Vite, Python, Java, Electron</div>
       </div>
     </section>
 
     <section class="stats">
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-lbl">Public Web Apps &amp; Pages Built</div></div>
       <div class="stat"><div class="stat-num">26+</div><div class="stat-lbl">GitHub Repositories Shipped</div></div>
       <div class="stat"><div class="stat-num">104</div><div class="stat-lbl">Discord Slash Commands Live</div></div>
       <div class="stat"><div class="stat-num">4 Weights</div><div class="stat-lbl">Custom KrimsDisplay v2.0 Font</div></div>
-      <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Multi-Bot &amp; Web Infrastructure</div></div>
     </section>
 
-    <section class="collab-box">
-      <h2>🤝 Uncle &amp; Studio Collaboration Hub</h2>
-      <p style="color:#cbd5e1; margin-top:6px;">
-        Private overview for family &amp; engineering collaboration on <strong>Krims Studio</strong> and <strong>Cloudflare</strong> deployment:
-      </p>
-      <ul>
-        <li><strong>Web Dashboard &amp; Portfolio:</strong> Vite multi-page app (<code>krims-bot-dashboard</code>) ready for Cloudflare Workers / Pages edge hosting.</li>
-        <li><strong>Bot Fleet &amp; AI Backend:</strong> <code>krims-discord-bot</code> (90 Global + 14 HQ commands, Gemini AI, Top.gg webhooks, Telegram sync).</li>
-        <li><strong>CLI &amp; IDE Tools:</strong> Published npm CLI (<code>krims-code-cli</code>) and Electron desktop IDE (<code>krims-code-ide</code>).</li>
-        <li><strong>Minecraft Engineering:</strong> Custom server plugins (<code>KryloSMP</code>) and multi-loader client/server mods (<code>BlueprintMaster</code>, <code>LocatorBar Ultimate</code>).</li>
-      </ul>
+    <h2>⚡ Build Manifesto</h2>
+    <section class="manifesto-grid">
+      <div class="manifesto-card">
+        <div class="rule-num">Rule 01</div>
+        <h3>Make It Fun First</h3>
+        <p>If it feels boring or like a generic template, keep upgrading it until it has real energy.</p>
+      </div>
+      <div class="manifesto-card">
+        <div class="rule-num">Rule 02</div>
+        <h3>Ship The Idea</h3>
+        <p>Launch the real project fast and keep iterating on it rather than leaving it trapped in your head.</p>
+      </div>
+      <div class="manifesto-card">
+        <div class="rule-num">Rule 03</div>
+        <h3>Keep The Weird Ideas</h3>
+        <p>Experimental apps, AI tools, game hubs, and custom fonts all belong together in one universe.</p>
+      </div>
+    </section>
+
+    <section class="galaxy-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 style="margin-bottom:4px;">🌌 Krishiv Velocity — 100+ App Galaxy</h2>
+          <p style="color:#94a3b8; font-size:0.92rem;">Highlights from my personal web planet (v14.5.2) — productivity tools, AI labs, and mini-games:</p>
+        </div>
+        <a href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary">Launch Krishiv Velocity ↗</a>
+      </div>
+      <div class="galaxy-chips">
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">🚀 Aether v110</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">📚 Study Planner</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">🎮 Games Hub</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">💸 AI Expense Tracker</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">💻 Code Snippets Vault</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">⚡ BazaarBlitz Prime</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">🗳️ VoteStorm Arena</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">🎨 Color Palette Lab</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">⏱️ Focus Timer</a>
+        <a class="galaxy-chip" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">🔐 Password Lab</a>
+      </div>
     </section>
 
     <h2>🚀 Full Project Directory (All Hyperlinked)</h2>
@@ -184,50 +236,50 @@
         <p>Full-stack web control panel with server config, Font Studio, Rewards Hub, Wiki, and Custom Bot Portal.</p>
         <span class="card-link">Open Live Site ↗</span>
       </a>
+      <a class="card" href="https://krishiv-new-portfoilo.vercel.app/" target="_blank" rel="noopener">
+        <div class="card-top"><h3>3. Krishiv Velocity (v14.5)</h3><span class="tag">100+ Apps / Web</span></div>
+        <p>My personal web universe with 100+ live apps, Command Palette (Ctrl+K), global audio engine, and release timeline.</p>
+        <span class="card-link">Open Krishiv Velocity ↗</span>
+      </a>
       <a class="card" href="https://github.com/Krylo-60/krims-code-cli" target="_blank" rel="noopener">
-        <div class="card-top"><h3>3. Krims Code CLI</h3><span class="tag">Node.js / npm</span></div>
+        <div class="card-top"><h3>4. Krims Code CLI</h3><span class="tag">Node.js / npm</span></div>
         <p>AI-powered terminal coding assistant with multi-mode reasoning, failover mesh, and offline fallbacks.</p>
         <span class="card-link">Open GitHub Repo ↗</span>
       </a>
       <a class="card" href="https://github.com/Krylo-60/krims-code-ide" target="_blank" rel="noopener">
-        <div class="card-top"><h3>4. Krims Code IDE</h3><span class="tag">Electron / Desktop</span></div>
+        <div class="card-top"><h3>5. Krims Code IDE</h3><span class="tag">Electron / Desktop</span></div>
         <p>Desktop IDE wrapper built for the Krims Code AI companion and developer workflows.</p>
         <span class="card-link">Open GitHub Repo ↗</span>
       </a>
       <a class="card" href="https://github.com/Krylo-60/BlueprintMaster" target="_blank" rel="noopener">
-        <div class="card-top"><h3>5. BlueprintMaster</h3><span class="tag">Java / Minecraft</span></div>
+        <div class="card-top"><h3>6. BlueprintMaster</h3><span class="tag">Java / Minecraft</span></div>
         <p>3D holographic structure blueprints, starter presets, and material shopping calculator for Minecraft.</p>
         <span class="card-link">Open GitHub Repo ↗</span>
       </a>
       <a class="card" href="https://github.com/Krylo-60/LocatorBar-Ultimate" target="_blank" rel="noopener">
-        <div class="card-top"><h3>6. LocatorBar Ultimate</h3><span class="tag">Fabric / NeoForge / Paper</span></div>
+        <div class="card-top"><h3>7. LocatorBar Ultimate</h3><span class="tag">Fabric / NeoForge / Paper</span></div>
         <p>RPG HUD compass &amp; locator bar for Minecraft 1.20–26.2 with dynamic degrees, RGB themes, and waypoints.</p>
         <span class="card-link">Open GitHub Repo ↗</span>
       </a>
       <a class="card" href="https://github.com/Krylo-60/voxverse" target="_blank" rel="noopener">
-        <div class="card-top"><h3>7. Voxverse</h3><span class="tag">3D / Multiplayer</span></div>
+        <div class="card-top"><h3>8. Voxverse</h3><span class="tag">3D / Multiplayer</span></div>
         <p>Custom multiplayer voxel game engine and world-building prototype.</p>
         <span class="card-link">Open GitHub Repo ↗</span>
       </a>
       <a class="card" href="https://github.com/krylobloxyt-60/aurorax-browser" target="_blank" rel="noopener">
-        <div class="card-top"><h3>8. AuroraX Browser</h3><span class="tag">Electron / Desktop</span></div>
+        <div class="card-top"><h3>9. AuroraX Browser</h3><span class="tag">Electron / Desktop</span></div>
         <p>Custom Electron desktop web browser and landing showcase.</p>
         <span class="card-link">Open GitHub Repo ↗</span>
       </a>
       <a class="card" href="https://t.me/krimscodebot" target="_blank" rel="noopener">
-        <div class="card-top"><h3>9. Telegram Companion Bot</h3><span class="tag">grammY / SQLite</span></div>
-        <p>Cross-platform Telegram bot synced with Discord KR wallets, AI chat, games, and private family tools.</p>
+        <div class="card-top"><h3>10. Telegram Companion Bot</h3><span class="tag">grammY / SQLite</span></div>
+        <p>Cross-platform Telegram bot synced with Discord KR wallets, AI chat, games, and private reminders.</p>
         <span class="card-link">Open @krimscodebot ↗</span>
       </a>
       <a class="card" href="https://www.krims-code.net/fonts/KrimsDisplay-Regular.ttf" target="_blank" rel="noopener">
-        <div class="card-top"><h3>10. KrimsDisplay v2.0 Font</h3><span class="tag">OpenType / 4 Weights</span></div>
+        <div class="card-top"><h3>11. KrimsDisplay v2.0 Font</h3><span class="tag">OpenType / 4 Weights</span></div>
         <p>Custom-engineered cyber-geometric typeface (Light, Regular, Bold, Italic • 96 glyphs • kerning).</p>
         <span class="card-link">Download KrimsDisplay-Regular.ttf ↗</span>
-      </a>
-      <a class="card" href="https://www.krims-code.net/custombot" target="_blank" rel="noopener">
-        <div class="card-top"><h3>11. Multi-Bot Fleet Spawner</h3><span class="tag">Cloud SaaS</span></div>
-        <p>Automated Discord bot spawner allowing server owners to deploy and manage dedicated custom bots 24/7.</p>
-        <span class="card-link">Open Custom Bot Portal ↗</span>
       </a>
       <a class="card" href="https://github.com/Krylo-60/krylo-smp-plugin" target="_blank" rel="noopener">
         <div class="card-top"><h3>12. KryloSMP Plugin</h3><span class="tag">Java / PaperMC</span></div>
