@@ -1,14 +1,19 @@
-import type { CloudflareConfig } from "cf/config";
+import { bindings, type CloudflareConfig } from "cf/config";
 
 export default {
   worker: {
-    "name": "krims-bot-dashboard",
-    "compatibilityDate": "2026-11-27",
-    "observability": {
-      "enabled": true
+    name: "krims-bot-dashboard",
+    entrypoint: "./src/worker.ts",
+    compatibilityDate: "2026-11-27",
+    observability: {
+      enabled: true,
     },
-    "assets": {
-      "notFoundHandling": "single-page-application"
-    }
-  }
+    assets: {
+      runWorkerFirst: true,
+      notFoundHandling: "single-page-application",
+    },
+    env: {
+      ASSETS: bindings.assets(),
+    },
+  },
 } satisfies CloudflareConfig;

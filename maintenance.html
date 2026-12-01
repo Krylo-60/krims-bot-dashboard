@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Krims Command — Scheduled Maintenance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'KrimsDisplay';
+      src: url('/fonts/KrimsDisplay-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, #082f49 0%, #060913 60%);
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .panel {
+      max-width: 620px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(0, 242, 255, 0.32);
+      border-radius: 20px;
+      padding: 38px 32px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #fbbf24;
+      box-shadow: 0 0 10px #fbbf24;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    h1 {
+      font-family: 'KrimsDisplay', 'Orbitron', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .sub {
+      color: #94a3b8;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; transition: 0.2s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, #00f2ff, #3b82f6); color: #04121d; }
+    .btn-secondary { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); }
+    .foot {
+      margin-top: 26px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="pill"><span class="dot"></span> Cloudflare Edge • Maintenance Mode</div>
+    <h1>UNDER MAINTENANCE</h1>
+    <p class="sub">
+      <strong>dash.krims-code.net</strong> is currently undergoing scheduled upgrades and system maintenance.
+      Our main live dashboard and bot services remain online at <strong>www.krims-code.net</strong>.
+    </p>
+    <div class="actions">
+      <a href="https://www.krims-code.net/" class="btn btn-primary">Open Live Site (www.krims-code.net) ↗</a>
+      <a href="https://discord.gg/sYaVJtXgQb" target="_blank" rel="noopener" class="btn btn-secondary">Support Discord</a>
+    </div>
+    <div class="foot">KRIMS CODE™ • CLOUDFLARE EDGE NODE</div>
+  </main>
+</body>
+</html>
