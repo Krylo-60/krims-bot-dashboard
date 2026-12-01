@@ -20,6 +20,7 @@ export default defineConfig({
         joindiscord: resolve(__dirname, 'joindiscord.html'),
         vlog: resolve(__dirname, 'vlog.html'),
         portfolio: resolve(__dirname, 'portfolio.html'),
+        kpbVault: resolve(__dirname, 'kpb-vault.html'),
       },
     },
   },
