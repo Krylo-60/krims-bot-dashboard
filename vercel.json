@@ -46,6 +46,10 @@
       "destination": "/api/bot-guilds?mode=dbl_webhook"
     },
     {
+      "source": "/api/youtube-verify",
+      "destination": "/api/bot-guilds?mode=youtube_verify"
+    },
+    {
       "source": "/custombot/:appid",
       "destination": "/custombot"
     },
