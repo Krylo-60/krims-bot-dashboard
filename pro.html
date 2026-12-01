@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krims Pro • Dedicated Pro Fleet Dashboard</title>
+  <meta name="description" content="Krims Pro Fleet Dashboard — Up to 5 Custom Bots, Dedicated Cloud Shards, and Custom AI Personas. 100% FREE during Beta v6 until June 2027.">
+  <link rel="icon" type="image/png" href="/krims-pro-avatar.png">
+  <script type="module" src="/src/botid-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(13, 18, 32, 0.88);
+      --border: rgba(129, 140, 248, 0.28);
+      --indigo: #818cf8;
+      --cyan: #00f2ff;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(129, 140, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 88%, rgba(0, 242, 255, 0.1), transparent 42%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 32px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(7, 10, 18, 0.9); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 800; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(129,140,248,0.5); }
+    .nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .nav a:hover, .nav a.active { color: var(--indigo); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 42px 20px 80px; }
+    .free-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 16px; padding: 18px 24px; margin-bottom: 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .free-banner strong { color: #34d399; font-family: 'Orbitron', sans-serif; font-size: 1rem; }
+    .free-banner span { color: #cbd5e1; font-size: 0.92rem; }
+    .free-pill {
+      padding: 6px 14px; border-radius: 999px; background: #10b981; color: #050a14;
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.78rem;
+    }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 32px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+      margin-bottom: 28px; box-shadow: 0 0 40px rgba(129, 140, 248, 0.12);
+    }
+    .hero-avatar {
+      width: 96px; height: 96px; border-radius: 22px; object-fit: cover;
+      border: 2px solid var(--indigo); box-shadow: 0 0 24px rgba(129, 140, 248, 0.35);
+    }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14); border: 1px solid rgba(129, 140, 248, 0.4);
+      color: #a5b4fc; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px;
+    }
+    h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin-bottom: 8px; }
+    .sub { color: var(--muted); line-height: 1.6; max-width: 660px; }
+    .price-row { margin-top: 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .price-now { font-family: 'Orbitron', sans-serif; font-size: 1.9rem; font-weight: 900; color: #34d399; }
+    .price-later { color: var(--muted); font-size: 0.9rem; }
+    .price-later s { color: #64748b; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #e2e8f0; }
+    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.92rem;
+      background: linear-gradient(135deg, #818cf8, #6366f1); color: #050811; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn.secondary { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.16); }
+    footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 0.88rem; margin-top: 40px; }
+    footer a { color: var(--cyan); text-decoration: none; margin: 0 10px; }
+    @media (max-width: 640px) {
+      .topbar { padding: 12px 16px; justify-content: center; gap: 10px; flex-wrap: wrap; }
+      .nav { justify-content: center; gap: 12px; }
+      .hero-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand"><img src="/krims-pro-avatar.png" alt="Krims Pro"><span>KRIMS PRO</span></a>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/pro" class="active">⚡ Krims Pro</a>
+      <a href="/premium">👑 Krims Premium</a>
+      <a href="/custombot">Custom Bot</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/wiki">Wiki</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="free-banner">
+      <div>
+        <strong>🧪 BETA v6 EARLY ACCESS — 100% FREE UNTIL JUNE 2027</strong><br>
+        <span>Krims Pro is completely free during our private Beta v6 phase. Public paid plans ($4.99/mo) will launch in <strong>June 2027</strong>.</span>
+      </div>
+      <span class="free-pill">$0.00 UNTIL JUNE 2027</span>
+    </div>
+
+    <section class="hero-card">
+      <img src="/krims-pro-avatar.png" alt="Krims Pro Avatar" class="hero-avatar">
+      <div style="flex: 1; min-width: 240px;">
+        <div class="badge">DEDICATED PRO FLEET // BETA v6</div>
+        <h1>⚡ Krims Pro Dashboard</h1>
+        <p class="sub">
+          Scale your community with multi-bot fleet automation, dedicated high-speed cloud shards, custom AI personas, and expanded leveling milestones — separated cleanly from Krims Premium.
+        </p>
+        <div class="price-row">
+          <span class="price-now">$0.00 FREE</span>
+          <span class="price-later">until June 2027 &bull; Public launch: <s>$4.99/mo</s> starting June 2027</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>🤖 Up to 5 Custom Branded Bots</h3>
+        <p>Deploy and manage up to 5 independent custom Discord bots with your own branding, avatars, and status rotations.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Dedicated Cloud Shards</h3>
+        <p>High-availability compute shards for low-latency slash commands, AutoMod filtering, and ticket automation.</p>
+      </div>
+      <div class="card">
+        <h3>🧠 Custom AI Personas</h3>
+        <p>Craft tailored AI system prompts, server personality profiles, and autonomous community chat behavior.</p>
+      </div>
+      <div class="card">
+        <h3>🏆 25 Level Milestones &amp; 3.0x XP</h3>
+        <p>Reward active members with up to 25 level role milestones, rank cards, and boosted server XP multipliers.</p>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a href="/custombot" class="btn">🤖 Launch Custom Bot Fleet</a>
+      <a href="/" class="btn secondary">🎛️ Open Main Server Dashboard</a>
+      <a href="/server-builder" class="btn secondary">🏗️ Server Builder</a>
+      <a href="/premium" class="btn secondary">👑 View Krims Premium</a>
+    </div>
+  </main>
+
+  <footer>
+    <a href="/">Dashboard</a>
+    <a href="/pro">Krims Pro</a>
+    <a href="/premium">Krims Premium</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+  </footer>
+</body>
+</html>

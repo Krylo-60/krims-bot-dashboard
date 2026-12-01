@@ -16,6 +16,8 @@ const htmlInputs = {
   store: resolve(__dirname, 'store.html'),
   gift: resolve(__dirname, 'gift.html'),
   pricing: resolve(__dirname, 'pricing.html'),
+  pro: resolve(__dirname, 'pro.html'),
+  premium: resolve(__dirname, 'premium.html'),
   updates: resolve(__dirname, 'updates.html'),
   joindiscord: resolve(__dirname, 'joindiscord.html'),
   vlog: resolve(__dirname, 'vlog.html'),
