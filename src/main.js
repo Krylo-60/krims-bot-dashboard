@@ -3,6 +3,7 @@ import './botid-init.js';
 import { KRYLO_CHANNELS } from './channelsData.js';
 import { initPriorityComputeSystem } from './priorityComputeManager.js';
 import { BOT_COMMANDS_CATALOG } from './commandsCatalog.js';
+import { initDashboardServerBuilder } from './serverBuilder.js';
 
 const CLIENT_ID = '1523794466740371586';
 
@@ -1223,6 +1224,7 @@ function populateFormSettings(s) {
   openTicketsList = s.openTickets || [];
   renderCustomCommands();
   renderSlashCommandsManager();
+initDashboardServerBuilder(() => selectedGuildId);
   renderSupportTickets();
 }
 
@@ -1869,6 +1871,7 @@ function renderSlashCommandsManager() {
         disabledCommands.push(cmd.name);
       }
       renderSlashCommandsManager();
+initDashboardServerBuilder(() => selectedGuildId);
       showUnsavedChangesBar();
     });
     const slider = document.createElement('span');
@@ -1887,6 +1890,7 @@ document.getElementById('slash-cmd-category')?.addEventListener('change', render
 document.getElementById('slash-enable-all-btn')?.addEventListener('click', () => {
   disabledCommands = [];
   renderSlashCommandsManager();
+initDashboardServerBuilder(() => selectedGuildId);
   showUnsavedChangesBar();
 });
 document.getElementById('slash-disable-filtered-btn')?.addEventListener('click', () => {
@@ -1895,9 +1899,11 @@ document.getElementById('slash-disable-filtered-btn')?.addEventListener('click',
     if (!disabledCommands.includes(cmd.name)) disabledCommands.push(cmd.name);
   });
   renderSlashCommandsManager();
+initDashboardServerBuilder(() => selectedGuildId);
   showUnsavedChangesBar();
 });
 renderSlashCommandsManager();
+initDashboardServerBuilder(() => selectedGuildId);
 
 // ==========================================
 // SUPPORT TICKETS
