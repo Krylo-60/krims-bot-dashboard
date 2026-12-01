@@ -145,9 +145,45 @@
     }
     .card p { color: #94a3b8; font-size: 0.9rem; }
     .card-link { margin-top: auto; padding-top: 8px; font-size: 0.82rem; font-weight: 600; color: #00f2ff; }
+    body.locked .wrap { display: none; }
+    body:not(.locked) #pin-gate { display: none; }
+    #pin-gate {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .pin-box {
+      width: 100%; max-width: 400px; background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(0, 242, 255, 0.32); border-radius: 18px;
+      padding: 32px 28px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .pin-box h2 { margin: 12px 0 6px; font-size: 1.35rem; }
+    .pin-box p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+    .pin-input {
+      width: 100%; padding: 14px 16px; border-radius: 12px; text-align: center;
+      font-family: 'KrimsDisplay', 'Orbitron', monospace; font-size: 1.4rem; letter-spacing: 0.35em;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff; outline: none; margin-bottom: 14px;
+    }
+    .pin-input:focus { border-color: #00f2ff; box-shadow: 0 0 0 3px rgba(0, 242, 255, 0.16); }
+    .pin-error { color: #f87171; font-size: 0.85rem; min-height: 20px; margin-top: 10px; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.28s ease-in-out; }
   </style>
 </head>
-<body>
+<body class="locked">
+  <div id="pin-gate">
+    <div class="pin-box" id="pin-box">
+      <span class="private-pill">🔐 Protected Vault</span>
+      <h2>Enter Vault PIN</h2>
+      <p>This private portfolio is PIN-protected.</p>
+      <input type="password" id="pin-input" class="pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autofocus />
+      <button type="button" id="pin-submit" class="btn btn-primary" style="width:100%; justify-content:center;">Unlock Vault</button>
+      <div id="pin-error" class="pin-error"></div>
+    </div>
+  </div>
   <div class="wrap">
     <header class="topbar">
       <a href="/" class="brand">KRISHIV PB // VAULT</a>
@@ -157,6 +193,7 @@
         <a href="https://github.com/Krylo-60" target="_blank" class="btn btn-secondary">GitHub (@Krylo-60)</a>
         <a href="/portfolio" class="btn btn-secondary">Public Portfolio</a>
         <a href="/" class="btn btn-primary">Live Dashboard</a>
+        <button type="button" id="vault-lock-btn" class="btn btn-secondary" style="cursor:pointer;">🔒 Lock</button>
       </nav>
     </header>
 
@@ -288,5 +325,52 @@
       </a>
     </section>
   </div>
+  <script>
+    (() => {
+      const TARGET_HASH = 'bb7f19264ddcbfb2c74b1829800af1fbf5bf5a215f1335335b15fd8310d94208';
+      const STORAGE_KEY = 'kpb_vault_unlocked';
+      const input = document.getElementById('pin-input');
+      const submit = document.getElementById('pin-submit');
+      const err = document.getElementById('pin-error');
+      const box = document.getElementById('pin-box');
+      const lockBtn = document.getElementById('vault-lock-btn');
+
+      if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+        document.body.classList.remove('locked');
+      }
+
+      async function sha256(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function tryUnlock() {
+        const val = (input.value || '').trim();
+        if (!val) return;
+        const hash = await sha256(val);
+        if (hash === TARGET_HASH) {
+          sessionStorage.setItem(STORAGE_KEY, '1');
+          document.body.classList.remove('locked');
+          err.textContent = '';
+          input.value = '';
+        } else {
+          err.textContent = 'Incorrect PIN. Try again.';
+          box.classList.remove('shake');
+          void box.offsetWidth;
+          box.classList.add('shake');
+          input.value = '';
+          input.focus();
+        }
+      }
+
+      submit?.addEventListener('click', tryUnlock);
+      input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+      lockBtn?.addEventListener('click', () => {
+        sessionStorage.removeItem(STORAGE_KEY);
+        document.body.classList.add('locked');
+        setTimeout(() => input?.focus(), 50);
+      });
+    })();
+  </script>
 </body>
 </html>
