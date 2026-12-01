@@ -1224,7 +1224,6 @@ function populateFormSettings(s) {
   openTicketsList = s.openTickets || [];
   renderCustomCommands();
   renderSlashCommandsManager();
-initDashboardServerBuilder(() => selectedGuildId);
   renderSupportTickets();
 }
 
@@ -1871,7 +1870,6 @@ function renderSlashCommandsManager() {
         disabledCommands.push(cmd.name);
       }
       renderSlashCommandsManager();
-initDashboardServerBuilder(() => selectedGuildId);
       showUnsavedChangesBar();
     });
     const slider = document.createElement('span');
@@ -1890,7 +1888,6 @@ document.getElementById('slash-cmd-category')?.addEventListener('change', render
 document.getElementById('slash-enable-all-btn')?.addEventListener('click', () => {
   disabledCommands = [];
   renderSlashCommandsManager();
-initDashboardServerBuilder(() => selectedGuildId);
   showUnsavedChangesBar();
 });
 document.getElementById('slash-disable-filtered-btn')?.addEventListener('click', () => {
@@ -1899,11 +1896,72 @@ document.getElementById('slash-disable-filtered-btn')?.addEventListener('click',
     if (!disabledCommands.includes(cmd.name)) disabledCommands.push(cmd.name);
   });
   renderSlashCommandsManager();
-initDashboardServerBuilder(() => selectedGuildId);
   showUnsavedChangesBar();
 });
 renderSlashCommandsManager();
 initDashboardServerBuilder(() => selectedGuildId);
+
+// 🔑 License Token + Discord DM 6-Digit Code Activation
+(() => {
+  const sendBtn = document.getElementById('lic-send-dm-btn');
+  const verifyBtn = document.getElementById('lic-verify-btn');
+  const verifyRow = document.getElementById('lic-verify-row');
+  const statusEl = document.getElementById('lic-status-msg');
+  if (!sendBtn || !verifyBtn) return;
+
+  let activeChallenge = '';
+  const showLicStatus = (msg, ok = true) => {
+    if (!statusEl) return;
+    statusEl.style.display = 'block';
+    statusEl.style.color = ok ? '#6ee7b7' : '#fca5a5';
+    statusEl.textContent = msg;
+  };
+
+  sendBtn.addEventListener('click', async () => {
+    const userId = document.getElementById('lic-user-id')?.value.trim();
+    const licenseToken = document.getElementById('lic-token-input')?.value.trim();
+    const targetTier = document.getElementById('lic-tier-select')?.value || 'pro';
+    showLicStatus('⏳ Sending 6-digit code to your Discord DMs...', true);
+    try {
+      const res = await fetch('/api/subscribe-dm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'send_license_code', userId, licenseToken, targetTier }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to send DM code');
+      activeChallenge = data.challengeToken;
+      if (verifyRow) verifyRow.style.display = 'flex';
+      showLicStatus(data.message || '📩 Code sent! Check your Discord DMs.', true);
+    } catch (e) {
+      showLicStatus(`❌ ${e.message}`, false);
+    }
+  });
+
+  verifyBtn.addEventListener('click', async () => {
+    const userId = document.getElementById('lic-user-id')?.value.trim();
+    const code = document.getElementById('lic-dm-code')?.value.trim();
+    const targetTier = document.getElementById('lic-tier-select')?.value || 'pro';
+    try {
+      const res = await fetch('/api/subscribe-dm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'verify_license_code', userId, code, targetTier, challengeToken: activeChallenge }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Verification failed');
+      currentGuildTier = data.unlockedTier || targetTier;
+      document.querySelectorAll('#milestone-tier-selector .tier-pill-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tier') === currentGuildTier);
+      });
+      if (typeof updateTierUI === 'function') updateTierUI();
+      if (typeof showUnsavedChangesBar === 'function') showUnsavedChangesBar();
+      showLicStatus(data.message || `✅ ${currentGuildTier.toUpperCase()} unlocked! Click Save Changes to persist.`, true);
+    } catch (e) {
+      showLicStatus(`❌ ${e.message}`, false);
+    }
+  });
+})();
 
 // ==========================================
 // SUPPORT TICKETS

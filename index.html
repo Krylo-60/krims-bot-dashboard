@@ -2056,8 +2056,30 @@
                         <span class="tier-quota-text" id="tier-quota-text">2 / 2 Milestones Configured</span>
                       </div>
                       <div class="tier-perk-summary" id="tier-perk-summary">
-                        Basic milestone rewards (Up to 2 roles). Pro & Premium are coming soon to unlock 10 to unlimited slots + stacking!
+                        Basic milestone rewards (Up to 2 roles). Pro &amp; Premium unlock 10 to unlimited slots + stacking!
                       </div>
+                    </div>
+
+                    <!-- License Token + Discord DM 6-Digit Verification -->
+                    <div id="license-activation-box" style="margin-top:0.85rem; margin-bottom:1rem; background:rgba(15,23,42,0.86); border:1px solid rgba(0,242,255,0.25); border-radius:12px; padding:1rem;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+                        <strong style="color:#00f2ff; font-size:0.9rem;">🔑 Activate Pro / Premium via License Token + DM Code</strong>
+                        <span style="font-size:0.76rem; color:#94a3b8;">Get a 6-digit verification code in your Discord DMs</span>
+                      </div>
+                      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+                        <input type="text" id="lic-user-id" class="form-input" placeholder="Discord User ID" style="flex:1; min-width:150px;">
+                        <input type="text" id="lic-token-input" class="form-input" placeholder="License Token # (e.g. KRIMS-PRO-2026)" style="flex:1.4; min-width:190px;">
+                        <select id="lic-tier-select" class="form-input" style="width:auto;">
+                          <option value="pro">⚡ Pro</option>
+                          <option value="premium">👑 Premium</option>
+                        </select>
+                        <button type="button" id="lic-send-dm-btn" class="btn-sm btn-secondary">📩 Send DM Code</button>
+                      </div>
+                      <div id="lic-verify-row" style="display:none; flex-wrap:wrap; gap:0.55rem; align-items:center; margin-top:0.65rem;">
+                        <input type="text" id="lic-dm-code" class="form-input" placeholder="Enter 6-digit DM code" maxlength="6" style="width:180px;">
+                        <button type="button" id="lic-verify-btn" class="btn-sm btn-primary">🔓 Verify &amp; Unlock Tier</button>
+                      </div>
+                      <div id="lic-status-msg" style="display:none; margin-top:0.55rem; font-size:0.82rem;"></div>
                     </div>
 
                     <!-- Dynamic Role Rewards List -->

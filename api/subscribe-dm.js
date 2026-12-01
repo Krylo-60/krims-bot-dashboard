@@ -1,4 +1,21 @@
+import crypto from 'crypto';
 import { verifyBotId } from './_botid.js';
+
+function signChallenge(payload, secret) {
+  const b64 = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const sig = crypto.createHmac('sha256', secret).update(b64).digest('base64url');
+  return `${b64}.${sig}`;
+}
+
+function verifyChallenge(token, secret) {
+  const [b64, sig] = String(token || '').split('.');
+  if (!b64 || !sig) return null;
+  const expected = crypto.createHmac('sha256', secret).update(b64).digest('base64url');
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+  const data = JSON.parse(Buffer.from(b64, 'base64url').toString('utf8'));
+  if (!data || Date.now() > data.exp) return null;
+  return data;
+}
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -16,7 +33,66 @@ export default async function handler(req, res) {
 
   if (!(await verifyBotId(req, res))) return;
 
-  const { userId, licenseKey, passName } = req.body || {};
+  const { action, userId, licenseKey, licenseToken, targetTier, code, challengeToken, passName } = req.body || {};
+
+  // 🔑 License Token + DM 6-Digit Verification Flow
+  if (action === 'verify_license_code') {
+    const secret = process.env.SESSION_SECRET || process.env.DISCORD_TOKEN || 'krims-license-secret';
+    const data = verifyChallenge(challengeToken, secret);
+    if (!data) {
+      return res.status(400).json({ ok: false, error: 'Verification code expired or invalid. Please request a new DM code.' });
+    }
+    if (String(code || '').trim() !== String(data.code) || String(userId || '').trim() !== String(data.userId)) {
+      return res.status(400).json({ ok: false, error: 'Incorrect 6-digit DM code. Check your Discord DMs and try again.' });
+    }
+    return res.status(200).json({ ok: true, unlockedTier: data.targetTier, message: `✅ ${data.targetTier.toUpperCase()} tier unlocked for this server!` });
+  }
+
+  if (action === 'send_license_code') {
+    const cleanTok = String(licenseToken || '').trim();
+    const tier = targetTier === 'premium' ? 'premium' : 'pro';
+    if (!userId || !/^\d{15,22}$/.test(String(userId).trim())) {
+      return res.status(400).json({ ok: false, error: 'Please enter a valid Discord User ID.' });
+    }
+    if (cleanTok.length < 8) {
+      return res.status(400).json({ ok: false, error: 'Please enter a valid License Token # (at least 8 characters, e.g. KRIMS-PRO-XXXX).' });
+    }
+    const token = process.env.DISCORD_TOKEN;
+    if (!token) {
+      return res.status(500).json({ ok: false, error: 'DISCORD_TOKEN is not configured on the server.' });
+    }
+    const verifyCode = String(Math.floor(100000 + Math.random() * 900000));
+    const secret = process.env.SESSION_SECRET || token;
+    const challenge = signChallenge({ userId: String(userId).trim(), targetTier: tier, code: verifyCode, exp: Date.now() + 10 * 60 * 1000 }, secret);
+
+    const dmRes = await fetch('https://discord.com/api/v10/users/@me/channels', {
+      method: 'POST',
+      headers: { Authorization: `Bot ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ recipient_id: String(userId).trim() }),
+    });
+    if (!dmRes.ok) {
+      return res.status(400).json({ ok: false, error: 'Could not open Discord DM. Ensure you share a server with Krims Code AI and have DMs enabled.' });
+    }
+    const dmChannel = await dmRes.json();
+    const sendRes = await fetch(`https://discord.com/api/v10/channels/${dmChannel.id}/messages`, {
+      method: 'POST',
+      headers: { Authorization: `Bot ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        embeds: [{
+          title: `🔑 Krims Code ${tier.toUpperCase()} — Verification Code`,
+          description: `Someone requested to activate **${tier.toUpperCase()}** on the Krims Dashboard using License Token \`${cleanTok.slice(0, 6)}••••\`.\n\n**Your 6-Digit Verification Code:**\n# \`${verifyCode}\`\n\n*Expires in 10 minutes. Enter this code in the dashboard to unlock ${tier.toUpperCase()}.*`,
+          color: tier === 'premium' ? 0xf59e0b : 0x818cf8,
+          footer: { text: 'Krims Code AI • License Verification' },
+          timestamp: new Date().toISOString(),
+        }],
+      }),
+    });
+    if (!sendRes.ok) {
+      return res.status(400).json({ ok: false, error: 'Failed to DM verification code. Enable DMs from server members in Discord.' });
+    }
+    return res.status(200).json({ ok: true, challengeToken: challenge, message: '📩 6-digit verification code sent to your Discord DMs!' });
+  }
+
   if (!userId || typeof userId !== 'string' || userId.trim().length === 0) {
     return res.status(400).json({ ok: false, error: 'Please log in with Discord or provide your Discord User ID.' });
   }
