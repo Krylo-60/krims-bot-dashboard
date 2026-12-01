@@ -2948,7 +2948,7 @@ function initCustomBotPersonalizer() {
     const prefix = emoji ? `${emoji}・` : '';
 
     if (ttfPreview) {
-      ttfPreview.textContent = (raw || 'KRIMS CODE STUDIO').toUpperCase();
+      ttfPreview.textContent = raw || 'KRIMS CODE STUDIO';
     }
 
     grid.innerHTML = '';
@@ -2986,6 +2986,18 @@ function initCustomBotPersonalizer() {
 
   [textInput, emojiInput].forEach(el => el?.addEventListener('input', render));
   titleCaseChk?.addEventListener('change', render);
+  document.querySelectorAll('.fs-weight-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (ttfPreview) {
+        ttfPreview.style.fontWeight = btn.dataset.weight || '400';
+        ttfPreview.style.fontStyle = btn.dataset.style || 'normal';
+      }
+      document.querySelectorAll('.fs-weight-btn').forEach((b) => {
+        b.classList.toggle('btn-primary', b === btn);
+        b.classList.toggle('btn-secondary', b !== btn);
+      });
+    });
+  });
   render();
 })();
 

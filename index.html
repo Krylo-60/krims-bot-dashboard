@@ -1727,12 +1727,25 @@
 
                 <div id="fs-outputs-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:0.75rem; margin-bottom:1.1rem;"></div>
 
-                <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(0,242,255,0.28); border-radius:12px; padding:1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-                  <div>
-                    <div style="font-size:0.75rem; color:#00f2ff; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.35rem;">Custom TrueType Font Preview • KrimsDisplay.ttf</div>
-                    <div id="fs-ttf-preview" style="font-family: var(--font-krims); font-size:1.55rem; letter-spacing:0.06em; color:#ffffff;">KRIMS CODE STUDIO</div>
+                <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(0,242,255,0.28); border-radius:12px; padding:1rem; display:flex; flex-direction:column; gap:0.85rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+                    <div>
+                      <div style="font-size:0.75rem; color:#00f2ff; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.35rem;">Custom TrueType Font Preview • KrimsDisplay v2.0 (96 Glyphs • 4 Variants)</div>
+                      <div id="fs-ttf-preview" style="font-family: var(--font-krims); font-weight:400; font-style:normal; font-size:1.7rem; letter-spacing:0.06em; color:#ffffff;">KRIMS CODE STUDIO</div>
+                    </div>
+                    <div id="fs-weight-switcher" style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                      <button type="button" class="btn-sm btn-secondary fs-weight-btn" data-weight="300" data-style="normal">Light</button>
+                      <button type="button" class="btn-sm btn-primary fs-weight-btn" data-weight="400" data-style="normal">Regular</button>
+                      <button type="button" class="btn-sm btn-secondary fs-weight-btn" data-weight="700" data-style="normal">Bold</button>
+                      <button type="button" class="btn-sm btn-secondary fs-weight-btn" data-weight="400" data-style="italic">Italic</button>
+                    </div>
                   </div>
-                  <a href="/fonts/KrimsDisplay.ttf" download="KrimsDisplay.ttf" class="btn btn-primary" style="text-decoration:none;">⬇️ Download KrimsDisplay.ttf</a>
+                  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; padding-top:0.5rem; border-top:1px solid rgba(255,255,255,0.08);">
+                    <a href="/fonts/KrimsDisplay-Light.ttf" download="KrimsDisplay-Light.ttf" class="btn-sm btn-secondary" style="text-decoration:none;">⬇️ Light.ttf</a>
+                    <a href="/fonts/KrimsDisplay-Regular.ttf" download="KrimsDisplay-Regular.ttf" class="btn btn-primary" style="text-decoration:none;">⬇️ Regular.ttf</a>
+                    <a href="/fonts/KrimsDisplay-Bold.ttf" download="KrimsDisplay-Bold.ttf" class="btn-sm btn-secondary" style="text-decoration:none;">⬇️ Bold.ttf</a>
+                    <a href="/fonts/KrimsDisplay-Italic.ttf" download="KrimsDisplay-Italic.ttf" class="btn-sm btn-secondary" style="text-decoration:none;">⬇️ Italic.ttf</a>
+                  </div>
                 </div>
               </div>
             </section>
