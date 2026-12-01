@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krims Server Builder — Build Your Discord Server in 60 Seconds</title>
+  <title>Krims Server Builder — Pro Discord Server Architect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,10 +17,10 @@
       line-height: 1.6;
       min-height: 100vh;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 80px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 36px 24px 80px; }
     .topbar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-      margin-bottom: 34px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .brand { font-family: 'KrimsDisplay', 'Orbitron', sans-serif; font-size: 1.25rem; letter-spacing: 0.08em; color: #00f2ff; text-decoration: none; }
     .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -28,36 +28,42 @@
       display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
       font-weight: 700; font-size: 0.88rem; text-decoration: none; border: none; cursor: pointer; transition: 0.2s ease;
     }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 8px; }
     .btn-primary { background: linear-gradient(135deg, #00f2ff, #3b82f6); color: #04121d; }
     .btn-secondary { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); }
     .btn:hover { transform: translateY(-1px); }
-    .hero { margin-bottom: 32px; }
+    .hero { margin-bottom: 28px; }
     .badge {
       display: inline-block; padding: 5px 12px; border-radius: 999px;
       background: rgba(0,242,255,0.12); border: 1px solid rgba(0,242,255,0.35);
       color: #00f2ff; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;
     }
     h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 10px; }
-    .sub { color: #94a3b8; max-width: 720px; }
-    .templates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 24px 0 34px; }
+    .sub { color: #94a3b8; max-width: 760px; }
+    .templates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 22px 0 32px; }
     .tpl-card {
       background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px;
-      padding: 16px; cursor: pointer; transition: 0.2s ease; text-align: left; color: inherit;
+      padding: 15px; cursor: pointer; transition: 0.2s ease; text-align: left; color: inherit;
     }
-    .tpl-card:hover, .tpl-card.active { border-color: #00f2ff; background: rgba(0,242,255,0.08); transform: translateY(-2px); }
-    .tpl-title { font-weight: 800; font-size: 1rem; margin-bottom: 4px; color: #fff; }
-    .tpl-meta { font-size: 0.78rem; color: #94a3b8; }
-    .builder-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 900px) { .builder-layout { grid-template-columns: 1fr; } }
+    .tpl-card:hover, .tpl-card.active { border-color: #00f2ff; background: rgba(0,242,255,0.09); transform: translateY(-2px); }
+    .tpl-title { font-weight: 800; font-size: 0.96rem; margin-bottom: 4px; color: #fff; }
+    .tpl-meta { font-size: 0.76rem; color: #94a3b8; }
+    .builder-layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .builder-layout { grid-template-columns: 1fr; } }
     .panel {
       background: rgba(15,23,42,0.88); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 22px;
     }
-    .panel h2 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; margin-bottom: 14px; color: #fff; }
+    .panel h2 { font-family: 'Orbitron', sans-serif; font-size: 1.08rem; margin-bottom: 14px; color: #fff; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.82rem; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
     .input {
       width: 100%; padding: 10px 12px; border-radius: 10px;
-      background: rgba(2,6,23,0.7); border: 1px solid rgba(255,255,255,0.12); color: #f8fafc; font-size: 0.9rem;
+      background: rgba(2,6,23,0.7); border: 1px solid rgba(255,255,255,0.12); color: #f8fafc; font-size: 0.88rem;
+    }
+    .addons { display: grid; gap: 8px; margin: 14px 0 18px; }
+    .addon-chk {
+      display: flex; align-items: center; gap: 9px; font-size: 0.84rem; color: #cbd5e1;
+      background: rgba(255,255,255,0.03); padding: 8px 11px; border-radius: 9px; cursor: pointer;
     }
     .cat-box {
       background: rgba(2,6,23,0.55); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 14px; margin-bottom: 12px;
@@ -65,8 +71,9 @@
     .cat-head { font-size: 0.78rem; font-weight: 800; color: #00f2ff; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
     .ch-row {
       display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-radius: 8px;
-      background: rgba(255,255,255,0.03); margin-bottom: 5px; font-size: 0.88rem;
+      background: rgba(255,255,255,0.03); margin-bottom: 5px; font-size: 0.88rem; gap: 8px;
     }
+    .del-x { background: transparent; border: none; color: #f87171; cursor: pointer; font-weight: 800; font-size: 0.85rem; }
     .role-chip {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); font-size: 0.8rem; font-weight: 600;
@@ -89,32 +96,49 @@
     </header>
 
     <section class="hero">
-      <span class="badge">⚡ Automated Discord Server Architect</span>
+      <span class="badge">⚡ Automated Discord Server Architect • 10 Pro Templates</span>
       <h1>Build Your Discord Server in 60 Seconds</h1>
-      <p class="sub">Pick a ready template, customize your font style, roles, and channels, then let <strong>Krims Code AI</strong> build everything live inside your server.</p>
+      <p class="sub">Choose from 10 tailored community templates, toggle pro add-ons (Tickets, AutoMod, Mini-Games, Partnerships), customize channels &amp; roles live, and deploy directly into any Discord server.</p>
     </section>
 
     <div class="templates-grid" id="tpl-grid"></div>
 
     <div class="builder-layout">
       <div class="panel">
-        <h2>⚙️ 1. Customize</h2>
+        <h2>⚙️ 1. Server Setup</h2>
         <div class="field">
           <label for="sb-server-name">Server Name</label>
-          <input id="sb-server-name" class="input" value="My Awesome Community" />
+          <input id="sb-server-name" class="input" value="My Community HQ" />
         </div>
         <div class="field">
           <label for="sb-font-style">Channel Font Style</label>
           <select id="sb-font-style" class="input">
             <option value="boldsans">Bold Sans (📢・𝗔𝗻𝗻𝗼𝘂𝗻𝗰𝗲𝗺𝗲𝗻𝘁𝘀)</option>
             <option value="signature">Krims Signature (📢・𝗔ɴɴᴏᴜɴᴄᴇᴍᴇɴᴛs)</option>
-            <option value="mono">Monospace (📢・𝙰𝚗𝚗𝚘𝚞𝚗𝚌𝚎𝚖𝚎𝚗𝚝𝚜)</option>
+            <option value="mono">Monospace (📢・𝙰𝚗𝚗𝚘𝚞𝚗𝚌𝚎𝗺𝚎𝚗𝚝𝚜)</option>
             <option value="plain">Standard (📢・announcements)</option>
           </select>
         </div>
         <div class="field">
+          <label for="sb-sep">Emoji Separator</label>
+          <select id="sb-sep" class="input">
+            <option value="・">Dot (📢・welcome)</option>
+            <option value="│">Bar (📢│welcome)</option>
+            <option value="-">Dash (📢-welcome)</option>
+          </select>
+        </div>
+
+        <div style="font-size:0.82rem; color:#cbd5e1; font-weight:700; margin-bottom:6px;">Pro Add-On Modules</div>
+        <div class="addons">
+          <label class="addon-chk"><input type="checkbox" id="addon-tickets" checked> 🎫 Support Tickets &amp; Help Desk</label>
+          <label class="addon-chk"><input type="checkbox" id="addon-games" checked> 🎮 Counting, Starboard &amp; Mini-Games</label>
+          <label class="addon-chk"><input type="checkbox" id="addon-partners"> 🤝 Partnerships &amp; Vouches</label>
+          <label class="addon-chk"><input type="checkbox" id="addon-staff" checked> 🔒 Private Staff &amp; Mod-Logs</label>
+        </div>
+
+        <div class="field">
           <label for="sb-guild-id">Target Discord Server ID</label>
-          <input id="sb-guild-id" class="input" placeholder="Right-click server → Copy Server ID" />
+          <input id="sb-guild-id" class="input" placeholder="Enable Developer Mode → Right-click server → Copy ID" />
         </div>
         <button id="sb-build-btn" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;">🚀 Build Live in Discord</button>
         <button id="sb-copy-btn" class="btn btn-secondary" style="width:100%; justify-content:center;">📋 Copy Blueprint JSON</button>
@@ -122,11 +146,31 @@
       </div>
 
       <div class="panel">
-        <h2>📐 2. Live Blueprint Preview</h2>
-        <div style="margin-bottom:16px;">
-          <div style="font-size:0.78rem; color:#94a3b8; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.06em;">Roles</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="margin-bottom:0;">📐 2. Live Blueprint Editor</h2>
+          <span id="sb-summary" style="font-size:0.78rem; color:#00f2ff; font-weight:700;"></span>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:0.78rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.06em;">Roles</span>
+            <div style="display:flex; gap:6px;">
+              <input id="sb-new-role" class="input" placeholder="+ New role name" style="padding:5px 10px; width:150px; font-size:0.8rem;" />
+              <button type="button" id="sb-add-role-btn" class="btn btn-secondary btn-sm">+ Role</button>
+            </div>
+          </div>
           <div id="sb-roles-preview" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
         </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+          <input id="sb-new-ch" class="input" placeholder="+ Add custom channel (e.g. 🔥・events)" style="flex:1; min-width:190px; padding:7px 11px; font-size:0.84rem;" />
+          <select id="sb-new-ch-type" class="input" style="width:auto; padding:7px 10px; font-size:0.84rem;">
+            <option value="text">Text</option>
+            <option value="voice">Voice</option>
+          </select>
+          <button type="button" id="sb-add-ch-btn" class="btn btn-secondary btn-sm">+ Add Channel</button>
+        </div>
+
         <div id="sb-cats-preview"></div>
       </div>
     </div>
@@ -135,7 +179,7 @@
   <script>
     const TEMPLATES = [
       {
-        id: 'minecraft', name: '⛏️ Minecraft SMP', meta: '12 channels • 6 roles',
+        id: 'minecraft', name: '⛏️ Minecraft SMP', meta: 'Survival • Clans • Server IP',
         roles: [
           { name: '👑 Owner', color: '#f59e0b', hoist: true },
           { name: '🛡️ Staff', color: '#3b82f6', hoist: true },
@@ -153,7 +197,7 @@
         welcomeText: 'Welcome to the SMP! Grab the server IP and say hi in general chat!',
       },
       {
-        id: 'gaming', name: '🎯 Gaming & Valorant', meta: '11 channels • 6 roles',
+        id: 'gaming', name: '🎯 Gaming & Valorant', meta: 'LFG • Clips • Tournaments',
         roles: [
           { name: '👑 Host', color: '#f59e0b', hoist: true },
           { name: '🛡️ Moderator', color: '#ef4444', hoist: true },
@@ -171,7 +215,7 @@
         welcomeText: 'Welcome to the squad! Drop into LFG Ranked and queue up!',
       },
       {
-        id: 'creator', name: '🎥 YouTube / Creator', meta: '10 channels • 5 roles',
+        id: 'creator', name: '🎥 YouTube & Twitch', meta: 'Videos • Fan Art • Alerts',
         roles: [
           { name: '🎬 Creator', color: '#ef4444', hoist: true },
           { name: '🛡️ Mod Team', color: '#3b82f6', hoist: true },
@@ -180,7 +224,7 @@
           { name: 'Member', color: '#94a3b8' },
         ],
         categories: [
-          { name: '📺 CHANNEL HUB', channels: [{ name: '👋・welcome', type: 'text' }, { name: '📜・rules', type: 'text' }, { name: '🎬・new-videos', type: 'text' }] },
+          { name: '📺 CHANNEL HUB', channels: [{ name: '👋・welcome', type: 'text' }, { name: '📜・rules', type: 'text' }, { name: '🎬・new-videos', type: 'text' }, { name: '🔴・live-streams', type: 'text' }] },
           { name: '💬 FAN LOUNGE', channels: [{ name: '💬・general', type: 'text' }, { name: '🎨・fan-art', type: 'text' }, { name: '💡・video-ideas', type: 'text' }, { name: '🤖・bot-commands', type: 'text' }] },
           { name: '🎙️ STAGE & VOICE', channels: [{ name: '🎙️・Community Lounge', type: 'voice' }] },
         ],
@@ -188,7 +232,7 @@
         welcomeText: 'Welcome to the official creator community! Check out new-videos and say hi!',
       },
       {
-        id: 'tech', name: '💻 Tech & Coding', meta: '11 channels • 6 roles',
+        id: 'tech', name: '💻 Tech & Coding', meta: 'AI Lab • Code Help • Showcase',
         roles: [
           { name: '👑 Lead Dev', color: '#00f2ff', hoist: true },
           { name: '🛡️ Maintainer', color: '#8b5cf6', hoist: true },
@@ -204,6 +248,107 @@
         ],
         rulesText: '1. Share code with context, no malware.\n2. Help beginners respectfully.\n3. Keep showcases in #project-showcase.',
         welcomeText: 'Welcome developer! Share what you are building in #project-showcase.',
+      },
+      {
+        id: 'agency', name: '🏢 Freelance & Agency', meta: 'Clients • Portfolios • Orders',
+        roles: [
+          { name: '👑 Founder', color: '#00f2ff', hoist: true },
+          { name: '💼 Verified Dev', color: '#10b981', hoist: true },
+          { name: '🎨 Designer', color: '#ec4899' },
+          { name: '💎 Client', color: '#f59e0b' },
+          { name: 'Visitor', color: '#94a3b8' },
+        ],
+        categories: [
+          { name: '🏢 STUDIO HUB', channels: [{ name: '👋・welcome', type: 'text' }, { name: '📜・terms-and-rules', type: 'text' }, { name: '💼・services-pricing', type: 'text' }, { name: '🚀・portfolio', type: 'text' }] },
+          { name: '💬 LOUNGE', channels: [{ name: '💬・client-chat', type: 'text' }, { name: '💡・project-requests', type: 'text' }] },
+          { name: '🎙️ MEETINGS', channels: [{ name: '🎙️・Client Call 1', type: 'voice' }] },
+        ],
+        rulesText: '1. Keep all deals transparent and use official tickets.\n2. No scamming or chargebacks.\n3. Respect deadlines and NDAs.',
+        welcomeText: 'Welcome to our Studio! Browse portfolios and open a ticket to start your order.',
+      },
+      {
+        id: 'study', name: '📚 Study & School Hub', meta: 'Homework • Pomodoro • Notes',
+        roles: [
+          { name: '🎓 Tutor / Admin', color: '#3b82f6', hoist: true },
+          { name: '📖 Honor Student', color: '#10b981' },
+          { name: '💻 CS / Tech', color: '#00f2ff' },
+          { name: '🔬 Science & Math', color: '#a855f7' },
+          { name: 'Student', color: '#94a3b8' },
+        ],
+        categories: [
+          { name: '📌 INFO', channels: [{ name: '👋・welcome', type: 'text' }, { name: '📜・rules', type: 'text' }, { name: '📅・study-tips', type: 'text' }] },
+          { name: '📚 STUDY HALLS', channels: [{ name: '💬・study-chat', type: 'text' }, { name: '➗・math-help', type: 'text' }, { name: '💻・coding-homework', type: 'text' }, { name: '📝・notes-sharing', type: 'text' }] },
+          { name: '🎧 FOCUS ROOMS', channels: [{ name: '⏱️・Silent Pomodoro', type: 'voice' }, { name: '🎙️・Group Study', type: 'voice' }] },
+        ],
+        rulesText: '1. Help each other learn—no cheating on live exams.\n2. Stay focused in Pomodoro voice.\n3. Keep channels organized by subject.',
+        welcomeText: 'Welcome to the Study Hub! Hop into a focus room or ask for help in #math-help.',
+      },
+      {
+        id: 'store', name: '🛍️ Store & Marketplace', meta: 'Products • Drops • Reviews',
+        roles: [
+          { name: '👑 Store Owner', color: '#f59e0b', hoist: true },
+          { name: '🛡️ Support Staff', color: '#3b82f6', hoist: true },
+          { name: '💎 VIP Customer', color: '#00f2ff' },
+          { name: '🛒 Customer', color: '#10b981' },
+          { name: 'Member', color: '#94a3b8' },
+        ],
+        categories: [
+          { name: '🛍️ STOREFRONT', channels: [{ name: '👋・welcome', type: 'text' }, { name: '📜・tos-and-rules', type: 'text' }, { name: '🔥・new-drops', type: 'text' }, { name: '🏷️・pricing-catalog', type: 'text' }] },
+          { name: '💬 COMMUNITY', channels: [{ name: '💬・customer-chat', type: 'text' }, { name: '❓・pre-sale-questions', type: 'text' }] },
+        ],
+        rulesText: '1. Only purchase through official tickets or store links.\n2. Never share payment credentials in public.\n3. Leave honest reviews after delivery.',
+        welcomeText: 'Welcome to the Store! Check #pricing-catalog and open a ticket to order.',
+      },
+      {
+        id: 'anime', name: '🌸 Anime & Chill', meta: 'Episodes • Manga • Art',
+        roles: [
+          { name: '👑 Admin', color: '#ec4899', hoist: true },
+          { name: '🛡️ Mod', color: '#8b5cf6', hoist: true },
+          { name: '🌸 Otaku', color: '#f472b6' },
+          { name: '📖 Manga Reader', color: '#00f2ff' },
+          { name: 'Member', color: '#94a3b8' },
+        ],
+        categories: [
+          { name: '🌸 WELCOME', channels: [{ name: '👋・welcome', type: 'text' }, { name: '📜・rules', type: 'text' }, { name: '📢・anime-news', type: 'text' }] },
+          { name: '💬 HANGOUT', channels: [{ name: '💬・general-chill', type: 'text' }, { name: '📺・anime-discussion', type: 'text' }, { name: '📖・manga-spoilers', type: 'text' }, { name: '🎨・fan-art', type: 'text' }] },
+          { name: '🎧 WATCH PARTY', channels: [{ name: '🍿・Watch Party VC', type: 'voice' }] },
+        ],
+        rulesText: '1. Mark all manga/episode spoilers!\n2. Keep chat friendly and respectful.\n3. Keep art and memes SFW.',
+        welcomeText: 'Welcome! Grab your roles and join the anime discussion.',
+      },
+      {
+        id: 'esports', name: '🏆 Esports & Clans', meta: 'Tryouts • Scrims • Roster',
+        roles: [
+          { name: '👑 Clan Founder', color: '#f59e0b', hoist: true },
+          { name: '🎯 Team Captain', color: '#ef4444', hoist: true },
+          { name: '⚡ Pro Roster', color: '#00f2ff' },
+          { name: '🛡️ Academy', color: '#3b82f6' },
+          { name: 'Supporter', color: '#94a3b8' },
+        ],
+        categories: [
+          { name: '🏆 HQ', channels: [{ name: '👋・welcome', type: 'text' }, { name: '📜・rules', type: 'text' }, { name: '📢・match-results', type: 'text' }, { name: '📝・tryouts', type: 'text' }] },
+          { name: '⚔️ COMPETITIVE', channels: [{ name: '💬・clan-chat', type: 'text' }, { name: '⚔️・scrims', type: 'text' }, { name: '🎬・highlights', type: 'text' }] },
+          { name: '🎧 COMMS', channels: [{ name: '🎧・Main Roster VC', type: 'voice' }, { name: '🎧・Scrim Room', type: 'voice' }] },
+        ],
+        rulesText: '1. Represent the clan with respect.\n2. Zero cheating or toxicity.\n3. Show up on time for scheduled scrims.',
+        welcomeText: 'Welcome to the Clan! Check #tryouts to apply for the competitive roster.',
+      },
+      {
+        id: 'bot_hq', name: '🤖 AI & Bot Support HQ', meta: 'Changelog • Bugs • Custom Bots',
+        roles: [
+          { name: '👑 Developer', color: '#00f2ff', hoist: true },
+          { name: '🛡️ Support Team', color: '#8b5cf6', hoist: true },
+          { name: '⭐ Supporter', color: '#f59e0b' },
+          { name: '🤖 Bot User', color: '#10b981' },
+          { name: 'Member', color: '#94a3b8' },
+        ],
+        categories: [
+          { name: '📌 INFORMATION', channels: [{ name: '👋・welcome', type: 'text' }, { name: '📜・rules', type: 'text' }, { name: '🚀・bot-updates', type: 'text' }, { name: '❓・faq', type: 'text' }] },
+          { name: '🤖 BOT HUB', channels: [{ name: '💬・general', type: 'text' }, { name: '🤖・bot-commands', type: 'text' }, { name: '🧠・ai-lab', type: 'text' }, { name: '💡・suggestions', type: 'text' }, { name: '🐛・bug-reports', type: 'text' }] },
+          { name: '🔊 VOICE', channels: [{ name: '🎙️・Support Lounge', type: 'voice' }] },
+        ],
+        rulesText: '1. Use #bot-commands for testing.\n2. Report bugs clearly with screenshots.\n3. Never share private bot tokens.',
+        welcomeText: 'Welcome to the Bot Support HQ! Check #faq or open a ticket if you need help.',
       },
     ];
 
@@ -229,9 +374,10 @@
       return str;
     }
 
-    let activeTpl = TEMPLATES[0];
+    let activeTpl = JSON.parse(JSON.stringify(TEMPLATES[0]));
     const tplGrid = document.getElementById('tpl-grid');
     const fontSel = document.getElementById('sb-font-style');
+    const sepSel = document.getElementById('sb-sep');
 
     function renderTemplates() {
       tplGrid.innerHTML = '';
@@ -239,22 +385,39 @@
         const btn = document.createElement('button');
         btn.className = `tpl-card${t.id === activeTpl.id ? ' active' : ''}`;
         btn.innerHTML = `<div class="tpl-title">${t.name}</div><div class="tpl-meta">${t.meta}</div>`;
-        btn.onclick = () => { activeTpl = t; renderTemplates(); renderBlueprint(); };
+        btn.onclick = () => { activeTpl = JSON.parse(JSON.stringify(t)); renderTemplates(); renderBlueprint(); };
         tplGrid.appendChild(btn);
       });
     }
 
     function getStyledBlueprint() {
       const style = fontSel.value;
+      const sep = sepSel.value;
+      const cats = JSON.parse(JSON.stringify(activeTpl.categories));
+
+      if (document.getElementById('addon-tickets').checked) {
+        cats.push({ name: '🎫 SUPPORT', channels: [{ name: '🎫・open-ticket', type: 'text' }, { name: '🛡️・support-chat', type: 'text' }] });
+      }
+      if (document.getElementById('addon-games').checked) {
+        cats.push({ name: '🎮 ARCADE', channels: [{ name: '🔢・counting', type: 'text' }, { name: '⭐・starboard', type: 'text' }, { name: '🎮・mini-games', type: 'text' }] });
+      }
+      if (document.getElementById('addon-partners').checked) {
+        cats.push({ name: '🤝 PARTNERS', channels: [{ name: '🤝・partnerships', type: 'text' }, { name: '⭐・vouches', type: 'text' }] });
+      }
+      if (document.getElementById('addon-staff').checked) {
+        cats.push({ name: '🔒 STAFF ONLY', channels: [{ name: '💬・staff-chat', type: 'text' }, { name: '🚨・mod-logs', type: 'text' }] });
+      }
+
       return {
         serverName: document.getElementById('sb-server-name').value || 'My Server',
         roles: activeTpl.roles,
-        categories: activeTpl.categories.map(cat => ({
+        categories: cats.map(cat => ({
           name: cat.name,
-          channels: cat.channels.map(ch => ({
-            ...ch,
-            name: ch.type === 'text' ? formatName(ch.name.replace(/(^[a-z]|・[a-z])/g, m => m.toUpperCase()), style) : formatName(ch.name, style),
-          })),
+          channels: cat.channels.map(ch => {
+            const raw = ch.name.replace(/・/g, sep);
+            const titled = ch.type === 'text' ? raw.replace(/(^[a-z]|・[a-z]|│[a-z]|-[a-z])/g, m => m.toUpperCase()) : raw;
+            return { ...ch, name: formatName(titled, style) };
+          }),
         })),
         rulesText: activeTpl.rulesText,
         welcomeText: activeTpl.welcomeText,
@@ -263,18 +426,59 @@
 
     function renderBlueprint() {
       const bp = getStyledBlueprint();
+      const totalCh = bp.categories.reduce((acc, c) => acc + c.channels.length, 0);
+      document.getElementById('sb-summary').textContent = `${bp.categories.length} Categories • ${totalCh} Channels • ${bp.roles.length} Roles`;
+
       const rolesEl = document.getElementById('sb-roles-preview');
-      rolesEl.innerHTML = bp.roles.map(r => `<span class="role-chip"><span class="role-dot" style="background:${r.color};"></span>${r.name}</span>`).join('');
+      rolesEl.innerHTML = bp.roles.map((r, i) => `
+        <span class="role-chip">
+          <span class="role-dot" style="background:${r.color};"></span>${r.name}
+          <button type="button" class="del-x" onclick="removeRole(${i})" title="Remove">×</button>
+        </span>
+      `).join('');
+
       const catsEl = document.getElementById('sb-cats-preview');
-      catsEl.innerHTML = bp.categories.map(cat => `
+      catsEl.innerHTML = bp.categories.map((cat, ci) => `
         <div class="cat-box">
           <div class="cat-head">${cat.name}</div>
-          ${cat.channels.map(ch => `<div class="ch-row"><span>${ch.name}</span><span style="color:#64748b; font-size:0.75rem;">${ch.type}</span></div>`).join('')}
+          ${cat.channels.map((ch, chi) => `
+            <div class="ch-row">
+              <span>${ch.name}</span>
+              <span style="display:flex; align-items:center; gap:8px;">
+                <span style="color:#64748b; font-size:0.75rem;">${ch.type}</span>
+                ${ci < activeTpl.categories.length ? `<button type="button" class="del-x" onclick="removeCh(${ci},${chi})">×</button>` : ''}
+              </span>
+            </div>
+          `).join('')}
         </div>
       `).join('');
     }
 
-    fontSel.addEventListener('change', renderBlueprint);
+    window.removeRole = (idx) => { activeTpl.roles.splice(idx, 1); renderBlueprint(); };
+    window.removeCh = (ci, chi) => { activeTpl.categories[ci].channels.splice(chi, 1); renderBlueprint(); };
+
+    document.getElementById('sb-add-role-btn').addEventListener('click', () => {
+      const inp = document.getElementById('sb-new-role');
+      const name = inp.value.trim();
+      if (!name) return;
+      activeTpl.roles.push({ name, color: '#00f2ff' });
+      inp.value = '';
+      renderBlueprint();
+    });
+
+    document.getElementById('sb-add-ch-btn').addEventListener('click', () => {
+      const inp = document.getElementById('sb-new-ch');
+      const type = document.getElementById('sb-new-ch-type').value;
+      const name = inp.value.trim();
+      if (!name) return;
+      if (!activeTpl.categories.length) activeTpl.categories.push({ name: '📌 GENERAL', channels: [] });
+      activeTpl.categories[0].channels.push({ name, type });
+      inp.value = '';
+      renderBlueprint();
+    });
+
+    [fontSel, sepSel, ...document.querySelectorAll('.addon-chk input')].forEach(el => el.addEventListener('change', renderBlueprint));
+
     document.getElementById('sb-copy-btn').addEventListener('click', async () => {
       await navigator.clipboard.writeText(JSON.stringify(getStyledBlueprint(), null, 2));
       const st = document.getElementById('sb-status');
@@ -291,7 +495,7 @@
         return;
       }
       st.className = 'status-msg ok';
-      st.textContent = '⏳ Building roles, channels, rules, and welcome embeds in your Discord server...';
+      st.textContent = '⏳ Building roles, categories, channels, rules, and welcome embeds in your Discord server...';
       try {
         const res = await fetch('https://krims-discord-bot-d57m.onrender.com/api/guild/build-template', {
           method: 'POST',
