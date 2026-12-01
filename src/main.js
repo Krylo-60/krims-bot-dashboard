@@ -2,6 +2,7 @@ import './style.css';
 import './botid-init.js';
 import { KRYLO_CHANNELS } from './channelsData.js';
 import { initPriorityComputeSystem } from './priorityComputeManager.js';
+import { BOT_COMMANDS_CATALOG } from './commandsCatalog.js';
 
 const CLIENT_ID = '1523794466740371586';
 
@@ -10,6 +11,7 @@ let isDemo = false;
 let selectedGuildId = null;
 let guilds = [];
 let customCommands = [];
+let disabledCommands = [];
 let openTicketsList = [];
 let currentLoadedSettings = {};
 let hasUnsavedChanges = false;
@@ -920,6 +922,7 @@ function selectGuild(guildId) {
     primaryColor: '#00f2ff',
     rankColor: '#00f2ff',
     customCommands: [],
+    disabledCommands: [],
     openTickets: []
   };
 
@@ -1216,8 +1219,10 @@ function populateFormSettings(s) {
   updateTierUI();
 
   customCommands = s.customCommands || [];
+  disabledCommands = Array.isArray(s.disabledCommands) ? s.disabledCommands : [];
   openTicketsList = s.openTickets || [];
   renderCustomCommands();
+  renderSlashCommandsManager();
   renderSupportTickets();
 }
 
@@ -1578,6 +1583,7 @@ function gatherCurrentSettings() {
     milestoneRewards: currentRoleRewards,
     guildTier: currentGuildTier,
     customCommands,
+    disabledCommands,
     openTickets: openTicketsList
   };
 }
@@ -1699,6 +1705,7 @@ function saveSettings() {
     milestoneRewards: currentRoleRewards,
     guildTier: currentGuildTier,
     customCommands,
+    disabledCommands,
     openTickets: openTicketsList
   };
 
@@ -1798,6 +1805,99 @@ function renderCustomCommands() {
     listEl.appendChild(item);
   });
 }
+
+// ==========================================
+// SLASH COMMANDS MANAGER (All 93 Bot Commands)
+// ==========================================
+function getFilteredSlashCommands() {
+  const q = (document.getElementById('slash-cmd-search')?.value || '').trim().toLowerCase();
+  const cat = document.getElementById('slash-cmd-category')?.value || 'all';
+  return BOT_COMMANDS_CATALOG.filter((cmd) => {
+    const isDisabled = disabledCommands.includes(cmd.name);
+    if (cat === 'disabled' && !isDisabled) return false;
+    if (cat !== 'all' && cat !== 'disabled' && cmd.category !== cat) return false;
+    if (q && !cmd.name.toLowerCase().includes(q) && !cmd.description.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function renderSlashCommandsManager() {
+  const grid = document.getElementById('slash-commands-grid');
+  const statsEl = document.getElementById('slash-cmd-stats');
+  if (!grid) return;
+
+  const total = BOT_COMMANDS_CATALOG.length;
+  const disabledCount = disabledCommands.length;
+  const activeCount = Math.max(0, total - disabledCount);
+  if (statsEl) {
+    statsEl.textContent = `${activeCount} / ${total} Active${disabledCount ? ` • ${disabledCount} Disabled` : ''}`;
+  }
+
+  const filtered = getFilteredSlashCommands();
+  grid.innerHTML = '';
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="color:var(--text-muted); font-size:0.88rem; padding:0.75rem 0;">No commands match your filter.</div>';
+    return;
+  }
+
+  filtered.forEach((cmd) => {
+    const enabled = !disabledCommands.includes(cmd.name);
+    const card = document.createElement('div');
+    card.style.cssText = `background:rgba(15,23,42,0.86); border:1px solid ${enabled ? 'rgba(0,242,255,0.18)' : 'rgba(239,68,68,0.28)'}; border-radius:12px; padding:0.85rem 1rem; display:flex; align-items:flex-start; justify-content:space-between; gap:0.75rem; opacity:${enabled ? '1' : '0.72'};`;
+
+    const info = document.createElement('div');
+    info.style.minWidth = '0';
+    info.innerHTML = `
+      <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+        <code style="color:#00f2ff; font-weight:700; font-size:0.92rem;">/${cmd.name}</code>
+        <span style="font-size:0.68rem; padding:2px 7px; border-radius:999px; background:rgba(99,102,241,0.16); color:#a5b4fc; border:1px solid rgba(99,102,241,0.3);">${cmd.category}</span>
+      </div>
+      <div style="font-size:0.8rem; color:#94a3b8; line-height:1.4;">${cmd.description}</div>
+    `;
+
+    const label = document.createElement('label');
+    label.className = 'switch';
+    label.style.flexShrink = '0';
+    const chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.checked = enabled;
+    chk.addEventListener('change', () => {
+      if (chk.checked) {
+        disabledCommands = disabledCommands.filter((n) => n !== cmd.name);
+      } else if (!disabledCommands.includes(cmd.name)) {
+        disabledCommands.push(cmd.name);
+      }
+      renderSlashCommandsManager();
+      showUnsavedChangesBar();
+    });
+    const slider = document.createElement('span');
+    slider.className = 'slider';
+    label.appendChild(chk);
+    label.appendChild(slider);
+
+    card.appendChild(info);
+    card.appendChild(label);
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('slash-cmd-search')?.addEventListener('input', renderSlashCommandsManager);
+document.getElementById('slash-cmd-category')?.addEventListener('change', renderSlashCommandsManager);
+document.getElementById('slash-enable-all-btn')?.addEventListener('click', () => {
+  disabledCommands = [];
+  renderSlashCommandsManager();
+  showUnsavedChangesBar();
+});
+document.getElementById('slash-disable-filtered-btn')?.addEventListener('click', () => {
+  const filtered = getFilteredSlashCommands();
+  filtered.forEach((cmd) => {
+    if (!disabledCommands.includes(cmd.name)) disabledCommands.push(cmd.name);
+  });
+  renderSlashCommandsManager();
+  showUnsavedChangesBar();
+});
+renderSlashCommandsManager();
 
 // ==========================================
 // SUPPORT TICKETS

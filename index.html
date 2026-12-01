@@ -2373,6 +2373,41 @@
                   <!-- Rendered dynamically -->
                 </div>
               </div>
+
+              <!-- Built-In Slash Commands Manager (All 93 Commands) -->
+              <div class="card module-box" style="margin-top: 1.25rem;">
+                <div class="card-header" style="flex-wrap: wrap; gap: 0.75rem;">
+                  <div class="card-title-group">
+                    <span class="card-icon">🎛️</span>
+                    <div>
+                      <h3>Slash Command Manager <span id="slash-cmd-stats" style="font-size:0.78rem; color:#00f2ff; font-weight:700; margin-left:0.5rem;">93 Active</span></h3>
+                      <p>Enable or disable any built-in bot command for this server. Changes sync live to Discord.</p>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button type="button" class="btn-sm btn-secondary" id="slash-enable-all-btn">✅ Enable All</button>
+                    <button type="button" class="btn-sm btn-secondary" id="slash-disable-filtered-btn" style="color:var(--red); border-color:rgba(239,68,68,0.3);">⛔ Disable Filtered</button>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem; align-items:center;">
+                  <input type="text" id="slash-cmd-search" class="form-input" placeholder="Search commands (e.g. /ai, /ban, /rank, /giveaway)..." style="flex:1; min-width:220px;">
+                  <select id="slash-cmd-category" class="form-input" style="width:auto; min-width:190px;">
+                    <option value="all">All Categories</option>
+                    <option value="AI & Code">AI &amp; Code</option>
+                    <option value="Moderation & Security">Moderation &amp; Security</option>
+                    <option value="Economy & Leveling">Economy &amp; Leveling</option>
+                    <option value="Fun & Games">Fun &amp; Games</option>
+                    <option value="Utility & Voice">Utility &amp; Voice</option>
+                    <option value="HQ Only">HQ Only</option>
+                    <option value="disabled">Disabled Only</option>
+                  </select>
+                </div>
+
+                <div id="slash-commands-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:0.75rem; max-height: 520px; overflow-y: auto; padding-right: 4px;">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
             </section>
 
             <!-- TAB 9: AI CHATBOT MODEL -->
