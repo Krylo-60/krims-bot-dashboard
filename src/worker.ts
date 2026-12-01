@@ -1,6 +1,6 @@
 // Cloudflare Worker entrypoint for dash.krims-code.net
 // Toggle MAINTENANCE_MODE to false when maintenance is complete.
-const MAINTENANCE_MODE = true;
+const MAINTENANCE_MODE = false;
 
 const BYPASS_PREFIXES = ['/fonts/', '/assets/', '/kpb-vault', '/maintenance'];
 const BYPASS_EXACT = new Set(['/logo.png', '/favicon.ico']);
