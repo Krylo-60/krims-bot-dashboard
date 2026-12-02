@@ -28,79 +28,109 @@ export default async function handler(req, res) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --accent: ${accent}; --bg: #070a12; --card: rgba(15, 20, 34, 0.86); }
+    :root { --accent: ${accent}; --bg: #05070e; --card: rgba(13, 18, 32, 0.88); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       background-image:
-        radial-gradient(circle at 18% 15%, rgba(255, 59, 59, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 85%, rgba(0, 242, 255, 0.14), transparent 44%),
+        radial-gradient(circle at 15% 12%, rgba(255, 45, 85, 0.2), transparent 40%),
+        radial-gradient(circle at 85% 84%, rgba(0, 242, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08), transparent 60%),
         linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex; justify-content: center; align-items: center;
-      min-height: 100vh; padding: 24px 16px;
+      min-height: 100vh; padding: 28px 16px;
     }
     .card {
       position: relative; overflow: hidden;
       background: var(--card);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-      border-radius: 22px; padding: 38px 32px 30px;
-      max-width: 470px; width: 100%; text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 36px color-mix(in srgb, var(--accent) 18%, transparent);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      border-radius: 24px; padding: 36px 30px 28px;
+      max-width: 520px; width: 100%; text-align: center;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.72), 0 0 48px color-mix(in srgb, var(--accent) 18%, transparent);
       animation: cardIn 0.35s ease-out;
     }
     .card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, #ff3b3b, var(--accent), #8b5cf6);
+      background: linear-gradient(90deg, #ff2d55, var(--accent), #8b5cf6);
     }
     @keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .brand-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
+    .brand-logo { width: 46px; height: 46px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 0 20px rgba(255,45,85,0.3); }
     .pill {
-      display: inline-block; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
       background: color-mix(in srgb, var(--accent) 14%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
       color: var(--accent); font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
     }
-    h1 { font-family: 'Orbitron', sans-serif; font-size: 1.55rem; color: #fff; margin-bottom: 10px; letter-spacing: 0.01em; }
-    p { font-size: 0.94rem; color: #94a3b8; line-height: 1.65; margin-bottom: 20px; }
+    h1 { font-family: 'Orbitron', sans-serif; font-size: 1.65rem; color: #fff; margin-bottom: 10px; letter-spacing: 0.01em; }
+    p { font-size: 0.94rem; color: #94a3b8; line-height: 1.6; margin-bottom: 18px; }
     strong { color: #f8fafc; }
+    .roles-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; text-align: left;
+    }
+    .role-chip {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 11px 12px;
+    }
+    .role-chip .r-name { font-size: 0.82rem; font-weight: 800; color: #f8fafc; margin-bottom: 2px; }
+    .role-chip .r-desc { font-size: 0.74rem; color: #94a3b8; }
+    .form-box {
+      background: rgba(7, 10, 18, 0.6); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 18px; margin-bottom: 14px; text-align: left;
+    }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.04em;
+    }
     input {
-      width: 100%; padding: 13px 16px; border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(7, 10, 18, 0.85); color: #fff;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;
-      margin-bottom: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%; padding: 13px 15px; border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #070a12; color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.94rem;
+      margin-bottom: 12px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus { border-color: #00f2ff; box-shadow: 0 0 0 3px rgba(0, 242, 255, 0.16); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       width: 100%; padding: 13px 20px; border-radius: 12px; border: none; cursor: pointer;
       background: linear-gradient(135deg, #00f2ff, #3b82f6); color: #050811;
-      font-weight: 800; font-size: 0.95rem; text-decoration: none;
+      font-weight: 800; font-size: 0.94rem; text-decoration: none;
       box-shadow: 0 8px 24px rgba(0, 242, 255, 0.25);
       transition: transform 0.18s, box-shadow 0.18s;
     }
     .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 242, 255, 0.36); }
     .btn-yt {
-      background: linear-gradient(135deg, #ff3b3b, #dc2626); color: #fff;
-      margin-bottom: 12px; box-shadow: 0 8px 24px rgba(239, 68, 68, 0.28);
+      background: linear-gradient(135deg, #ff2d55, #dc2626); color: #fff;
+      margin-bottom: 10px; box-shadow: 0 8px 24px rgba(239, 68, 68, 0.28);
     }
     .btn-yt:hover { box-shadow: 0 12px 28px rgba(239, 68, 68, 0.42); }
-    .tip { margin-top: 16px; margin-bottom: 0; font-size: 0.78rem; color: #64748b; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: none; margin-top: 8px;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); box-shadow: none; }
+    .tip { margin-top: 12px; margin-bottom: 0; font-size: 0.77rem; color: #64748b; text-align: center; }
     .footer {
-      margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);
       font-size: 0.76rem; color: #64748b; line-height: 1.5;
     }
     .footer a { color: #38bdf8; text-decoration: none; margin: 0 6px; }
     .footer a:hover { text-decoration: underline; }
+    @media (max-width: 520px) { .roles-box { grid-template-columns: 1fr; } .card { padding: 28px 20px 22px; } }
   </style>
 </head>
 <body>
   <main class="card">
+    <div class="brand-row">
+      <img src="https://www.krims-code.net/logo.png" alt="Krylo's Skybase" class="brand-logo">
+    </div>
     ${bodyHtml}
     <div class="footer">
       <a href="/skybase">Skybase Portal</a> &bull;
@@ -117,7 +147,7 @@ export default async function handler(req, res) {
       const pill = ok ? 'VERIFICATION COMPLETE' : 'VERIFICATION NOTICE';
       const title = ok ? '✅ Verified!' : '⚠️ Not Verified';
       const subBtn = showSub ? '<a class="btn btn-yt" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank">▶️ Subscribe to Krylo MC on YouTube</a>' : '';
-      return ytPageShell(border, title, `<div class="pill">${pill}</div><h1>${title}</h1><p>${msg}</p>${subBtn}<a class="btn" href="https://discord.com/channels/1549875778575929446/1549918052513095682">💬 Return to Discord</a>`);
+      return ytPageShell(border, title, `<div class="pill" style="margin-bottom:14px;">${pill}</div><h1>${title}</h1><p>${msg}</p>${subBtn}<a class="btn" href="https://discord.com/channels/1549875778575929446/1549918052513095682">💬 Return to Discord</a>`);
     };
 
     const { code, state, error } = req.query || {};
@@ -132,7 +162,7 @@ export default async function handler(req, res) {
     if (!code) {
       const discordUserId = (req.query.discord_id || '').trim();
       if (!discordUserId) {
-        return res.send(ytPageShell('#00f2ff', "Skybase YouTube Verifier", `<div class="pill">KRYLO'S SKYBASE // YOUTUBE VERIFY</div><h1>🔴 Skybase Verifier</h1><p>Enter your <strong>Discord User ID</strong> to verify your YouTube subscription to <strong>Krylo MC</strong> and unlock your Skybase roles automatically.</p><form method="GET" action="/api/youtube-verify"><input type="text" name="discord_id" placeholder="e.g. 1414143825538191373" required><button type="submit" class="btn">🌐 Continue to Google Sign-In</button></form><p class="tip">Tip: In Discord, enable Developer Mode, right-click your avatar, and click <strong>Copy User ID</strong>.</p>`));
+        return res.send(ytPageShell('#ff2d55', "Skybase YouTube Verifier", `<div class="pill" style="margin-bottom:14px;">KRYLO'S SKYBASE // YOUTUBE VERIFY</div><h1>🔴 Skybase Verifier</h1><p>Verify your subscription to <strong>Krylo MC</strong> on YouTube and unlock exclusive roles in <strong>Krylo's Skybase</strong>.</p><div class="roles-box"><div class="role-chip"><div class="r-name">🔴 Subbed to Krylo</div><div class="r-desc">Priority chat recognition &amp; perks</div></div><div class="role-chip"><div class="r-name">⭐ Krylo Fan</div><div class="r-desc">Official Skybase supporter flair</div></div></div><div class="form-box"><form method="GET" action="/api/youtube-verify"><div class="field-label"><span>Discord User ID</span><span style="color:#64748b;">17–20 digits</span></div><input type="text" name="discord_id" pattern="[0-9]{15,22}" placeholder="e.g. 1414143825538191373" required><button type="submit" class="btn">🌐 Sign In With Google &amp; Verify</button></form></div><a class="btn btn-yt" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank">▶️ Subscribe to Krylo MC First</a><a class="btn btn-ghost" href="https://discord.com/channels/1549875778575929446/1549918052513095682">💬 Or Click Button in Discord #youtube-verify (Auto-Fills ID)</a><p class="tip">Need your ID? Discord Settings → Advanced → Developer Mode → Right-click your profile → Copy User ID.</p>`));
       }
       const authUrl = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
         client_id: CLIENT_ID,
