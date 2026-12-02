@@ -92,6 +92,20 @@ export default async function handler(req, res) {
       return res.status(404).send('<!DOCTYPE html><html><body style="background:#070a12;color:#f8fafc;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;"><h2>Transcript Not Found</h2></body></html>');
     }
     try {
+      await db.query(`
+        CREATE TABLE IF NOT EXISTS ticket_transcripts (
+          id TEXT PRIMARY KEY,
+          guild_id TEXT,
+          guild_name TEXT NOT NULL,
+          channel_name TEXT NOT NULL,
+          opener_id TEXT,
+          opener_tag TEXT,
+          closed_by_tag TEXT,
+          messages_json JSONB NOT NULL,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          expires_at TIMESTAMPTZ NOT NULL
+        )
+      `);
       await db.query(`DELETE FROM ticket_transcripts WHERE expires_at <= NOW()`).catch(() => {});
       const { rows } = await db.query(
         `SELECT * FROM ticket_transcripts WHERE id = $1 AND expires_at > NOW() LIMIT 1`,
