@@ -161,8 +161,9 @@ export default async function handler(req, res) {
 
     if (!code) {
       const discordUserId = (req.query.discord_id || '').trim();
+      const goDirect = req.query.go === '1';
       if (!discordUserId) {
-        return res.send(ytPageShell('#ff2d55', "Skybase YouTube Verifier", `<div class="pill" style="margin-bottom:14px;">KRYLO'S SKYBASE // YOUTUBE VERIFY</div><h1>🔴 Skybase Verifier</h1><p>Verify your subscription to <strong>Krylo MC</strong> on YouTube and unlock exclusive roles in <strong>Krylo's Skybase</strong>.</p><div class="roles-box"><div class="role-chip"><div class="r-name">🔴 Subbed to Krylo</div><div class="r-desc">Priority chat recognition &amp; perks</div></div><div class="role-chip"><div class="r-name">⭐ Krylo Fan</div><div class="r-desc">Official Skybase supporter flair</div></div></div><div class="form-box"><form method="GET" action="/api/youtube-verify"><div class="field-label"><span>Discord User ID</span><span style="color:#64748b;">17–20 digits</span></div><input type="text" name="discord_id" pattern="[0-9]{15,22}" placeholder="e.g. 1414143825538191373" required><button type="submit" class="btn">🌐 Sign In With Google &amp; Verify</button></form></div><a class="btn btn-yt" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank">▶️ Subscribe to Krylo MC First</a><a class="btn btn-ghost" href="https://discord.com/channels/1549875778575929446/1549918052513095682">💬 Or Click Button in Discord #youtube-verify (Auto-Fills ID)</a><p class="tip">Need your ID? Discord Settings → Advanced → Developer Mode → Right-click your profile → Copy User ID.</p>`));
+        return res.send(ytPageShell('#ff2d55', "Skybase YouTube Verifier", `<div class="pill" style="margin-bottom:14px;">KRYLO'S SKYBASE // YOUTUBE VERIFY</div><h1>🔴 Skybase Verifier</h1><p>Verify your subscription to <strong>Krylo MC</strong> on YouTube and unlock exclusive roles in <strong>Krylo's Skybase</strong>.</p><div class="roles-box"><div class="role-chip"><div class="r-name">🔴 Subbed to Krylo</div><div class="r-desc">Priority chat recognition &amp; perks</div></div><div class="role-chip"><div class="r-name">⭐ Krylo Fan</div><div class="r-desc">Official Skybase supporter flair</div></div></div><div class="form-box"><form method="GET" action="/api/youtube-verify"><input type="hidden" name="go" value="1"><div class="field-label"><span>Discord User ID</span><span style="color:#64748b;">17–20 digits</span></div><input type="text" name="discord_id" pattern="[0-9]{15,22}" placeholder="e.g. 1414143825538191373" required><button type="submit" class="btn">🌐 Sign In With Google &amp; Verify</button></form></div><a class="btn btn-yt" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank">▶️ Subscribe to Krylo MC First</a><a class="btn btn-ghost" href="https://discord.com/channels/1549875778575929446/1549918052513095682">💬 Or Click Button in Discord #youtube-verify (Auto-Fills ID)</a><p class="tip">Need your ID? Discord Settings → Advanced → Developer Mode → Right-click your profile → Copy User ID.</p>`));
       }
       const authUrl = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
         client_id: CLIENT_ID,
@@ -173,7 +174,11 @@ export default async function handler(req, res) {
         state: discordUserId,
         prompt: 'consent',
       }).toString();
-      return res.redirect(authUrl);
+      if (goDirect) {
+        return res.redirect(authUrl);
+      }
+      const safeId = discordUserId.replace(/[^0-9]/g, '');
+      return res.send(ytPageShell('#00f2ff', "Skybase YouTube Verifier", `<div class="pill" style="margin-bottom:14px;">DISCORD ID LINKED: ${safeId || 'READY'}</div><h1>🔴 Skybase Verifier</h1><p>Click below to sign in with Google and verify your subscription to <strong>Krylo MC</strong> for Discord ID <strong>${safeId}</strong>.</p><div class="roles-box"><div class="role-chip"><div class="r-name">🔴 Subbed to Krylo</div><div class="r-desc">Priority chat recognition &amp; perks</div></div><div class="role-chip"><div class="r-name">⭐ Krylo Fan</div><div class="r-desc">Official Skybase supporter flair</div></div></div><a class="btn" href="${authUrl}" style="margin-bottom:10px;">🌐 Sign In With Google &amp; Verify</a><a class="btn btn-yt" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank">▶️ Subscribe to Krylo MC First</a><a class="btn btn-ghost" href="/api/youtube-verify">🔄 Use a Different Discord ID</a>`));
     }
 
     try {
