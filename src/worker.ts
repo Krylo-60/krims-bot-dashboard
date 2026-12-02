@@ -9,8 +9,8 @@ export default {
   async fetch(request: Request, env: { ASSETS: { fetch: typeof fetch } }): Promise<Response> {
     const url = new URL(request.url);
 
-    // Proxy /api/* requests to www.krims-code.net serverless backend
-    if (url.pathname.startsWith('/api/')) {
+    // Proxy /api/* and /transcript/* requests to www.krims-code.net serverless backend
+    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/transcript/')) {
       const targetUrl = `https://www.krims-code.net${url.pathname}${url.search}`;
       return fetch(new Request(targetUrl, request));
     }

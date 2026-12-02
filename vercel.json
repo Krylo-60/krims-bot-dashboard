@@ -50,6 +50,14 @@
       "destination": "/api/bot-guilds?mode=youtube_verify"
     },
     {
+      "source": "/api/transcripts",
+      "destination": "/api/bot-guilds?mode=transcript_save"
+    },
+    {
+      "source": "/transcript/:id",
+      "destination": "/api/bot-guilds?mode=transcript_view&id=:id"
+    },
+    {
       "source": "/custombot/:appid",
       "destination": "/custombot"
     },
