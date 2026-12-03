@@ -25,6 +25,7 @@ const htmlInputs = {
   joindiscord: resolve(__dirname, 'joindiscord.html'),
   vlog: resolve(__dirname, 'vlog.html'),
   portfolio: resolve(__dirname, 'portfolio.html'),
+  krylo: resolve(__dirname, 'krylo.html'),
   kpbVault: resolve(__dirname, 'kpb-vault.html'),
   maintenance: resolve(__dirname, 'maintenance.html'),
   serverBuilder: resolve(__dirname, 'server-builder.html'),

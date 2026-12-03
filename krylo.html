@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krylo (@krylomc) • Official Bio &amp; Links</title>
+  <meta name="description" content="Krylo — Founder of Krims Code AI, Minecraft Creator, and Community Director. Official links, YouTube, Twitch, and Discord hubs.">
+  <meta property="og:title" content="Krylo (@krylomc) • Official Bio &amp; Links">
+  <meta property="og:description" content="Founder of Krims Code AI™ • YouTube @krylomcyt • Twitch @krylomc • Krylo's Skybase">
+  <meta property="og:image" content="https://www.krims-code.net/logo.png">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <script type="module" src="/src/botid-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'KrimsDisplay';
+      src: url('/fonts/KrimsDisplay-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'KrimsDisplay';
+      src: url('/fonts/KrimsDisplay-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    :root {
+      --bg: #05070d;
+      --card: rgba(12, 16, 29, 0.78);
+      --cyan: #00f2ff;
+      --purple: #8b5cf6;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(0, 242, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(139, 92, 246, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.06), transparent 55%),
+        linear-gradient(rgba(255,255,255,0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.024) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+    }
+    #cursor-glow {
+      position: fixed; width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 242, 255, 0.11), transparent 70%);
+      pointer-events: none; transform: translate(-50%, -50%); z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+    .bio-card {
+      position: relative; z-index: 2;
+      max-width: 520px; width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(0, 242, 255, 0.28);
+      border-radius: 26px;
+      padding: 36px 28px 26px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72), 0 0 50px rgba(0, 242, 255, 0.12);
+      animation: fadeUp 0.45s ease-out;
+    }
+    .bio-card::before {
+      content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+    .profile-head { text-align: center; margin-bottom: 22px; }
+    .avatar-wrap {
+      position: relative; width: 104px; height: 104px; margin: 0 auto 14px;
+    }
+    .avatar-ring {
+      position: absolute; inset: -4px; border-radius: 50%;
+      background: conic-gradient(from 0deg, #00f2ff, #8b5cf6, #f59e0b, #00f2ff);
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-img {
+      position: relative; z-index: 1; width: 104px; height: 104px; border-radius: 50%;
+      object-fit: cover; border: 3px solid #070a12; background: #070a12;
+    }
+    .status-dot {
+      position: absolute; bottom: 4px; right: 4px; z-index: 2;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #10b981; border: 3px solid #0b101d;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+    }
+    h1 {
+      font-family: 'KrimsDisplay', 'Orbitron', sans-serif;
+      font-size: 2rem; font-weight: 700; letter-spacing: 0.04em;
+      color: #fff; margin-bottom: 6px;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .verified-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, #00f2ff, #3b82f6); color: #050811;
+      font-size: 0.78rem; font-weight: 900;
+    }
+    .typewriter-row {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem; color: var(--cyan); min-height: 22px; margin-bottom: 12px;
+    }
+    .cursor { display: inline-block; width: 2px; height: 14px; background: var(--cyan); vertical-align: middle; margin-left: 2px; animation: blink 0.9s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 16px;
+    }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0;
+    }
+    .badge.gold { border-color: rgba(245,158,11,0.4); color: #fbbf24; background: rgba(245,158,11,0.08); }
+    .badge.cyan { border-color: rgba(0,242,255,0.4); color: #00f2ff; background: rgba(0,242,255,0.08); }
+    .badge.purple { border-color: rgba(139,92,246,0.4); color: #c4b5fd; background: rgba(139,92,246,0.08); }
+    .bio-desc {
+      color: var(--muted); font-size: 0.9rem; line-height: 1.55; max-width: 420px; margin: 0 auto;
+    }
+    .links-list { display: flex; flex-direction: column; gap: 11px; margin-bottom: 20px; }
+    .link-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; border-radius: 14px; text-decoration: none;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      color: #f8fafc; transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 242, 255, 0.08);
+      border-color: rgba(0, 242, 255, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 242, 255, 0.14);
+    }
+    .link-left { display: flex; align-items: center; gap: 12px; }
+    .link-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .link-title { font-weight: 700; font-size: 0.94rem; }
+    .link-sub { font-size: 0.77rem; color: var(--muted); }
+    .link-arrow { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+    .link-btn:hover .link-arrow { color: var(--cyan); }
+    .quick-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
+    }
+    .mini-btn {
+      padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); color: #e2e8f0; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; text-decoration: none; text-align: center;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .mini-btn:hover { background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.45); }
+    .footer {
+      text-align: center; font-size: 0.75rem; color: #64748b;
+      padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div id="cursor-glow"></div>
+
+  <main class="bio-card">
+    <div class="profile-head">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <img src="/logo.png" alt="Krylo Avatar" class="avatar-img">
+        <span class="status-dot" title="Online"></span>
+      </div>
+      <h1>Krylo <span class="verified-pill" title="Founder">✓</span></h1>
+      <div class="typewriter-row"><span id="tw-text"></span><span class="cursor"></span></div>
+      <div class="badges">
+        <span class="badge gold">👑 Founder • Krims Code AI</span>
+        <span class="badge cyan">🤖 Bot Developer</span>
+        <span class="badge purple">🎮 Minecraft Creator</span>
+      </div>
+      <p class="bio-desc">
+        Building the <strong>Krims Code AI™</strong> Discord ecosystem, custom bot fleets, and Minecraft communities.
+      </p>
+    </div>
+
+    <section class="links-list">
+      <a class="link-btn" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="link-icon" style="background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.35);">▶️</div>
+          <div>
+            <div class="link-title">YouTube — Krylo MC</div>
+            <div class="link-sub">@krylomcyt &bull; Videos, Shorts &amp; Skybase</div>
+          </div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link-btn" href="https://www.twitch.tv/krylomc" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="link-icon" style="background: rgba(145,70,255,0.16); border-color: rgba(145,70,255,0.4);">🟣</div>
+          <div>
+            <div class="link-title">Twitch — krylomc</div>
+            <div class="link-sub">twitch.tv/krylomc &bull; Live Streams &amp; !link</div>
+          </div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link-btn" href="https://discord.gg/sYaVJtXgQb" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="link-icon" style="background: rgba(88,101,242,0.18); border-color: rgba(88,101,242,0.4);">💬</div>
+          <div>
+            <div class="link-title">Krims Code • Support &amp; Updates</div>
+            <div class="link-sub">Official Discord HQ &amp; Bot Community</div>
+          </div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link-btn" href="https://dash.krims-code.net" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="link-icon" style="background: rgba(0,242,255,0.14); border-color: rgba(0,242,255,0.38);">⚡</div>
+          <div>
+            <div class="link-title">Krims Code AI Dashboard</div>
+            <div class="link-sub">Pro &amp; Premium Free Until June 2027</div>
+          </div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link-btn" href="/portfolio">
+        <div class="link-left">
+          <div class="link-icon" style="background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.35);">🚀</div>
+          <div>
+            <div class="link-title">Developer Portfolio</div>
+            <div class="link-sub">Projects, Bots, Fonts &amp; Web Apps</div>
+          </div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+    </section>
+
+    <div class="quick-bar">
+      <button type="button" class="mini-btn" id="copy-discord-btn">📋 Copy Discord: @krylomcyt</button>
+      <a class="mini-btn" href="mailto:contact@krims-code.net">📩 contact@krims-code.net</a>
+    </div>
+
+    <div class="footer">
+      Hosted 100% Free on <a href="https://www.krims-code.net">krims-code.net</a> &bull; Powered by <strong>KrimsDisplay</strong>
+    </div>
+  </main>
+
+  <script>
+    const phrases = [
+      'Founder of Krims Code AI™',
+      'YouTube: @krylomcyt',
+      'Twitch: twitch.tv/krylomc',
+      'Building Discord Bots & Minecraft Worlds'
+    ];
+    const tw = document.getElementById('tw-text');
+    let pIdx = 0, cIdx = 0, deleting = false;
+    function tick() {
+      const cur = phrases[pIdx];
+      tw.textContent = deleting ? cur.slice(0, --cIdx) : cur.slice(0, ++cIdx);
+      let delay = deleting ? 32 : 58;
+      if (!deleting && cIdx === cur.length) { deleting = true; delay = 1500; }
+      else if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; delay = 350; }
+      setTimeout(tick, delay);
+    }
+    tick();
+
+    const glow = document.getElementById('cursor-glow');
+    window.addEventListener('pointermove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    const copyBtn = document.getElementById('copy-discord-btn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('krylomcyt');
+        copyBtn.textContent = '✅ Copied: krylomcyt';
+        setTimeout(() => { copyBtn.textContent = '📋 Copy Discord: @krylomcyt'; }, 2000);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
