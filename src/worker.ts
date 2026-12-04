@@ -86,7 +86,9 @@ export default {
     // Serve status.html directly at root for status.krims-code.net
     if (url.hostname === 'status.krims-code.net' && (url.pathname === '/' || url.pathname === '')) {
       const statusUrl = new URL('/status', url.origin);
-      return withCors(await env.ASSETS.fetch(new Request(statusUrl.toString(), request)));
+      const res = withCors(await env.ASSETS.fetch(new Request(statusUrl.toString(), request)));
+      res.headers.set('Cache-Control', 'no-store');
+      return res;
     }
 
     // Proxy /api/* and /transcript/* requests to www.krims-code.net serverless backend
