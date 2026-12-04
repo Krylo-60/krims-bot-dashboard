@@ -852,14 +852,17 @@ function renderGuilds() {
 async function fetchAndApplyCloudSettings(guildId) {
   if (!guildId || isDemo) return;
   try {
-    const res = await fetch(`/api/guild-settings?guild_id=${guildId}`);
+    const res = await fetch(`/api/guild-settings?guild_id=${encodeURIComponent(guildId)}`, { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
       if (data && data.settings && selectedGuildId === guildId) {
-        console.log('[Cloud DB Sync] Loaded live configuration from Neon PostgreSQL for guild:', guildId);
-        applySettingsToUI(data.settings);
+        console.log('[Cloud DB Sync] Loaded live configuration for guild:', guildId);
+        isResetting = true;
+        populateFormSettings(data.settings);
         localStorage.setItem(`krims_settings_${guildId}`, JSON.stringify(data.settings));
         currentLoadedSettings = { ...data.settings };
+        hideUnsavedChangesBar();
+        setTimeout(() => { isResetting = false; }, 60);
       }
     }
   } catch (err) {
@@ -954,21 +957,7 @@ function selectGuild(guildId) {
   if (levelChanSelect) levelChanSelect.innerHTML = '<option value="none">Current Channel (Where user talked)</option>';
 
   if (guild.botActive && !isDemo) {
-    // Cloud Settings Sync
-    fetch('https://krims-code-chatbot.vercel.app/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'get_config', guildId: guild.id })
-    })
-      .then(res => res.json())
-      .then(cloudSettings => {
-        if (cloudSettings) {
-          const merged = { ...savedSettings, ...cloudSettings };
-          currentLoadedSettings = { ...merged };
-          populateFormSettings(merged);
-        }
-      })
-      .catch(e => console.error("Failed to load cloud settings:", e));
+    fetchAndApplyCloudSettings(guild.id);
   }
 
   if (guild.botActive) {
@@ -1404,13 +1393,19 @@ function initUnsavedChangesWatchers() {
 function showUnsavedChangesBar() {
   if (isResetting) return;
   const bar = document.getElementById('unsaved-changes-bar');
-  if (bar) bar.classList.add('visible');
+  if (bar) {
+    bar.style.display = '';
+    bar.classList.add('visible');
+  }
   hasUnsavedChanges = true;
 }
 
 function hideUnsavedChangesBar() {
   const bar = document.getElementById('unsaved-changes-bar');
-  if (bar) bar.classList.remove('visible');
+  if (bar) {
+    bar.classList.remove('visible');
+    bar.style.display = '';
+  }
   hasUnsavedChanges = false;
 }
 
@@ -1465,21 +1460,27 @@ function triggerAutoSave() {
     const settingsKey = `krims_settings_${selectedGuildId}`;
     localStorage.setItem(settingsKey, JSON.stringify(settings));
 
-    const unsavedBar = document.getElementById('unsaved-changes-bar');
-    if (unsavedBar) unsavedBar.style.display = 'none';
+    hideUnsavedChangesBar();
 
     if (!isDemo) {
+      const discordToken = localStorage.getItem('discord_access_token');
+      const headers = { 'Content-Type': 'application/json' };
+      if (discordToken) headers['Authorization'] = `Bearer ${discordToken}`;
       fetch('/api/guild-settings', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ guildId: selectedGuildId, settings, autoSave: true })
       })
-      .then(r => r.json())
+      .then(async r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then(() => {
         showToast('⚡ Auto-saved to Cloud Database!');
       })
       .catch(err => {
         console.warn('Auto-save network error:', err);
+        showToast('⚠️ Local saved (Cloud sync pending)');
       });
     }
   }, 400);
@@ -1726,12 +1727,18 @@ function saveSettings() {
 
   // Persist directly to Neon Lakebase PostgreSQL & Live Bot Backend
   if (!isDemo) {
+    const discordToken = localStorage.getItem('discord_access_token');
+    const headers = { 'Content-Type': 'application/json' };
+    if (discordToken) headers['Authorization'] = `Bearer ${discordToken}`;
     fetch('/api/guild-settings', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ guildId: selectedGuildId, settings, autoSave: false })
     })
-    .then(r => r.json())
+    .then(async r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
     .then(data => {
       console.log('[Cloud DB Sync] Saved successfully:', data);
       showToast('🟢 Settings saved to Cloud DB & Bot!');

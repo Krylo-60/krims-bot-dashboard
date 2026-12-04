@@ -82,7 +82,17 @@ export default async function handler(req, res) {
 
   // 2. POST: Upsert Guild Settings into Neon PostgreSQL and sync with live Discord Bot
   if (req.method === 'POST') {
-    if (!(await verifyBotId(req, res))) return;
+    const authHeader = req.headers.authorization || '';
+    let authed = false;
+    if (authHeader.startsWith('Bearer ')) {
+      try {
+        const meRes = await fetch('https://discord.com/api/users/@me', {
+          headers: { Authorization: authHeader }
+        });
+        authed = meRes.ok;
+      } catch (e) {}
+    }
+    if (!authed && !(await verifyBotId(req, res))) return;
 
     const { guildId, settings, autoSave } = req.body || {};
 
