@@ -40,10 +40,47 @@ export default {
     }
 
     const url = new URL(request.url);
+    const isAssetPath =
+      url.pathname.startsWith('/assets/') ||
+      url.pathname.startsWith('/fonts/') ||
+      url.pathname.startsWith('/audio/') ||
+      /\.(png|jpe?g|gif|webp|svg|ico|css|js|mp3|ttf|woff2?)$/i.test(url.pathname);
 
-    // Always redirect dash.krims-code.net/wiki* to www.krims-code.net/wiki
-    if (url.hostname === 'dash.krims-code.net' && (url.pathname === '/wiki' || url.pathname.startsWith('/wiki/'))) {
-      return Response.redirect(`https://www.krims-code.net${url.pathname}${url.search}`, 302);
+    // status.krims-code.net: keep root status page, /api/*, and static assets; redirect all other pages to www.krims-code.net
+    if (url.hostname === 'status.krims-code.net') {
+      const keepOnStatus =
+        url.pathname === '/' ||
+        url.pathname === '' ||
+        url.pathname === '/status' ||
+        url.pathname.startsWith('/api/') ||
+        isAssetPath;
+      if (!keepOnStatus) {
+        return Response.redirect(`https://www.krims-code.net${url.pathname}${url.search}`, 302);
+      }
+    }
+
+    // dash.krims-code.net: keep Control Room & dashboard tools; redirect public/info pages (wiki, pricing, updates, krylo, etc.) to www.krims-code.net
+    if (url.hostname === 'dash.krims-code.net') {
+      const DASH_PATHS = new Set([
+        '/',
+        '',
+        '/pro',
+        '/premium',
+        '/custombot',
+        '/server-builder',
+        '/rewards',
+        '/devcustombot',
+        '/linked-roles',
+        '/maintenance',
+      ]);
+      const keepOnDash =
+        DASH_PATHS.has(url.pathname) ||
+        url.pathname.startsWith('/api/') ||
+        url.pathname.startsWith('/transcript/') ||
+        isAssetPath;
+      if (!keepOnDash) {
+        return Response.redirect(`https://www.krims-code.net${url.pathname}${url.search}`, 302);
+      }
     }
 
     // Real live edge probe for cross-origin portal endpoints
