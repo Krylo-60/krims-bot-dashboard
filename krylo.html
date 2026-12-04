@@ -267,6 +267,7 @@
     <div class="enter-text">[ click to enter ]</div>
     <div class="enter-sub">krylo // krims-code.net</div>
   </div>
+  <audio id="bg-music" src="/audio/krims-theme.mp3" loop preload="auto"></audio>
 
   <main class="bio-card" id="tilt-card">
     <div class="top-meta">
@@ -366,43 +367,24 @@
 
     <div class="footer">
       <a href="https://www.krims-code.net">krims-code.net</a> — Home of the entire <strong>Krims Code™</strong> ecosystem
+      <div style="margin-top:6px;font-size:0.68rem;color:#475569;">♪ "Chill Wave" by Kevin MacLeod (incompetech.com) • CC BY 4.0</div>
     </div>
   </main>
 
   <script>
     const overlay = document.getElementById('enter-overlay');
     const audioBtn = document.getElementById('audio-toggle');
-    let audioCtx = null, audioOn = false, chordTimer = null;
-
-    function playAmbientChord() {
-      if (!audioCtx || !audioOn) return;
-      const notes = [220, 277.18, 329.63, 415.30]; // A major 7th cyber pad
-      notes.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.015, audioCtx.currentTime + 0.8);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.6);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 3.7);
-      });
-    }
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.volume = 0.35;
+    let audioOn = false;
 
     function setAudio(enabled) {
       audioOn = enabled;
       audioBtn.textContent = audioOn ? '🔊 Audio: ON' : '🔇 Audio: OFF';
       if (audioOn) {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        playAmbientChord();
-        clearInterval(chordTimer);
-        chordTimer = setInterval(playAmbientChord, 3800);
+        bgMusic.play().catch(() => {});
       } else {
-        clearInterval(chordTimer);
+        bgMusic.pause();
       }
     }
 
