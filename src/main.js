@@ -1,5 +1,6 @@
 import './style.css';
 import './botid-init.js';
+import './dashMode.js';
 import { KRYLO_CHANNELS } from './channelsData.js';
 import { initPriorityComputeSystem } from './priorityComputeManager.js';
 import { BOT_COMMANDS_CATALOG } from './commandsCatalog.js';

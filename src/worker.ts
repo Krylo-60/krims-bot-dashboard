@@ -9,6 +9,12 @@ export default {
   async fetch(request: Request, env: { ASSETS: { fetch: typeof fetch } }): Promise<Response> {
     const url = new URL(request.url);
 
+    // Serve status.html directly at root for status.krims-code.net
+    if (url.hostname === 'status.krims-code.net' && (url.pathname === '/' || url.pathname === '')) {
+      const statusUrl = new URL('/status.html', url.origin);
+      return env.ASSETS.fetch(new Request(statusUrl.toString(), request));
+    }
+
     // Proxy /api/* and /transcript/* requests to www.krims-code.net serverless backend
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/transcript/')) {
       const targetUrl = `https://www.krims-code.net${url.pathname}${url.search}`;
