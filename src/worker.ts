@@ -11,7 +11,7 @@ export default {
 
     // Serve status.html directly at root for status.krims-code.net
     if (url.hostname === 'status.krims-code.net' && (url.pathname === '/' || url.pathname === '')) {
-      const statusUrl = new URL('/status.html', url.origin);
+      const statusUrl = new URL('/status', url.origin);
       return env.ASSETS.fetch(new Request(statusUrl.toString(), request));
     }
 

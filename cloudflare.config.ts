@@ -1,4 +1,4 @@
-import { bindings, type CloudflareConfig } from "cf/config";
+import { bindings, triggers, type CloudflareConfig } from "cf/config";
 
 export default {
   worker: {
@@ -12,6 +12,12 @@ export default {
       runWorkerFirst: true,
       notFoundHandling: "single-page-application",
     },
+    triggers: [
+      triggers.fetch({
+        pattern: "status.krims-code.net/*",
+        zone: "krims-code.net",
+      }),
+    ],
     env: {
       ASSETS: bindings.assets(),
     },
