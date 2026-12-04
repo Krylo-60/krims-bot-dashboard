@@ -6,7 +6,34 @@
   const host = window.location.hostname.toLowerCase();
   if (!host.startsWith('dash.')) return;
 
+  const injectDashStrip = () => {
+    if (document.getElementById('krims-dash-strip')) return;
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const links = [
+      { label: '🎛️ Control Room', href: 'https://dash.krims-code.net/', match: '/' },
+      { label: '🤖 Custom Bots', href: 'https://dash.krims-code.net/custombot', match: '/custombot' },
+      { label: '🏗️ Server Builder', href: 'https://dash.krims-code.net/server-builder', match: '/server-builder' },
+      { label: '⚡ Pro', href: 'https://dash.krims-code.net/pro', match: '/pro' },
+      { label: '👑 Premium', href: 'https://dash.krims-code.net/premium', match: '/premium' },
+      { label: '💎 Rewards', href: 'https://dash.krims-code.net/rewards', match: '/rewards' },
+      { label: '🌐 Main Site', href: 'https://www.krims-code.net/', ext: true },
+      { label: '📡 Status', href: 'https://status.krims-code.net/', ext: true },
+    ];
+    const bar = document.createElement('div');
+    bar.id = 'krims-dash-strip';
+    bar.style.cssText = 'position:sticky;top:0;z-index:9998;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:rgba(7,10,18,0.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,242,255,0.22);font-family:Inter,system-ui,sans-serif;';
+    bar.innerHTML = links.map((l) => {
+      const active = l.match && path === l.match;
+      const bg = active ? 'rgba(0,242,255,0.16)' : 'rgba(255,255,255,0.04)';
+      const border = active ? 'rgba(0,242,255,0.45)' : 'rgba(255,255,255,0.1)';
+      const color = active ? '#00f2ff' : '#cbd5e1';
+      return `<a href="${l.href}" style="text-decoration:none;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:${bg};border:1px solid ${border};color:${color};white-space:nowrap;">${l.label}</a>`;
+    }).join('');
+    document.body.prepend(bar);
+  };
+
   const applyDashGateway = () => {
+    injectDashStrip();
     const loginScreen = document.getElementById('login-screen');
     const dashScreen = document.getElementById('dashboard-screen');
     if (!loginScreen) return;

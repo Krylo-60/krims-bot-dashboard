@@ -1,6 +1,6 @@
 import './style.css';
 import './botid-init.js';
-import './dashMode.js';
+import './bgMusic.js';
 import { KRYLO_CHANNELS } from './channelsData.js';
 import { initPriorityComputeSystem } from './priorityComputeManager.js';
 import { BOT_COMMANDS_CATALOG } from './commandsCatalog.js';
@@ -685,7 +685,16 @@ function claimFreeEnterprisePremium() {
   showUnsavedChangesBar();
 }
 
+function isDashboardHost() {
+  const h = window.location.hostname.toLowerCase();
+  return h.startsWith('dash.') || h === 'localhost' || h === '127.0.0.1';
+}
+
 function openDashboard() {
+  if (!isDashboardHost()) {
+    window.location.href = 'https://dash.krims-code.net/';
+    return;
+  }
   const token = localStorage.getItem('discord_access_token');
   if (token) {
     loadDiscordData(token);
