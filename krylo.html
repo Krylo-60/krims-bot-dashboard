@@ -285,18 +285,18 @@
       <div class="typewriter-row"><span id="tw-text"></span><span class="cursor"></span></div>
       <div class="badges">
         <span class="badge gold">👑 Founder</span>
-        <span class="badge cyan">🤖 Krims Code AI</span>
-        <span class="badge purple">🟣 @krylomc</span>
-        <span class="badge red">▶️ @krylomcyt</span>
+        <a class="badge cyan" href="https://www.krims-code.net" target="_blank" rel="noopener" style="text-decoration:none;">🤖 Krims Code AI</a>
+        <a class="badge purple" href="https://www.twitch.tv/krylomc" target="_blank" rel="noopener" style="text-decoration:none;">🟣 @krylomc</a>
+        <a class="badge red" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank" rel="noopener" style="text-decoration:none;">▶️ @krylomcyt</a>
       </div>
     </div>
 
     <div class="icon-dock">
-      <a class="dock-item" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank" rel="noopener" title="YouTube">▶️</a>
-      <a class="dock-item" href="https://www.twitch.tv/krylomc" target="_blank" rel="noopener" title="Twitch">🟣</a>
-      <a class="dock-item" href="https://discord.gg/sYaVJtXgQb" target="_blank" rel="noopener" title="Discord">💬</a>
+      <a class="dock-item" href="https://www.youtube.com/@krylomcyt?sub_confirmation=1" target="_blank" rel="noopener" title="YouTube (@krylomcyt)">▶️</a>
+      <a class="dock-item" href="https://www.twitch.tv/krylomc" target="_blank" rel="noopener" title="Twitch (krylomc)">🟣</a>
+      <a class="dock-item" href="https://discord.com/users/1414143825538191373" target="_blank" rel="noopener" title="Discord Profile">💬</a>
       <a class="dock-item" href="https://www.krims-code.net" target="_blank" rel="noopener" title="krims-code.net">🌐</a>
-      <a class="dock-item" href="mailto:contact@krims-code.net" title="Email">📩</a>
+      <a class="dock-item" href="mailto:contact@krims-code.net" title="contact@krims-code.net">📩</a>
     </div>
 
     <div class="discord-presence">
@@ -360,7 +360,7 @@
     </section>
 
     <div class="quick-bar">
-      <button type="button" class="mini-btn" id="copy-discord-btn">📋 Copy Discord: @krylomcyt</button>
+      <a class="mini-btn" href="https://discord.com/users/1414143825538191373" target="_blank" rel="noopener">💬 Discord Profile</a>
       <a class="mini-btn" href="https://www.krims-code.net/portfolio">🚀 View Portfolio</a>
     </div>
 
@@ -476,15 +476,6 @@
       }
     });
     window.addEventListener('pointerleave', () => { card.style.transform = ''; });
-
-    const copyBtn = document.getElementById('copy-discord-btn');
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('krylomcyt');
-        copyBtn.textContent = '✅ Copied: krylomcyt';
-        setTimeout(() => { copyBtn.textContent = '📋 Copy Discord: @krylomcyt'; }, 2000);
-      } catch (_) {}
-    });
 
     // Floating cyber particles
     const canvas = document.getElementById('particles');
