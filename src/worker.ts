@@ -41,6 +41,11 @@ export default {
 
     const url = new URL(request.url);
 
+    // Always redirect dash.krims-code.net/wiki* to www.krims-code.net/wiki
+    if (url.hostname === 'dash.krims-code.net' && (url.pathname === '/wiki' || url.pathname.startsWith('/wiki/'))) {
+      return Response.redirect(`https://www.krims-code.net${url.pathname}${url.search}`, 302);
+    }
+
     // Real live edge probe for cross-origin portal endpoints
     if (url.pathname === '/api/probe') {
       const results = await Promise.all(

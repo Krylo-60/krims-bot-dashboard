@@ -4792,6 +4792,22 @@
       if (overlay) overlay.classList.toggle('active');
     }
 
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'h') {
+        e.preventDefault();
+        const sidebar = document.querySelector('.wiki-sidebar');
+        if (!sidebar) return;
+        if (window.innerWidth <= 1024) {
+          toggleSidebar();
+        } else {
+          sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          sidebar.style.boxShadow = '0 0 0 2px #00f2ff, 0 0 28px rgba(0,242,255,0.35)';
+          setTimeout(() => { sidebar.style.boxShadow = ''; }, 900);
+          sidebar.querySelector('.nav-item')?.focus?.();
+        }
+      }
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.wiki-sidebar .nav-item').forEach(item => {
         item.addEventListener('click', () => {
