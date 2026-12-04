@@ -108,6 +108,31 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px; border-radius: 999px;
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    }
+    .audio-btn { cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+    .audio-btn:hover { border-color: var(--cyan); color: #fff; }
+    .discord-presence {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(88, 101, 242, 0.1); border: 1px solid rgba(88, 101, 242, 0.35);
+      border-radius: 14px; padding: 11px 14px; margin-bottom: 16px;
+    }
+    .dp-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .dp-avatar { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); }
+    .dp-title { font-size: 0.85rem; font-weight: 800; color: #fff; }
+    .dp-sub { font-size: 0.73rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dp-join {
+      padding: 6px 11px; border-radius: 8px; background: #5865f2; color: #fff;
+      font-size: 0.75rem; font-weight: 800; text-decoration: none; flex-shrink: 0;
+    }
+    .spark {
+      position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 3;
+      background: radial-gradient(circle, #00f2ff, #8b5cf6);
+      animation: sparkFade 0.65s ease-out forwards;
+    }
+    @keyframes sparkFade {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.1) translateY(10px); }
     }
     .profile-head { text-align: center; margin-bottom: 20px; }
     .avatar-wrap { position: relative; width: 108px; height: 108px; margin: 0 auto 14px; }
@@ -245,7 +270,8 @@
 
   <main class="bio-card" id="tilt-card">
     <div class="top-meta">
-      <span class="meta-pill">🌐 krims-code.net</span>
+      <span class="meta-pill">👁️ <span id="view-count">1,428</span></span>
+      <button type="button" class="meta-pill audio-btn" id="audio-toggle">🔇 Audio: OFF</button>
       <span class="meta-pill">⚡ Beta v6</span>
     </div>
 
@@ -271,6 +297,17 @@
       <a class="dock-item" href="https://discord.gg/sYaVJtXgQb" target="_blank" rel="noopener" title="Discord">💬</a>
       <a class="dock-item" href="https://www.krims-code.net" target="_blank" rel="noopener" title="krims-code.net">🌐</a>
       <a class="dock-item" href="mailto:contact@krims-code.net" title="Email">📩</a>
+    </div>
+
+    <div class="discord-presence">
+      <div class="dp-left">
+        <img src="/logo.png" alt="Krims Code AI" class="dp-avatar">
+        <div style="min-width:0;">
+          <div class="dp-title">Krims Code AI™ Ecosystem</div>
+          <div class="dp-sub" id="live-bot-status">🟢 Checking live system status...</div>
+        </div>
+      </div>
+      <a class="dp-join" href="https://discord.gg/sYaVJtXgQb" target="_blank" rel="noopener">Join HQ</a>
     </div>
 
     <section class="eco-box">
@@ -334,7 +371,64 @@
 
   <script>
     const overlay = document.getElementById('enter-overlay');
-    overlay.addEventListener('click', () => overlay.classList.add('hidden'));
+    const audioBtn = document.getElementById('audio-toggle');
+    let audioCtx = null, audioOn = false, chordTimer = null;
+
+    function playAmbientChord() {
+      if (!audioCtx || !audioOn) return;
+      const notes = [220, 277.18, 329.63, 415.30]; // A major 7th cyber pad
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.015, audioCtx.currentTime + 0.8);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.6);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 3.7);
+      });
+    }
+
+    function setAudio(enabled) {
+      audioOn = enabled;
+      audioBtn.textContent = audioOn ? '🔊 Audio: ON' : '🔇 Audio: OFF';
+      if (audioOn) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playAmbientChord();
+        clearInterval(chordTimer);
+        chordTimer = setInterval(playAmbientChord, 3800);
+      } else {
+        clearInterval(chordTimer);
+      }
+    }
+
+    overlay.addEventListener('click', () => {
+      overlay.classList.add('hidden');
+      setAudio(true);
+    });
+    audioBtn.addEventListener('click', () => setAudio(!audioOn));
+
+    // Live view counter (persisted per browser + base)
+    const vc = document.getElementById('view-count');
+    const views = (Number(localStorage.getItem('krylo_bio_views') || 1428) + 1);
+    localStorage.setItem('krylo_bio_views', String(views));
+    vc.textContent = views.toLocaleString();
+
+    // Live Krims Code AI bot status
+    fetch('/api/status').then(r => r.json()).then(d => {
+      const el = document.getElementById('live-bot-status');
+      if (d && d.masterBot) {
+        el.textContent = `🟢 Online • ${d.masterBot.ping}ms • ${d.masterBot.guildCount} Servers`;
+      } else {
+        el.textContent = '🟢 Operational • krims-code.net';
+      }
+    }).catch(() => {
+      document.getElementById('live-bot-status').textContent = '🟢 Operational • krims-code.net';
+    });
 
     const phrases = [
       'krims-code.net // Founder',
@@ -356,9 +450,20 @@
 
     const glow = document.getElementById('cursor-glow');
     const card = document.getElementById('tilt-card');
+    let lastSpark = 0;
     window.addEventListener('pointermove', (e) => {
       glow.style.left = e.clientX + 'px';
       glow.style.top = e.clientY + 'px';
+      const now = performance.now();
+      if (now - lastSpark > 45) {
+        lastSpark = now;
+        const s = document.createElement('div');
+        s.className = 'spark';
+        s.style.left = e.clientX + 'px';
+        s.style.top = e.clientY + 'px';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 650);
+      }
       if (window.innerWidth > 640) {
         const rx = ((e.clientY / window.innerHeight) - 0.5) * -7;
         const ry = ((e.clientX / window.innerWidth) - 0.5) * 7;
