@@ -32,8 +32,116 @@
     document.body.prepend(bar);
   };
 
+  const applyTierKeyGate = () => {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (path !== '/pro' && path !== '/premium') return;
+    const tier = path === '/premium' ? 'premium' : 'pro';
+    const tierLabel = tier === 'premium' ? 'Krims Premium' : 'Krims Pro';
+    const accent = tier === 'premium' ? '#f59e0b' : '#818cf8';
+    const storageKey = `krims_dash_key_${tier}`;
+
+    const mainEl = document.querySelector('main.container') || document.querySelector('main');
+    if (!mainEl) return;
+
+    const existingUnlock = localStorage.getItem(storageKey);
+    if (existingUnlock) return;
+
+    const originalHtml = mainEl.innerHTML;
+    let activeChallenge = '';
+
+    mainEl.innerHTML = `
+      <div style="max-width:520px;margin:40px auto;padding:28px;border-radius:20px;background:rgba(13,18,32,0.94);border:1px solid ${accent}55;box-shadow:0 20px 60px rgba(0,0,0,0.55);text-align:center;">
+        <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:${accent}1a;border:1px solid ${accent}55;color:${accent};font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;margin-bottom:14px;">
+          🔐 KEY-GATED WORKSPACE // ${tier.toUpperCase()}
+        </div>
+        <h1 style="font-family:'Orbitron',sans-serif;font-size:1.65rem;color:#fff;margin-bottom:8px;">
+          Unlock ${tierLabel} Dashboard
+        </h1>
+        <p style="color:#94a3b8;font-size:0.9rem;line-height:1.55;margin-bottom:22px;">
+          Enter your Discord User ID and ${tierLabel} License Key (<code style="color:${accent};">KRIMS-${tier === 'premium' ? 'PREM' : 'PRO'}-XXXX</code>). We will DM a 6-digit verification code to open this dashboard.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;text-align:left;">
+          <input id="gate-user-id" type="text" placeholder="Discord User ID (17–20 digits)" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#070a12;color:#fff;font-size:0.92rem;outline:none;" />
+          <input id="gate-license-key" type="text" placeholder="License Key (e.g. KRIMS-${tier === 'premium' ? 'PREM' : 'PRO'}-XXXXXX)" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#070a12;color:#fff;font-size:0.92rem;outline:none;font-family:'JetBrains Mono',monospace;" />
+          <button id="gate-send-btn" type="button" style="padding:12px 16px;border-radius:10px;border:none;cursor:pointer;background:${accent};color:#050811;font-weight:800;font-size:0.94rem;">
+            📩 Send 6-Digit DM Verification Code
+          </button>
+        </div>
+
+        <div id="gate-step-2" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);text-align:left;">
+          <input id="gate-dm-code" type="text" maxlength="6" placeholder="Enter 6-digit code from Discord DM" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid ${accent}66;background:#070a12;color:#fff;font-size:1rem;letter-spacing:0.2em;text-align:center;font-family:'JetBrains Mono',monospace;margin-bottom:10px;outline:none;" />
+          <button id="gate-verify-btn" type="button" style="width:100%;padding:12px 16px;border-radius:10px;border:none;cursor:pointer;background:#10b981;color:#04120c;font-weight:800;font-size:0.94rem;">
+            🔓 Verify &amp; Open ${tierLabel} Dashboard
+          </button>
+        </div>
+
+        <div id="gate-status" style="margin-top:14px;font-size:0.85rem;color:#94a3b8;"></div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:0.82rem;">
+          <a href="https://dash.krims-code.net/rewards" style="color:${accent};text-decoration:none;font-weight:700;">💎 Get a Key in Rewards</a>
+          <span style="color:#475569;">•</span>
+          <a href="https://www.krims-code.net/${tier}" style="color:#94a3b8;text-decoration:none;">🌐 View Public ${tierLabel} Info</a>
+        </div>
+      </div>
+    `;
+
+    const statusEl = document.getElementById('gate-status');
+    const setStatus = (msg, ok) => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.style.color = ok === true ? '#34d399' : ok === false ? '#f87171' : '#94a3b8';
+    };
+
+    document.getElementById('gate-send-btn')?.addEventListener('click', async () => {
+      const userId = document.getElementById('gate-user-id')?.value.trim();
+      const licenseToken = document.getElementById('gate-license-key')?.value.trim();
+      setStatus('⏳ Sending 6-digit code to your Discord DMs...', null);
+      try {
+        const res = await fetch('/api/subscribe-dm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'send_license_code', userId, licenseToken, targetTier: tier }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          setStatus(data.error || 'Could not send DM verification code.', false);
+          return;
+        }
+        activeChallenge = data.challengeToken;
+        document.getElementById('gate-step-2').style.display = 'block';
+        setStatus(data.message || '📩 Code sent! Check your Discord DMs.', true);
+      } catch (err) {
+        setStatus('Network error contacting verification server.', false);
+      }
+    });
+
+    document.getElementById('gate-verify-btn')?.addEventListener('click', async () => {
+      const userId = document.getElementById('gate-user-id')?.value.trim();
+      const code = document.getElementById('gate-dm-code')?.value.trim();
+      setStatus('⏳ Verifying code...', null);
+      try {
+        const res = await fetch('/api/subscribe-dm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'verify_license_code', userId, code, targetTier: tier, challengeToken: activeChallenge }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          setStatus(data.error || 'Invalid or expired code.', false);
+          return;
+        }
+        localStorage.setItem(storageKey, JSON.stringify({ userId, unlockedAt: Date.now(), tier }));
+        mainEl.innerHTML = originalHtml;
+      } catch {
+        setStatus('Network error verifying code.', false);
+      }
+    });
+  };
+
   const applyDashGateway = () => {
     injectDashStrip();
+    applyTierKeyGate();
     const loginScreen = document.getElementById('login-screen');
     const dashScreen = document.getElementById('dashboard-screen');
     if (!loginScreen) return;
