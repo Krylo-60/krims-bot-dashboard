@@ -1,5 +1,6 @@
 import { initBotId } from 'botid/client/core';
 import './vercel-telemetry.js';
+import './bgMusic.js';
 
 let botIdInitialized = false;
 
