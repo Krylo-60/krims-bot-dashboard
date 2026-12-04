@@ -270,7 +270,7 @@
 
   <main class="bio-card" id="tilt-card">
     <div class="top-meta">
-      <span class="meta-pill">👁️ <span id="view-count">1,428</span></span>
+      <span class="meta-pill">👁️ <span id="view-count">--</span></span>
       <button type="button" class="meta-pill audio-btn" id="audio-toggle">🔇 Audio: OFF</button>
       <span class="meta-pill">⚡ Beta v6</span>
     </div>
@@ -412,11 +412,16 @@
     });
     audioBtn.addEventListener('click', () => setAudio(!audioOn));
 
-    // Live view counter (persisted per browser + base)
-    const vc = document.getElementById('view-count');
-    const views = (Number(localStorage.getItem('krylo_bio_views') || 1428) + 1);
-    localStorage.setItem('krylo_bio_views', String(views));
-    vc.textContent = views.toLocaleString();
+    // 100% real global view counter stored in Neon Postgres
+    fetch('/api/bio-views', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        const vc = document.getElementById('view-count');
+        vc.textContent = typeof d?.views === 'number' ? d.views.toLocaleString() : '1';
+      })
+      .catch(() => {
+        document.getElementById('view-count').textContent = '1';
+      });
 
     // Live Krims Code AI bot status
     fetch('/api/status').then(r => r.json()).then(d => {

@@ -42,6 +42,23 @@ export default async function handler(req, res) {
     return;
   }
 
+  const isBioViews = req.query?.mode === 'bio_views' || (req.url && req.url.startsWith('/api/bio-views'));
+  if (isBioViews) {
+    const db = getTranscriptPool();
+    if (!db) return res.status(200).json({ views: null });
+    try {
+      await db.query(`CREATE TABLE IF NOT EXISTS page_views (slug TEXT PRIMARY KEY, views BIGINT NOT NULL DEFAULT 0)`);
+      const { rows } = await db.query(
+        `INSERT INTO page_views (slug, views) VALUES ('krylo', 1)
+         ON CONFLICT (slug) DO UPDATE SET views = page_views.views + 1
+         RETURNING views`
+      );
+      return res.status(200).json({ views: Number(rows[0]?.views || 1) });
+    } catch {
+      return res.status(200).json({ views: null });
+    }
+  }
+
   const isTranscriptSave = req.query?.mode === 'transcript_save' || (req.url && req.url.startsWith('/api/transcripts'));
   if (isTranscriptSave) {
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
