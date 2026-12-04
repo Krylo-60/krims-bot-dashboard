@@ -168,6 +168,32 @@
           <div><div class="svc-name">Krims Code Pro</div><div class="svc-url">Dedicated Fleet Instance</div></div>
           <div class="svc-right"><span class="pill-wait" id="fleet-pro">Checking...</span></div>
         </div>
+        <div class="service-row">
+          <div><div class="svc-name">Krims Twitch Bridge</div><div class="svc-url" id="fleet-twitch-sub">Live Stream & !link Listener</div></div>
+          <div class="svc-right"><span class="pill-wait" id="fleet-twitch">Checking...</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>⚡ Krims API, CLI & Cloud Runtime</h2>
+      <div id="runtime-list">
+        <div class="service-row">
+          <div><div class="svc-name">Krims API Gateway</div><div class="svc-url">https://www.krims-code.net/api/status</div></div>
+          <div class="svc-right"><span class="pill-wait" id="rt-api">Checking...</span></div>
+        </div>
+        <div class="service-row">
+          <div><div class="svc-name">Krims CLI & Command Engine</div><div class="svc-url" id="rt-cli-sub">Slash & Prefix Runtime</div></div>
+          <div class="svc-right"><span class="pill-wait" id="rt-cli">Checking...</span></div>
+        </div>
+        <div class="service-row">
+          <div><div class="svc-name">Top.gg Vote Webhook</div><div class="svc-url">https://krims-code.net/api/topgg/webhook</div></div>
+          <div class="svc-right"><span class="pill-wait" id="rt-topgg">Checking...</span></div>
+        </div>
+        <div class="service-row">
+          <div><div class="svc-name">Cloud Shard Infrastructure</div><div class="svc-url" id="rt-infra-sub">Krims Dedicated Cloud Shards</div></div>
+          <div class="svc-right"><span class="pill-wait" id="rt-infra">Checking...</span></div>
+        </div>
       </div>
     </section>
 
@@ -179,10 +205,11 @@
   </main>
 
   <footer>
-    <a href="/">Dashboard</a>
-    <a href="/krylo">Krylo Bio</a>
-    <a href="/updates">Updates</a>
-    <a href="/api/status" target="_blank">Raw JSON API</a>
+    <a href="https://dash.krims-code.net/">Dashboard</a>
+    <a href="https://www.krims-code.net/">Main Portal</a>
+    <a href="https://www.krims-code.net/krylo">Krylo Bio</a>
+    <a href="https://www.krims-code.net/updates">Updates</a>
+    <a href="https://www.krims-code.net/api/status" target="_blank">Raw JSON API</a>
   </footer>
 
   <script>
@@ -237,34 +264,91 @@
       box.innerHTML = all.map((ep, i) => renderEndpointRow(ep, i)).join('');
     }
 
+    let uptimeBaseMs = null;
+    let uptimeSyncedAt = 0;
+    let lastSyncTimeStr = '--:--:--';
+    let nextSyncIn = 15;
+    let isRefreshing = false;
+
+    function formatUptime(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return d > 0 ? `${d}d ${h}h ${m}m ${s}s` : `${h}h ${m}m ${s}s`;
+    }
+
+    function tickClock() {
+      const nowStr = new Date().toLocaleTimeString();
+      if (uptimeBaseMs !== null) {
+        const liveUptime = uptimeBaseMs + (Date.now() - uptimeSyncedAt);
+        document.getElementById('val-uptime').textContent = formatUptime(liveUptime);
+      }
+      if (nextSyncIn > 0) nextSyncIn -= 1;
+      const el = document.getElementById('last-updated');
+      if (el) {
+        el.textContent = `Live Telemetry • ${nowStr} • Synced ${lastSyncTimeStr} (next in ${nextSyncIn}s)`;
+      }
+    }
+
     async function refreshStatus() {
+      if (isRefreshing) return;
+      isRefreshing = true;
       const btn = document.getElementById('refresh-btn');
       btn.textContent = '⏳ Checking...';
       try {
+        const t0 = performance.now();
         const res = await fetch('/api/status', { cache: 'no-store' });
+        const apiMs = Math.round(performance.now() - t0);
         const data = await res.json();
         const m = data.masterBot || {};
+        const fleet = data.fleet || {};
+        const infra = data.infrastructure || {};
         const online = Boolean(m.isOnline);
+
+        if (typeof m.uptimeMs === 'number') {
+          uptimeBaseMs = m.uptimeMs;
+          uptimeSyncedAt = Date.now();
+        }
+        lastSyncTimeStr = new Date().toLocaleTimeString();
+        nextSyncIn = 15;
 
         document.getElementById('hero-banner').className = online ? 'hero-banner' : 'hero-banner degraded';
         document.getElementById('main-dot').className = online ? 'pulse-dot' : 'pulse-dot off';
         document.getElementById('main-headline').textContent = online
           ? 'All Systems Operational'
           : 'Bot Offline or Restarting';
-        document.getElementById('last-updated').textContent =
-          `Live Telemetry • Updated ${new Date().toLocaleTimeString()} • Real data from /api/status`;
 
-        document.getElementById('val-uptime').textContent = m.uptimeFormatted || '--';
+        document.getElementById('val-uptime').textContent =
+          typeof m.uptimeMs === 'number' ? formatUptime(m.uptimeMs) : (m.uptimeFormatted || '--');
         document.getElementById('val-ping').textContent = typeof m.ping === 'number' ? `${m.ping} ms` : '--';
         document.getElementById('val-guilds').textContent = m.guildCount ?? '--';
         document.getElementById('val-members').textContent = m.memberCount ?? '--';
 
         setBadge('fleet-master', online, online ? `ONLINE (${m.ping ?? 0}ms)` : 'OFFLINE');
-        const fleet = data.fleet || {};
         setBadge('fleet-alpha', Boolean(fleet.alpha?.isOnline));
         setBadge('fleet-beta', Boolean(fleet.beta?.isOnline));
         setBadge('fleet-premium', Boolean(fleet.premium?.isOnline));
         setBadge('fleet-pro', Boolean(fleet.pro?.isOnline));
+
+        const twitch = fleet.twitch || {};
+        const ch = Array.isArray(twitch.channels) && twitch.channels.length ? twitch.channels.join(', ') : `#${twitch.username || 'kryloplaysmc'}`;
+        document.getElementById('fleet-twitch-sub').textContent = `Twitch Helix & Chat (${ch})`;
+        setBadge('fleet-twitch', Boolean(twitch.isOnline), twitch.isOnline ? 'ONLINE' : 'OFFLINE');
+
+        setBadge('rt-api', res.ok, res.ok ? `OPERATIONAL (${apiMs}ms)` : `HTTP ${res.status}`);
+        document.getElementById('rt-cli-sub').textContent =
+          `${m.commandsCount ?? 100}+ Commands • ${infra.nodeVersion || 'Node.js'} • ${infra.memoryMb ?? '--'} MB RAM`;
+        setBadge('rt-cli', online, online ? 'ACTIVE' : 'OFFLINE');
+
+        const topggOk = String(infra.topggWebhookStatus || '').toUpperCase() === 'ONLINE';
+        setBadge('rt-topgg', topggOk, topggOk ? 'ONLINE' : (infra.topggWebhookStatus || 'OFFLINE'));
+
+        const customCount = data.customBots?.count ?? 0;
+        document.getElementById('rt-infra-sub').textContent =
+          `${infra.cloudProvider || 'Krims Cloud Shards'} • ${customCount} Custom Bot Shards`;
+        setBadge('rt-infra', online, online ? 'SYNCED' : 'DEGRADED');
       } catch {
         document.getElementById('hero-banner').className = 'hero-banner degraded';
         document.getElementById('main-dot').className = 'pulse-dot off';
@@ -272,10 +356,12 @@
       }
       await checkEndpoints();
       btn.textContent = '🔄 Refresh Now';
+      isRefreshing = false;
     }
 
     document.getElementById('refresh-btn').addEventListener('click', refreshStatus);
     refreshStatus();
+    setInterval(tickClock, 1000);
     setInterval(refreshStatus, 15000);
   </script>
 </body>

@@ -24,7 +24,10 @@ function withCors(response: Response): Response {
 }
 
 const PROBE_TARGETS = [
-  { name: 'Main Portal & API', url: 'https://www.krims-code.net/api/status' },
+  { name: 'Krims Main Portal', url: 'https://www.krims-code.net/' },
+  { name: 'Krims Telemetry API', url: 'https://www.krims-code.net/api/status' },
+  { name: 'Krims Custom Bot Spawner', url: 'https://www.krims-code.net/custombot' },
+  { name: 'Krims Rewards Engine', url: 'https://www.krims-code.net/rewards' },
   { name: 'Skybase YouTube Verifier', url: 'https://www.krims-code.net/skybase' },
   { name: 'Krylo Bio & Ecosystem Hub', url: 'https://www.krims-code.net/krylo' },
   { name: 'Krims Wiki & Docs', url: 'https://www.krims-code.net/wiki' },
