@@ -174,7 +174,7 @@
     <section class="section-card">
       <h2>🌐 Live Endpoint Latency Checks</h2>
       <div id="endpoints-list"></div>
-      <p class="note">Every latency number above is measured live from your browser right now — nothing is hardcoded.</p>
+      <p class="note">Measured live from your browser and Cloudflare edge probes — zero hardcoded values.</p>
     </section>
   </main>
 
@@ -186,11 +186,9 @@
   </footer>
 
   <script>
-    const ENDPOINTS = [
-      { name: 'Main Portal & API', url: 'https://www.krims-code.net/api/status' },
+    const BROWSER_ENDPOINTS = [
       { name: 'Edge Dashboard (Cloudflare)', url: 'https://dash.krims-code.net/' },
-      { name: 'Skybase YouTube Verifier', url: 'https://www.krims-code.net/skybase' },
-      { name: 'Ticket Transcript Viewer', url: 'https://www.krims-code.net/transcript/health-check' },
+      { name: 'Status Telemetry Edge', url: 'https://status.krims-code.net/' },
     ];
 
     function setBadge(id, isOnline, label) {
@@ -200,28 +198,43 @@
       el.textContent = label || (isOnline ? 'ONLINE' : 'OFFLINE');
     }
 
+    function renderEndpointRow(ep, i) {
+      const latText = ep.status === 0 ? 'Timeout' : `${ep.latencyMs} ms`;
+      const badgeClass = ep.ok ? 'pill-ok' : 'pill-err';
+      const badgeText = ep.status === 0 ? 'UNREACHABLE' : `HTTP ${ep.status}`;
+      return `
+        <div class="service-row">
+          <div><div class="svc-name">${ep.name}</div><div class="svc-url">${ep.url}</div></div>
+          <div class="svc-right"><span id="ep-lat-${i}" class="svc-url">${latText}</span><span id="ep-st-${i}" class="${badgeClass}">${badgeText}</span></div>
+        </div>
+      `;
+    }
+
     async function checkEndpoints() {
       const box = document.getElementById('endpoints-list');
-      box.innerHTML = ENDPOINTS.map((e, i) => `
-        <div class="service-row">
-          <div><div class="svc-name">${e.name}</div><div class="svc-url">${e.url}</div></div>
-          <div class="svc-right"><span id="ep-lat-${i}" class="svc-url">-- ms</span><span id="ep-st-${i}" class="pill-wait">Pinging...</span></div>
-        </div>
-      `).join('');
+      if (!box.innerHTML.trim()) {
+        box.innerHTML = `<div class="service-row"><div><div class="svc-name">Probing live endpoints...</div></div><div class="svc-right"><span class="pill-wait">Pinging...</span></div></div>`;
+      }
 
-      await Promise.all(ENDPOINTS.map(async (ep, i) => {
+      const browserChecks = Promise.all(BROWSER_ENDPOINTS.map(async (ep) => {
         const t0 = performance.now();
         try {
           const res = await fetch(ep.url, { cache: 'no-store' });
-          const ms = Math.round(performance.now() - t0);
-          document.getElementById(`ep-lat-${i}`).textContent = `${ms} ms`;
-          const ok = res.status < 500;
-          setBadge(`ep-st-${i}`, ok, ok ? `HTTP ${res.status}` : `HTTP ${res.status}`);
+          const latencyMs = Math.round(performance.now() - t0);
+          return { name: ep.name, url: ep.url, status: res.status, ok: res.status >= 200 && res.status < 400, latencyMs };
         } catch {
-          document.getElementById(`ep-lat-${i}`).textContent = 'Timeout';
-          setBadge(`ep-st-${i}`, false, 'UNREACHABLE');
+          return { name: ep.name, url: ep.url, status: 0, ok: false, latencyMs: Math.round(performance.now() - t0) };
         }
       }));
+
+      const edgeChecks = fetch('https://status.krims-code.net/api/probe', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((d) => Array.isArray(d.results) ? d.results : [])
+        .catch(() => []);
+
+      const [edgeResults, browserResults] = await Promise.all([edgeChecks, browserChecks]);
+      const all = [...edgeResults, ...browserResults];
+      box.innerHTML = all.map((ep, i) => renderEndpointRow(ep, i)).join('');
     }
 
     async function refreshStatus() {

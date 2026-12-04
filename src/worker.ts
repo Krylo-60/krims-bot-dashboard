@@ -5,20 +5,91 @@ const MAINTENANCE_MODE = false;
 const BYPASS_PREFIXES = ['/fonts/', '/assets/', '/kpb-vault', '/maintenance'];
 const BYPASS_EXACT = new Set(['/logo.png', '/favicon.ico']);
 
+const CORS_HEADERS: Record<string, string> = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+function withCors(response: Response): Response {
+  const headers = new Headers(response.headers);
+  for (const [k, v] of Object.entries(CORS_HEADERS)) {
+    headers.set(k, v);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+const PROBE_TARGETS = [
+  { name: 'Main Portal & API', url: 'https://www.krims-code.net/api/status' },
+  { name: 'Skybase YouTube Verifier', url: 'https://www.krims-code.net/skybase' },
+  { name: 'Krylo Bio & Ecosystem Hub', url: 'https://www.krims-code.net/krylo' },
+  { name: 'Krims Wiki & Docs', url: 'https://www.krims-code.net/wiki' },
+];
+
 export default {
   async fetch(request: Request, env: { ASSETS: { fetch: typeof fetch } }): Promise<Response> {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
     const url = new URL(request.url);
+
+    // Real live edge probe for cross-origin portal endpoints
+    if (url.pathname === '/api/probe') {
+      const results = await Promise.all(
+        PROBE_TARGETS.map(async (target) => {
+          const t0 = Date.now();
+          try {
+            const res = await fetch(target.url, {
+              method: 'GET',
+              headers: { 'Cache-Control': 'no-cache' },
+            });
+            const latencyMs = Date.now() - t0;
+            return {
+              name: target.name,
+              url: target.url,
+              status: res.status,
+              ok: res.status >= 200 && res.status < 400,
+              latencyMs,
+            };
+          } catch {
+            return {
+              name: target.name,
+              url: target.url,
+              status: 0,
+              ok: false,
+              latencyMs: Date.now() - t0,
+            };
+          }
+        })
+      );
+      return new Response(
+        JSON.stringify({ checkedAt: new Date().toISOString(), results }),
+        {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'no-store',
+            ...CORS_HEADERS,
+          },
+        }
+      );
+    }
 
     // Serve status.html directly at root for status.krims-code.net
     if (url.hostname === 'status.krims-code.net' && (url.pathname === '/' || url.pathname === '')) {
       const statusUrl = new URL('/status', url.origin);
-      return env.ASSETS.fetch(new Request(statusUrl.toString(), request));
+      return withCors(await env.ASSETS.fetch(new Request(statusUrl.toString(), request)));
     }
 
     // Proxy /api/* and /transcript/* requests to www.krims-code.net serverless backend
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/transcript/')) {
       const targetUrl = `https://www.krims-code.net${url.pathname}${url.search}`;
-      return fetch(new Request(targetUrl, request));
+      return withCors(await fetch(new Request(targetUrl, request)));
     }
 
     if (MAINTENANCE_MODE) {
@@ -34,11 +105,12 @@ export default {
           headers: {
             'Content-Type': 'text/html; charset=utf-8',
             'Cache-Control': 'no-store',
+            ...CORS_HEADERS,
           },
         });
       }
     }
 
-    return env.ASSETS.fetch(request);
+    return withCors(await env.ASSETS.fetch(request));
   },
 };
