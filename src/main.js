@@ -476,6 +476,10 @@ function initMobileMenu() {
 // ==========================================
 function loginWithDiscord(e) {
   if (e) e.preventDefault();
+  if (!isDashboardHost()) {
+    window.location.href = 'https://dash.krims-code.net/';
+    return;
+  }
   const token = localStorage.getItem('discord_access_token');
   if (token) {
     loadDiscordData(token);
