@@ -81,7 +81,6 @@ export default {
         '/premium',
         '/custombot',
         '/server-builder',
-        '/rewards',
         '/devcustombot',
         '/linked-roles',
         '/maintenance',
