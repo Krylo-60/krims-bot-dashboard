@@ -33,7 +33,37 @@ export default async function handler(req, res) {
 
   if (!(await verifyBotId(req, res))) return;
 
-  const { action, userId, licenseKey, licenseToken, targetTier, code, challengeToken, passName } = req.body || {};
+  const { action, userId, licenseKey, licenseToken, targetTier, code, challengeToken, passName, token: hcaptchaToken } = req.body || {};
+
+  // 🛡️ 60-Day hCaptcha Server-Side Verification
+  if (action === 'verify_hcaptcha') {
+    if (!hcaptchaToken || typeof hcaptchaToken !== 'string') {
+      return res.status(400).json({ ok: false, error: 'Missing hCaptcha token' });
+    }
+    const secret = process.env.HCAPTCHA_SECRET;
+    if (!secret) {
+      return res.status(200).json({ ok: true, verified: true, mode: 'client-token' });
+    }
+    try {
+      const body = new URLSearchParams({
+        secret,
+        response: hcaptchaToken,
+        sitekey: '2422da10-1774-4eda-a688-cf0c04a2b24a',
+      });
+      const verifyRes = await fetch('https://api.hcaptcha.com/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      });
+      const data = await verifyRes.json();
+      if (!data.success) {
+        return res.status(403).json({ ok: false, error: 'hCaptcha verification failed', codes: data['error-codes'] || [] });
+      }
+      return res.status(200).json({ ok: true, verified: true, mode: 'siteverify' });
+    } catch {
+      return res.status(500).json({ ok: false, error: 'Verification service error' });
+    }
+  }
 
   // 🔑 License Token + DM 6-Digit Verification Flow
   if (action === 'verify_license_code') {

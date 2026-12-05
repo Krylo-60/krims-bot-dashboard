@@ -37,10 +37,10 @@
       const msgEl = document.getElementById('krims-hcaptcha-msg');
       if (msgEl) msgEl.textContent = '⏳ Verifying...';
       try {
-        const res = await fetch('/api/verify-hcaptcha', {
+        const res = await fetch('/api/subscribe-dm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token }),
+          body: JSON.stringify({ action: 'verify_hcaptcha', token }),
         });
         const data = await res.json();
         if (res.ok && data.ok) {
