@@ -243,10 +243,10 @@
         </p>
 
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:34px;">
-          <button type="button" id="dash-gateway-login-btn" style="padding:14px 26px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,#00f2ff,#3b82f6);color:#050811;font-weight:800;font-size:0.96rem;box-shadow:0 10px 28px rgba(0,242,255,0.28);">
+          <a id="dash-gateway-login-btn" href="https://discord.com/api/oauth2/authorize?client_id=1523794466740371586&redirect_uri=https%3A%2F%2Fdash.krims-code.net&response_type=token&scope=identify%20guilds" style="display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:12px;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#00f2ff,#3b82f6);color:#050811;font-weight:800;font-size:0.96rem;box-shadow:0 10px 28px rgba(0,242,255,0.28);">
             🔐 Login with Discord to Manage Servers
-          </button>
-          <a href="https://www.krims-code.net" style="padding:14px 22px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-weight:700;font-size:0.94rem;">
+          </a>
+          <a href="https://www.krims-code.net" style="display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-weight:700;font-size:0.94rem;">
             🌐 Main Website (krims-code.net) ↗
           </a>
         </div>
@@ -282,10 +282,11 @@
 
     const gwBtn = document.getElementById('dash-gateway-login-btn');
     if (gwBtn) {
-      gwBtn.addEventListener('click', () => {
-        const topLogin = document.getElementById('discord-login-btn');
-        if (topLogin) topLogin.click();
-        else if (typeof window.openDashboard === 'function') window.openDashboard();
+      gwBtn.addEventListener('click', (e) => {
+        if (localStorage.getItem('discord_access_token') && typeof window.openDashboard === 'function') {
+          e.preventDefault();
+          window.openDashboard();
+        }
       });
     }
   };
