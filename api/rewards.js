@@ -13,17 +13,17 @@ export default async function handler(req, res) {
 
   // 1. POST: Mint and Issue Cryptographic License Key for Unlocked Passes
   if (req.method === 'POST') {
-    const { action, passId, passName, cost, userId, userName, currentBalance, sendDm } = req.body || {};
-    const isBetaFreeClaim = passId === 'pass_pro_beta' || passId === 'pass_premium_beta';
-    if (!isBetaFreeClaim && !(await verifyBotId(req, res))) return;
+    if (!(await verifyBotId(req, res))) return;
 
     try {
+      const { action, passId, passName, cost, userId, userName, currentBalance, sendDm } = req.body || {};
+
       const passCatalog = {
         pass_7d: { tier: 'sprint', codePrefix: 'SPRI', days: 7, cost: 2500, name: '7-Day Premium Sprint' },
         pass_30d: { tier: 'pro', codePrefix: 'PRO', days: 30, cost: 8000, name: '30-Day Pro Season Pass' },
         pass_lifetime: { tier: 'enterprise', codePrefix: 'LIFE', days: null, cost: 25000, name: 'Enterprise Lifetime Access' },
-        pass_pro_beta: { tier: 'pro', codePrefix: 'PRO', days: null, cost: 0, name: 'Krims Pro Beta v6 Key (Free until June 2027)' },
-        pass_premium_beta: { tier: 'premium', codePrefix: 'PREM', days: null, cost: 0, name: 'Krims Premium Beta v6 Key (Free until June 2027)' }
+        pass_pro_beta: { tier: 'pro', codePrefix: 'PRO', days: null, cost: 5000, name: 'Krims Pro Key (Beta v6)' },
+        pass_premium_beta: { tier: 'premium', codePrefix: 'PREM', days: null, cost: 12000, name: 'Krims Premium Key (Beta v6)' }
       };
 
       const selected = passCatalog[passId] || Object.values(passCatalog).find(p => p.name.toLowerCase() === (passName || '').toLowerCase()) || passCatalog.pass_lifetime;
