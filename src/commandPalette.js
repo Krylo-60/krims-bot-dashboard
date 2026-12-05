@@ -143,6 +143,26 @@
   hint.innerHTML = `<span>Quick Jump</span><span class="krims-cmdk-kbd">${isMac ? '⌘K' : 'Ctrl+K'}</span>`;
   document.body.appendChild(hint);
 
+  // Unified personalized Krims Ecosystem Footer across all pages & subdomains
+  if (!document.getElementById('krims-eco-footer')) {
+    const ecoFooter = document.createElement('div');
+    ecoFooter.id = 'krims-eco-footer';
+    ecoFooter.style.cssText = 'width:100%;margin-top:32px;padding:18px 16px 26px;border-top:1px solid rgba(255,255,255,0.08);background:rgba(6,8,17,0.85);text-align:center;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#64748b;';
+    ecoFooter.innerHTML = `
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px;">
+        <a href="https://www.krims-code.net/" style="color:#cbd5e1;text-decoration:none;font-weight:600;">🌐 Main Portal</a>
+        <a href="https://dash.krims-code.net/" style="color:#00f2ff;text-decoration:none;font-weight:600;">🎛️ Dashboard</a>
+        <a href="https://status.krims-code.net/" style="color:#cbd5e1;text-decoration:none;font-weight:600;">📡 Status</a>
+        <a href="https://api.krims-code.net/" style="color:#cbd5e1;text-decoration:none;font-weight:600;">🔑 API Keys</a>
+        <a href="https://www.krims-code.net/krylo" style="color:#cbd5e1;text-decoration:none;font-weight:600;">🧬 Krylo Bio</a>
+        <a href="https://www.krims-code.net/updates" style="color:#cbd5e1;text-decoration:none;font-weight:600;">📝 Updates</a>
+        <a href="https://www.krims-code.net/skill.md" target="_blank" style="color:#cbd5e1;text-decoration:none;font-weight:600;">📄 SKILL.md</a>
+      </div>
+      <div style="font-size:12px;color:#475569;">Krims Code AI™ Ecosystem &bull; Built by <a href="https://www.krims-code.net/krylo" style="color:#94a3b8;text-decoration:none;">Krylo</a></div>
+    `;
+    document.body.appendChild(ecoFooter);
+  }
+
   const input = document.getElementById('krims-cmdk-input');
   const listEl = document.getElementById('krims-cmdk-list');
   let filtered = COMMANDS;
