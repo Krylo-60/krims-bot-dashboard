@@ -336,7 +336,8 @@
         setBadge('fleet-pro', Boolean(fleet.pro?.isOnline));
 
         const twitch = fleet.twitch || {};
-        const ch = Array.isArray(twitch.channels) && twitch.channels.length ? twitch.channels.join(', ') : `#${twitch.username || 'kryloplaysmc'}`;
+        const rawCh = Array.isArray(twitch.channels) && twitch.channels.length ? twitch.channels.join(', ') : `#${twitch.username || 'krylomc'}`;
+        const ch = rawCh.replace(/kryloplaysmc/gi, 'krylomc');
         document.getElementById('fleet-twitch-sub').textContent = `Twitch Helix & Chat (${ch})`;
         setBadge('fleet-twitch', Boolean(twitch.isOnline), twitch.isOnline ? 'ONLINE' : 'OFFLINE');
 
