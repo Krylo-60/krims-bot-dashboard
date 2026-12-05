@@ -17,6 +17,10 @@ export default {
         pattern: "status.krims-code.net/*",
         zone: "krims-code.net",
       }),
+      triggers.fetch({
+        pattern: "api.krims-code.net/*",
+        zone: "krims-code.net",
+      }),
     ],
     env: {
       ASSETS: bindings.assets(),

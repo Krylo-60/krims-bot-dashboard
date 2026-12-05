@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krims Developer API • api.krims-code.net</title>
+  <meta name="description" content="Manage Krims AI Agent API keys (Mod, Admin, Full), copy Codex/agent prompts, and test live Discord server automation endpoints." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#060811; --card:rgba(13,18,32,0.9); --border:rgba(255,255,255,0.1); --cyan:#00f2ff; --green:#10b981; --amber:#f59e0b; --purple:#8b5cf6; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:radial-gradient(circle at 15% 0%,rgba(0,242,255,0.1),transparent 42%),radial-gradient(circle at 85% 15%,rgba(139,92,246,0.1),transparent 42%),var(--bg); color:var(--text); min-height:100vh; }
+    .topbar { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 24px; background:rgba(6,8,17,0.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-family:'Orbitron',sans-serif; font-weight:800; font-size:0.98rem; }
+    .brand img { width:30px; height:30px; border-radius:8px; }
+    .nav { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+    .nav a { color:var(--muted); text-decoration:none; font-size:0.86rem; font-weight:600; }
+    .nav a:hover, .nav a.active { color:var(--cyan); }
+    .container { max-width:1020px; margin:0 auto; padding:28px 18px 80px; }
+    .hero { background:linear-gradient(135deg,rgba(0,242,255,0.1),rgba(139,92,246,0.1)); border:1px solid rgba(0,242,255,0.28); border-radius:20px; padding:24px; margin-bottom:22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:rgba(0,242,255,0.12); border:1px solid rgba(0,242,255,0.35); color:var(--cyan); font-family:'JetBrains Mono',monospace; font-size:0.74rem; font-weight:700; margin-bottom:8px; }
+    h1 { font-family:'Orbitron',sans-serif; font-size:clamp(1.4rem,3vw,2rem); margin-bottom:6px; }
+    .sub { color:var(--muted); font-size:0.92rem; line-height:1.55; max-width:640px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:18px; }
+    .card h2 { font-size:1.05rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    input, select { background:#070a13; border:1px solid rgba(255,255,255,0.14); color:#fff; border-radius:10px; padding:10px 12px; font-size:0.88rem; outline:none; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:700; font-size:0.86rem; background:linear-gradient(135deg,#00f2ff,#3b82f6); color:#050811; text-decoration:none; }
+    .btn.ghost { background:rgba(255,255,255,0.06); color:#e2e8f0; border:1px solid var(--border); }
+    .btn.danger { background:rgba(239,68,68,0.12); color:#f87171; border:1px solid rgba(239,68,68,0.35); padding:6px 10px; font-size:0.78rem; }
+    pre { background:#05070e; border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:14px; overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:0.8rem; line-height:1.55; color:#e2e8f0; margin-top:8px; }
+    .code-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; }
+    .code-title { font-size:0.84rem; font-weight:700; color:var(--cyan); }
+    .tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:10px; }
+    .tier-box { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:14px; padding:14px; }
+    .tier-box h3 { font-size:0.95rem; margin-bottom:6px; }
+    .tier-box p { font-size:0.82rem; color:var(--muted); line-height:1.5; }
+    .key-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid rgba(255,255,255,0.07); font-size:0.85rem; flex-wrap:wrap; }
+    .key-secret-box { margin-top:12px; padding:14px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); display:none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="https://api.krims-code.net/" class="brand"><img src="/logo.png" alt="Krims"><span>KRIMS API</span></a>
+    <nav class="nav">
+      <a href="https://www.krims-code.net/">Main</a>
+      <a href="https://dash.krims-code.net/">Dashboard</a>
+      <a href="https://api.krims-code.net/" class="active">API Keys</a>
+      <a href="https://status.krims-code.net/">Status</a>
+      <a href="https://www.krims-code.net/skill.md" target="_blank">SKILL.md</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">KRIMS DEVELOPER PORTAL // API.KRIMS-CODE.NET</div>
+        <h1>🤖 Krims AI Agent API Keys</h1>
+        <p class="sub">Generate scoped <code>krims_live_...</code> API keys so Codex, Antigravity, Cursor, or your own scripts can safely manage your Discord server via <code>https://www.krims-code.net/api/agent</code>.</p>
+      </div>
+      <div class="row">
+        <button class="btn" id="copy-codex-prompt-btn" type="button">📋 Copy Prompt for Codex / AI</button>
+        <a class="btn ghost" href="https://www.krims-code.net/skill.md" target="_blank">📄 View SKILL.md</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔑 Manage Your Server API Keys</h2>
+      <div id="auth-gate" style="display:none;padding:12px 0;">
+        <p class="sub" style="margin-bottom:12px;">Sign in with Discord (or open your Control Room once) to generate and revoke API keys for your servers.</p>
+        <a class="btn" href="https://discord.com/api/oauth2/authorize?client_id=1523794466740371586&redirect_uri=https%3A%2F%2Fapi.krims-code.net&response_type=token&scope=identify%20guilds">🔐 Login with Discord</a>
+      </div>
+
+      <div id="key-console" style="display:none;">
+        <div class="row" style="margin-bottom:12px;">
+          <select id="api-guild-select" style="min-width:220px;"></select>
+          <input id="api-key-label" type="text" placeholder="Key label (e.g. Codex Agent)" style="min-width:190px;" />
+          <select id="api-key-tier">
+            <option value="mod">🛡️ Mod API (Announce + Mod)</option>
+            <option value="admin">⚙️ Admin API (Mod + Settings)</option>
+            <option value="full">👑 Full API (All Scopes)</option>
+          </select>
+          <button id="api-create-btn" class="btn" type="button">🔑 Generate API Key</button>
+        </div>
+
+        <div id="api-new-key-box" class="key-secret-box">
+          <div style="font-size:0.82rem;color:#6ee7b7;font-weight:700;margin-bottom:6px;">✅ Save this key now — it is only shown once!</div>
+          <div class="row">
+            <code id="api-new-key-val" style="font-family:'JetBrains Mono',monospace;font-size:0.88rem;color:#fff;word-break:break-all;"></code>
+            <button id="api-copy-new-btn" class="btn ghost" type="button">📋 Copy Key</button>
+          </div>
+        </div>
+
+        <div id="api-keys-list" style="margin-top:12px;color:var(--muted);font-size:0.86rem;">Loading keys...</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔐 Permission Tiers</h2>
+      <div class="tier-grid">
+        <div class="tier-box">
+          <h3 style="color:#00f2ff;">🛡️ Mod API</h3>
+          <p><code>read:telemetry</code>, <code>read:settings</code>, <code>post:announcement</code>, <code>mod:warn</code>, <code>mod:timeout</code>, <code>mod:purge</code></p>
+        </div>
+        <div class="tier-box">
+          <h3 style="color:#a78bfa;">⚙️ Admin API</h3>
+          <p>Everything in Mod + <code>write:settings</code>, <code>manage:channels</code>, <code>manage:roles</code></p>
+        </div>
+        <div class="tier-box">
+          <h3 style="color:#f59e0b;">👑 Full API</h3>
+          <p>Everything in Admin + <code>manage:keys</code>, <code>full:control</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📡 API Reference &amp; Copy-Paste Examples</h2>
+      <p class="sub">Base URL: <code>https://www.krims-code.net/api/agent</code> &bull; Auth: <code>Authorization: Bearer krims_live_...</code></p>
+
+      <div class="code-head">
+        <span class="code-title">1. Read Server Settings &amp; Telemetry (GET)</span>
+        <button class="btn ghost copy-code-btn" data-target="code-get" type="button">📋 Copy</button>
+      </div>
+      <pre id="code-get">curl -s https://www.krims-code.net/api/agent \
+  -H "Authorization: Bearer YOUR_KRIMS_LIVE_KEY"</pre>
+
+      <div class="code-head">
+        <span class="code-title">2. Post Announcement (POST • Mod / Admin / Full)</span>
+        <button class="btn ghost copy-code-btn" data-target="code-announce" type="button">📋 Copy</button>
+      </div>
+      <pre id="code-announce">curl -s -X POST https://www.krims-code.net/api/agent \
+  -H "Authorization: Bearer YOUR_KRIMS_LIVE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "action": "announce",
+    "channelId": "YOUR_CHANNEL_ID",
+    "title": "🚀 Release Update",
+    "message": "New update is live!",
+    "mentionEveryone": true
+  }'</pre>
+
+      <div class="code-head">
+        <span class="code-title">3. Update Server Settings (POST • Admin / Full)</span>
+        <button class="btn ghost copy-code-btn" data-target="code-settings" type="button">📋 Copy</button>
+      </div>
+      <pre id="code-settings">curl -s -X POST https://www.krims-code.net/api/agent \
+  -H "Authorization: Bearer YOUR_KRIMS_LIVE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "action": "update_settings",
+    "settings": { "automodEnabled": true, "aiEnabled": true }
+  }'</pre>
+    </section>
+  </main>
+
+  <script>
+    // Handle Discord OAuth2 implicit hash on api.krims-code.net
+    if (window.location.hash.includes('access_token=')) {
+      const params = new URLSearchParams(window.location.hash.slice(1));
+      const tok = params.get('access_token');
+      if (tok) {
+        localStorage.setItem('discord_access_token', tok);
+        history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
+    document.querySelectorAll('.copy-code-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const pre = document.getElementById(btn.getAttribute('data-target'));
+        if (!pre) return;
+        await navigator.clipboard.writeText(pre.textContent);
+        const old = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+    });
+
+    document.getElementById('copy-codex-prompt-btn')?.addEventListener('click', async (e) => {
+      const promptText =
+        'Read the Krims Agent API skill at https://www.krims-code.net/skill.md (and docs at https://api.krims-code.net/). ' +
+        'Use my KRIMS_API_KEY (Authorization: Bearer krims_live_...) against https://www.krims-code.net/api/agent to manage my Discord server.';
+      await navigator.clipboard.writeText(promptText);
+      const btn = e.currentTarget;
+      btn.textContent = '✅ Prompt Copied!';
+      setTimeout(() => { btn.textContent = '📋 Copy Prompt for Codex / AI'; }, 1800);
+    });
+
+    async function initApiPortal() {
+      const tok = localStorage.getItem('discord_access_token');
+      if (!tok) {
+        document.getElementById('auth-gate').style.display = 'block';
+        return;
+      }
+      document.getElementById('key-console').style.display = 'block';
+
+      const guildSel = document.getElementById('api-guild-select');
+      try {
+        const gRes = await fetch('https://discord.com/api/users/@me/guilds', { headers: { Authorization: 'Bearer ' + tok } });
+        if (!gRes.ok) {
+          localStorage.removeItem('discord_access_token');
+          document.getElementById('key-console').style.display = 'none';
+          document.getElementById('auth-gate').style.display = 'block';
+          return;
+        }
+        const allGuilds = await gRes.json();
+        const adminGuilds = allGuilds.filter((g) => (BigInt(g.permissions) & 0x20n) === 0x20n || g.owner);
+        guildSel.innerHTML = adminGuilds.map((g) => `<option value="${g.id}">${g.name}</option>`).join('');
+        const last = localStorage.getItem('krims_last_guild_id');
+        if (last && adminGuilds.some((g) => g.id === last)) guildSel.value = last;
+      } catch {}
+
+      async function loadKeys() {
+        const gid = guildSel.value;
+        const listEl = document.getElementById('api-keys-list');
+        if (!gid) { listEl.textContent = 'No manageable servers found.'; return; }
+        localStorage.setItem('krims_last_guild_id', gid);
+        const res = await fetch('/api/agent?action=list_keys&guild_id=' + encodeURIComponent(gid), {
+          headers: { Authorization: 'Bearer ' + tok }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) { listEl.textContent = data.error || 'Could not load keys.'; return; }
+        if (!data.keys.length) { listEl.textContent = 'No active API keys for this server yet.'; return; }
+        listEl.innerHTML = data.keys.map((k) => `
+          <div class="key-item">
+            <div><strong style="color:#fff;">${k.tier.toUpperCase()}</strong> &bull; <code>${k.key_prefix}</code> &bull; ${k.label}</div>
+            <button class="btn danger" data-revoke="${k.id}" type="button">Revoke</button>
+          </div>
+        `).join('');
+        listEl.querySelectorAll('[data-revoke]').forEach((b) => {
+          b.addEventListener('click', async () => {
+            await fetch('/api/agent', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+              body: JSON.stringify({ action: 'revoke_key', guildId: gid, keyId: Number(b.getAttribute('data-revoke')) })
+            });
+            loadKeys();
+          });
+        });
+      }
+
+      guildSel.addEventListener('change', loadKeys);
+      document.getElementById('api-create-btn')?.addEventListener('click', async () => {
+        const gid = guildSel.value;
+        const tier = document.getElementById('api-key-tier').value;
+        const label = document.getElementById('api-key-label').value.trim();
+        if (!gid) return;
+        const res = await fetch('/api/agent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+          body: JSON.stringify({ action: 'create_key', guildId: gid, tier, label })
+        });
+        const data = await res.json();
+        if (res.ok && data.key) {
+          document.getElementById('api-new-key-val').textContent = data.key;
+          document.getElementById('api-new-key-box').style.display = 'block';
+          loadKeys();
+        }
+      });
+
+      document.getElementById('api-copy-new-btn')?.addEventListener('click', async () => {
+        const val = document.getElementById('api-new-key-val').textContent;
+        if (!val) return;
+        await navigator.clipboard.writeText(val);
+        const btn = document.getElementById('api-copy-new-btn');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy Key'; }, 1500);
+      });
+
+      loadKeys();
+    }
+    initApiPortal();
+  </script>
+  <script type="module" src="/src/commandPalette.js"></script>
+</body>
+</html>

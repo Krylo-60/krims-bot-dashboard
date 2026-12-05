@@ -46,6 +46,19 @@ export default {
       url.pathname.startsWith('/audio/') ||
       /\.(png|jpe?g|gif|webp|svg|ico|css|js|mp3|ttf|woff2?)$/i.test(url.pathname);
 
+    // api.krims-code.net: dedicated Developer API Keys & Docs portal
+    if (url.hostname === 'api.krims-code.net') {
+      if (url.pathname === '/' || url.pathname === '') {
+        const apiUrl = new URL('/api-portal', url.origin);
+        const res = withCors(await env.ASSETS.fetch(new Request(apiUrl.toString(), request)));
+        res.headers.set('Cache-Control', 'no-store');
+        return res;
+      }
+      if (!url.pathname.startsWith('/api/') && !isAssetPath) {
+        return Response.redirect(`https://www.krims-code.net${url.pathname}${url.search}`, 302);
+      }
+    }
+
     // status.krims-code.net: keep root status page, /api/*, and static assets; redirect all other pages to www.krims-code.net
     if (url.hostname === 'status.krims-code.net') {
       const keepOnStatus =
