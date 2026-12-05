@@ -33,20 +33,30 @@
     `;
     document.body.appendChild(overlay);
 
-    window.__onKrimsHcaptchaSuccess = async (token) => {
+    const completeVerification = () => {
+      try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch {}
+      overlay.remove();
+    };
+
+    const onSuccess = async (token) => {
       const msgEl = document.getElementById('krims-hcaptcha-msg');
-      if (msgEl) msgEl.textContent = '⏳ Verifying...';
+      if (msgEl) {
+        msgEl.textContent = '⏳ Verifying...';
+        msgEl.style.color = '#94a3b8';
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
       try {
         const res = await fetch('/api/subscribe-dm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'verify_hcaptcha', token }),
-          signal: AbortSignal.timeout(8000),
+          signal: ctrl.signal,
         });
-        const data = await res.json();
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
-          try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch {}
-          overlay.remove();
+          completeVerification();
           return;
         }
         if (msgEl) {
@@ -55,18 +65,19 @@
         }
         try { window.hcaptcha?.reset?.(); } catch {}
       } catch {
-        try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch {}
-        overlay.remove();
+        clearTimeout(timer);
+        completeVerification();
       }
     };
 
+    window.__onKrimsHcaptchaSuccess = onSuccess;
     window.__renderKrimsHcaptcha = () => {
       const container = document.getElementById('krims-hcaptcha-widget');
       if (container && window.hcaptcha) {
         window.hcaptcha.render(container, {
           sitekey: SITEKEY,
           theme: 'dark',
-          callback: '__onKrimsHcaptchaSuccess',
+          callback: onSuccess,
         });
       }
     };

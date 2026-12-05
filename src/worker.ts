@@ -158,6 +158,10 @@ export default {
       }
     }
 
-    return withCors(await env.ASSETS.fetch(request));
+    const assetRes = withCors(await env.ASSETS.fetch(request));
+    if ((assetRes.headers.get('content-type') || '').includes('text/html')) {
+      assetRes.headers.set('Cache-Control', 'no-store');
+    }
+    return assetRes;
   },
 };
