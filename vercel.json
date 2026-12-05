@@ -38,6 +38,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/agent",
+      "destination": "/api/guild-settings?mode=agent"
+    },
+    {
       "source": "/api/status",
       "destination": "/api/bot-guilds?mode=status"
     },

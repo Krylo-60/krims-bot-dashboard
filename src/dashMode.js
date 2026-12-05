@@ -139,9 +139,91 @@
     });
   };
 
+  const injectAgentApiPanel = () => {
+    const controls = document.getElementById('bot-active-controls');
+    if (!controls || document.getElementById('krims-agent-api-card')) return;
+    const card = document.createElement('div');
+    card.id = 'krims-agent-api-card';
+    card.style.cssText = 'margin-top:22px;padding:20px;border-radius:16px;background:rgba(13,18,32,0.92);border:1px solid rgba(0,242,255,0.28);';
+    card.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:1.05rem;color:#fff;">🤖 Krims AI Agent API Keys (<code style="color:#00f2ff;">krims_live_...</code>)</h3>
+          <p style="margin:0;font-size:0.82rem;color:#94a3b8;">Let AI agents control this server safely via <code>/api/agent</code> with Mod, Admin, or Full scopes.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="agent-key-tier" style="padding:8px 12px;border-radius:8px;background:#070a12;border:1px solid rgba(255,255,255,0.14);color:#fff;font-size:0.84rem;">
+            <option value="mod">🛡️ Mod API (Announce + Mod)</option>
+            <option value="admin">⚙️ Admin API (Mod + Settings/Channels)</option>
+            <option value="full">👑 Full API (All Scopes)</option>
+          </select>
+          <button id="agent-key-create-btn" type="button" style="padding:8px 14px;border-radius:8px;border:none;cursor:pointer;background:linear-gradient(135deg,#00f2ff,#3b82f6);color:#050811;font-weight:800;font-size:0.84rem;">
+            🔑 Generate Key
+          </button>
+        </div>
+      </div>
+      <div id="agent-key-output" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);font-size:0.82rem;color:#6ee7b7;word-break:break-all;"></div>
+      <div id="agent-key-list" style="font-size:0.82rem;color:#94a3b8;">Select a server to manage AI Agent keys.</div>
+    `;
+    controls.appendChild(card);
+
+    const getGuildId = () => localStorage.getItem('krims_last_guild_id') || '';
+    const loadKeys = async () => {
+      const gid = getGuildId();
+      const tok = localStorage.getItem('discord_access_token');
+      const listEl = document.getElementById('agent-key-list');
+      if (!gid || !tok || !listEl) return;
+      try {
+        const res = await fetch(`/api/agent?action=list_keys&guild_id=${encodeURIComponent(gid)}`, {
+          headers: { Authorization: `Bearer ${tok}` }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) { listEl.textContent = data.error || 'Could not load keys.'; return; }
+        if (!data.keys.length) { listEl.textContent = 'No active AI Agent keys yet for this server.'; return; }
+        listEl.innerHTML = data.keys.map((k) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,0.06);">
+            <span><strong style="color:#fff;">${k.tier.toUpperCase()}</strong> • <code>${k.key_prefix}</code> (${k.label})</span>
+            <button data-revoke-id="${k.id}" type="button" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(239,68,68,0.4);background:rgba(239,68,68,0.12);color:#f87171;cursor:pointer;font-size:0.75rem;">Revoke</button>
+          </div>
+        `).join('');
+        listEl.querySelectorAll('[data-revoke-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await fetch('/api/agent', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+              body: JSON.stringify({ action: 'revoke_key', guildId: gid, keyId: Number(btn.getAttribute('data-revoke-id')) })
+            });
+            loadKeys();
+          });
+        });
+      } catch {}
+    };
+
+    document.getElementById('agent-key-create-btn')?.addEventListener('click', async () => {
+      const gid = getGuildId();
+      const tok = localStorage.getItem('discord_access_token');
+      const tier = document.getElementById('agent-key-tier')?.value || 'mod';
+      const out = document.getElementById('agent-key-output');
+      if (!gid || !tok || !out) return;
+      const res = await fetch('/api/agent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ action: 'create_key', guildId: gid, tier })
+      });
+      const data = await res.json();
+      if (res.ok && data.key) {
+        out.style.display = 'block';
+        out.innerHTML = `✅ <strong>Save this key now (shown once):</strong><br><code>${data.key}</code>`;
+        loadKeys();
+      }
+    });
+    loadKeys();
+  };
+
   const applyDashGateway = () => {
     injectDashStrip();
     applyTierKeyGate();
+    injectAgentApiPanel();
     const loginScreen = document.getElementById('login-screen');
     const dashScreen = document.getElementById('dashboard-screen');
     if (!loginScreen) return;
