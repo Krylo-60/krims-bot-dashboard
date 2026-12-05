@@ -16,6 +16,7 @@
       { label: '⚡ Pro', href: 'https://dash.krims-code.net/pro', match: '/pro' },
       { label: '👑 Premium', href: 'https://dash.krims-code.net/premium', match: '/premium' },
       { label: '💎 Rewards', href: 'https://www.krims-code.net/rewards', ext: true },
+      { label: '🔑 API Keys', href: 'https://api.krims-code.net/', ext: true },
       { label: '🌐 Main Site', href: 'https://www.krims-code.net/', ext: true },
       { label: '📡 Status', href: 'https://status.krims-code.net/', ext: true },
     ];
@@ -268,9 +269,13 @@
             <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">👑 Krims Premium <span style="color:#34d399;font-size:0.75rem;">(FREE '27)</span></div>
             <div style="font-size:0.84rem;color:#94a3b8;">0ms priority neural compute &amp; 3.0x XP boost.</div>
           </a>
-          <a href="/status" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:18px;color:#f8fafc;">
+          <a href="https://status.krims-code.net/" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:18px;color:#f8fafc;">
             <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">📊 Live System Status</div>
             <div style="font-size:0.84rem;color:#94a3b8;">Real-time uptime, gateway ping &amp; fleet health.</div>
+          </a>
+          <a href="https://api.krims-code.net/" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(0,242,255,0.22);border-radius:16px;padding:18px;color:#f8fafc;">
+            <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">🔑 Developer API Keys</div>
+            <div style="font-size:0.84rem;color:#94a3b8;">Generate Mod, Admin &amp; Full keys for AI agents.</div>
           </a>
           <a href="https://www.krims-code.net/rewards" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:18px;color:#f8fafc;">
             <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">💎 Krims Rewards</div>

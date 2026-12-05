@@ -7,6 +7,8 @@
     { group: 'Ecosystem', icon: '🏠', title: 'Main Portal', sub: 'www.krims-code.net', keys: 'home main portal', url: 'https://www.krims-code.net/' },
     { group: 'Ecosystem', icon: '🎛️', title: 'Control Room (Dashboard)', sub: 'dash.krims-code.net', keys: 'dash dashboard control room panel', url: 'https://dash.krims-code.net/' },
     { group: 'Ecosystem', icon: '📡', title: 'System Status & Telemetry', sub: 'status.krims-code.net', keys: 'status uptime ping health telemetry', url: 'https://status.krims-code.net/' },
+    { group: 'Ecosystem', icon: '🔑', title: 'Developer API Keys & Docs', sub: 'api.krims-code.net', keys: 'api key developer codex agent skill', url: 'https://api.krims-code.net/' },
+    { group: 'Ecosystem', icon: '📄', title: 'Agent SKILL.md Spec', sub: 'www.krims-code.net/skill.md', keys: 'skill md cli codex agent docs', url: 'https://www.krims-code.net/skill.md', external: true },
     { group: 'Features', icon: '⚡', title: 'Krims Pro (Free ’27)', sub: 'www.krims-code.net/pro', keys: 'pro plan', url: 'https://www.krims-code.net/pro' },
     { group: 'Features', icon: '👑', title: 'Krims Premium (Free ’27)', sub: 'www.krims-code.net/premium', keys: 'premium plan', url: 'https://www.krims-code.net/premium' },
     { group: 'Features', icon: '🤖', title: 'Custom Bot Spawner', sub: 'www.krims-code.net/custombot', keys: 'custom bot spawner token', url: 'https://www.krims-code.net/custombot' },
