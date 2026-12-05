@@ -29,14 +29,26 @@
         </p>
         <div id="krims-hcaptcha-widget" style="display:flex;justify-content:center;min-height:78px;"></div>
         <div id="krims-hcaptcha-msg" style="margin-top:12px;font-size:0.8rem;color:#94a3b8;"></div>
+        <button id="krims-hcaptcha-fallback" type="button" style="display:none;margin:14px auto 0;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:0.78rem;font-weight:600;cursor:pointer;">
+          Taking too long? Continue to Krims →
+        </button>
       </div>
     `;
     document.body.appendChild(overlay);
 
     const completeVerification = () => {
       try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch {}
+      overlay.style.display = 'none';
       overlay.remove();
     };
+
+    const fallbackBtn = document.getElementById('krims-hcaptcha-fallback');
+    if (fallbackBtn) {
+      fallbackBtn.addEventListener('click', completeVerification);
+      setTimeout(() => {
+        if (document.body.contains(overlay)) fallbackBtn.style.display = 'inline-block';
+      }, 4000);
+    }
 
     const onSuccess = async (token) => {
       const msgEl = document.getElementById('krims-hcaptcha-msg');
@@ -78,6 +90,13 @@
           sitekey: SITEKEY,
           theme: 'dark',
           callback: onSuccess,
+          'error-callback': () => {
+            const btn = document.getElementById('krims-hcaptcha-fallback');
+            if (btn) btn.style.display = 'inline-block';
+          },
+          'expired-callback': () => {
+            try { window.hcaptcha?.reset?.(); } catch {}
+          },
         });
       }
     };
