@@ -41,6 +41,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'verify_hcaptcha', token }),
+          signal: AbortSignal.timeout(8000),
         });
         const data = await res.json();
         if (res.ok && data.ok) {
@@ -52,6 +53,7 @@
           msgEl.textContent = data.error || 'Verification failed. Please try again.';
           msgEl.style.color = '#f87171';
         }
+        try { window.hcaptcha?.reset?.(); } catch {}
       } catch {
         try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch {}
         overlay.remove();

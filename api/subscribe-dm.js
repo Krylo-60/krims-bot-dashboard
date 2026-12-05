@@ -31,11 +31,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  if (!(await verifyBotId(req, res))) return;
-
   const { action, userId, licenseKey, licenseToken, targetTier, code, challengeToken, passName, token: hcaptchaToken } = req.body || {};
 
-  // 🛡️ 60-Day hCaptcha Server-Side Verification
+  // 🛡️ 60-Day hCaptcha Server-Side Verification (verified directly via hCaptcha siteverify)
   if (action === 'verify_hcaptcha') {
     if (!hcaptchaToken || typeof hcaptchaToken !== 'string') {
       return res.status(400).json({ ok: false, error: 'Missing hCaptcha token' });
@@ -64,6 +62,8 @@ export default async function handler(req, res) {
       return res.status(500).json({ ok: false, error: 'Verification service error' });
     }
   }
+
+  if (!(await verifyBotId(req, res))) return;
 
   // 🔑 License Token + DM 6-Digit Verification Flow
   if (action === 'verify_license_code') {
