@@ -3,6 +3,7 @@ import './vercel-telemetry.js';
 import './bgMusic.js';
 import './dashMode.js';
 import './commandPalette.js';
+import './humanCheck.js';
 
 let botIdInitialized = false;
 
