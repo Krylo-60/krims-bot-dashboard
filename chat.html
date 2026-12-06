@@ -3,179 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krims Chat &amp; Drop™ • Send Large Videos Without Nitro</title>
+  <title>Krims Chat™ • #eram-krylo</title>
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #0d111c;
-      --surface-2: #121827;
-      --border: rgba(255, 255, 255, 0.09);
+      --rail: #1e1f22;
+      --sidebar: #2b2d31;
+      --userbar: #232428;
+      --chatbg: #313338;
+      --hover: #2e3035;
+      --inputbg: #383a40;
+      --blurple: #5865f2;
       --cyan: #00f2ff;
-      --purple: #8b5cf6;
-      --green: #10b981;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --green: #23a55a;
+      --text: #dbdee1;
+      --muted: #949ba4;
+      --border: rgba(255, 255, 255, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(0, 242, 255, 0.08), transparent), var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      padding: 12px 24px; background: rgba(7, 9, 15, 0.9); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 0.96rem; }
-    .brand img { width: 28px; height: 28px; border-radius: 7px; }
-    .pill { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 11px; border-radius: 999px; background: rgba(0, 242, 255, 0.1); border: 1px solid rgba(0, 242, 255, 0.3); color: var(--cyan); }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 60px; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
-    input, button {
-      font-family: inherit; font-size: 0.88rem; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: #fff; padding: 9px 13px; outline: none;
-    }
-    input:focus { border-color: var(--cyan); }
-    .btn { cursor: pointer; font-weight: 600; transition: 0.15s; }
-    .btn-primary { background: #fff; color: #050811; border-color: transparent; }
-    .btn-primary:hover { background: var(--cyan); }
-    .btn-accent { background: linear-gradient(135deg, #00f2ff, #8b5cf6); color: #050811; border-color: transparent; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
-    .panel h2 { font-size: 1.05rem; margin-bottom: 4px; }
-    .sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
-    .chat-log {
-      flex: 1; min-height: 340px; max-height: 460px; overflow-y: auto;
-      background: #06080e; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
-      display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
-    }
-    .msg { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
-    .msg-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--cyan); font-weight: 700; margin-bottom: 3px; }
-    .msg-time { color: var(--muted); font-weight: 400; }
-    .msg-body { font-size: 0.88rem; word-break: break-word; white-space: pre-wrap; }
-    .chat-form { display: flex; gap: 8px; }
-    .chat-form input { flex: 1; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tab { flex: 1; text-align: center; padding: 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; font-weight: 600; font-size: 0.85rem; color: var(--muted); }
-    .tab.active { border-color: var(--cyan); color: #fff; background: rgba(0, 242, 255, 0.1); }
-    .dropzone {
-      border: 2px dashed rgba(0, 242, 255, 0.35); border-radius: 14px; padding: 34px 18px;
-      text-align: center; cursor: pointer; background: rgba(0, 242, 255, 0.03); transition: 0.15s; margin-bottom: 14px;
-    }
-    .dropzone:hover { border-color: var(--cyan); background: rgba(0, 242, 255, 0.07); }
-    .bar-wrap { height: 10px; border-radius: 999px; background: #06080e; border: 1px solid var(--border); overflow: hidden; margin: 12px 0 8px; }
-    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--purple)); transition: width 0.1s; }
-    .status-line { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); }
-    video { width: 100%; border-radius: 12px; margin-top: 12px; background: #000; max-height: 300px; display: none; }
+    html, body { height: 100%; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--chatbg); color: var(--text); overflow: hidden; }
+    .app { display: grid; grid-template-columns: 72px 240px 1fr 320px; height: 100vh; }
+    @media (max-width: 1100px) { .app { grid-template-columns: 220px 1fr 290px; } .rail { display: none; } }
+    @media (max-width: 820px) { .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; height: auto; min-height: 100vh; overflow: auto; } .sidebar { display: none; } body { overflow: auto; } }
+
+    /* Server Rail */
+    .rail { background: var(--rail); display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 10px; border-right: 1px solid var(--border); }
+    .srv-icon { width: 48px; height: 48px; border-radius: 16px; background: var(--blurple); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; text-decoration: none; color: #fff; font-weight: 800; transition: 0.15s; }
+    .srv-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .srv-icon.sec { background: var(--chatbg); border-radius: 50%; font-size: 1.1rem; }
+    .srv-icon.sec:hover { border-radius: 16px; background: var(--green); }
+    .rail-sep { width: 32px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; }
+
+    /* Channel Sidebar */
+    .sidebar { background: var(--sidebar); display: flex; flex-direction: column; border-right: 1px solid var(--border); }
+    .srv-header { height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 0.95rem; border-bottom: 1px solid rgba(0,0,0,0.25); color: #fff; }
+    .chan-list { flex: 1; padding: 12px 8px; overflow-y: auto; }
+    .chan-cat { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 8px; }
+    .chan-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 0.9rem; font-weight: 500; margin-bottom: 2px; }
+    .chan-item:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+    .chan-item.active { background: rgba(255,255,255,0.1); color: #fff; font-weight: 600; }
+    .user-bar { background: var(--userbar); padding: 10px 12px; display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--border); }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--blurple); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; position: relative; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); border: 2px solid var(--userbar); position: absolute; bottom: -1px; right: -1px; }
+    .name-edit { background: transparent; border: 1px solid transparent; color: #fff; font-weight: 600; font-size: 0.86rem; width: 100%; padding: 2px 5px; border-radius: 4px; outline: none; }
+    .name-edit:focus { background: var(--inputbg); border-color: var(--cyan); }
+
+    /* Main Chat */
+    .main { display: flex; flex-direction: column; height: 100vh; min-width: 0; }
+    @media (max-width: 820px) { .main { height: 70vh; } }
+    .chat-header { height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(0,0,0,0.25); flex-shrink: 0; }
+    .chat-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; font-size: 0.96rem; }
+    .chat-topic { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn { border: none; border-radius: 6px; padding: 7px 12px; font-weight: 600; font-size: 0.82rem; cursor: pointer; font-family: inherit; transition: 0.15s; }
+    .btn-blurple { background: var(--blurple); color: #fff; }
+    .btn-blurple:hover { background: #4752c4; }
+    .btn-cyan { background: var(--cyan); color: #050811; }
+    .chat-log { flex: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 4px; }
+    .msg { display: flex; gap: 14px; padding: 6px 18px; transition: background 0.1s; }
+    .msg:hover { background: var(--hover); }
+    .msg-av { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; flex-shrink: 0; margin-top: 2px; }
+    .msg-content { flex: 1; min-width: 0; }
+    .msg-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+    .msg-author { font-weight: 600; font-size: 0.95rem; color: #fff; }
+    .msg-time { font-size: 0.72rem; color: var(--muted); }
+    .msg-body { font-size: 0.93rem; line-height: 1.45; color: var(--text); word-break: break-word; white-space: pre-wrap; }
+    .attach-card { margin-top: 6px; background: #2b2d31; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px; max-width: 440px; }
+
+    /* Discord Input Bar */
+    .composer-wrap { padding: 0 16px 18px; flex-shrink: 0; }
+    .composer { background: var(--inputbg); border-radius: 10px; display: flex; align-items: center; padding: 4px 10px; gap: 8px; }
+    .plus-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: #b5bac1; color: #313338; font-weight: 900; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .plus-btn:hover { background: #fff; }
+    .composer input { flex: 1; background: transparent; border: none; color: #fff; font-size: 0.94rem; padding: 10px 4px; outline: none; font-family: inherit; }
+
+    /* Right P2P Large Video Drawer */
+    .p2p-panel { background: var(--sidebar); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; overflow-y: auto; }
+    .p2p-title { font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .p2p-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 8px; text-align: center; border-radius: 6px; background: #1e1f22; color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+    .tab.active { background: rgba(88,101,242,0.2); border-color: var(--blurple); color: #fff; }
+    .dropzone { border: 2px dashed rgba(255,255,255,0.18); border-radius: 10px; padding: 22px 12px; text-align: center; cursor: pointer; background: rgba(0,0,0,0.18); margin-bottom: 10px; font-size: 0.84rem; }
+    .dropzone:hover { border-color: var(--cyan); }
+    .bar-wrap { height: 8px; border-radius: 999px; background: #1e1f22; overflow: hidden; margin: 12px 0 6px; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blurple), var(--cyan)); transition: width 0.1s; }
+    .status-line { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+    video { width: 100%; border-radius: 8px; margin-top: 10px; background: #000; max-height: 220px; display: none; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="https://www.krims-code.net/">
-      <img src="/logo.png" alt="Krims" />
-      <span>KRIMS CHAT &amp; DROP™</span>
-    </a>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-      <span class="pill" id="room-pill">ROOM: ...</span>
-      <button class="btn btn-primary" id="copy-link-btn" type="button">Copy Invite Link</button>
-    </div>
-  </header>
+  <div class="app">
+    <!-- Far Left Server Rail -->
+    <nav class="rail">
+      <a class="srv-icon" href="https://www.krims-code.net/" title="Krims Code AI™">
+        <img src="/logo.png" alt="Krims" />
+      </a>
+      <div class="rail-sep"></div>
+      <button class="srv-icon sec" id="new-room-btn" title="Create New Room">+</button>
+    </nav>
 
-  <main class="wrap">
-    <div class="controls">
-      <label style="font-size:0.84rem;color:var(--muted);">Your Name:</label>
-      <input id="name-input" type="text" value="Krylo" maxlength="24" style="width:160px;" />
-      <label style="font-size:0.84rem;color:var(--muted);">Room:</label>
-      <input id="room-input" type="text" maxlength="24" style="width:150px;" />
-      <button class="btn" id="join-room-btn" type="button">Switch Room</button>
-    </div>
+    <!-- Channel Sidebar -->
+    <aside class="sidebar">
+      <div class="srv-header">
+        <span>Krims Code Cloud</span>
+        <span style="font-size:0.72rem;color:var(--green);">● LIVE</span>
+      </div>
+      <div class="chan-list" id="chan-list">
+        <div class="chan-cat">Direct Rooms</div>
+        <div class="chan-item active" data-room="ERAM-KRYLO"><span>#</span> eram-krylo</div>
+        <div class="chan-item" data-room="KRIMS-HQ"><span>#</span> krims-hq</div>
+        <div class="chan-item" data-room="ANIMATIONS"><span>#</span> animations</div>
+      </div>
+      <div class="user-bar">
+        <div class="avatar" id="my-av">K<span class="status-dot"></span></div>
+        <div style="flex:1;min-width:0;">
+          <input class="name-edit" id="name-input" value="Krylo" maxlength="24" title="Click to edit your display name" />
+          <div style="font-size:0.7rem;color:var(--muted);padding-left:5px;">Cloudflare KV</div>
+        </div>
+      </div>
+    </aside>
 
-    <div class="grid">
-      <!-- Live Chat -->
-      <section class="panel">
-        <h2>💬 Live Room Chat</h2>
-        <p class="sub">Messages sync in real time via Cloudflare KV. Send notes, timestamps, or links.</p>
-        <div class="chat-log" id="chat-log"></div>
-        <form class="chat-form" id="chat-form">
-          <input id="chat-input" type="text" placeholder="Type a message..." maxlength="900" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Send</button>
+    <!-- Center Chat -->
+    <main class="main">
+      <header class="chat-header">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="chat-title"><span style="color:var(--muted);">#</span><span id="header-room">ERAM-KRYLO</span></div>
+          <span class="chat-topic">Cloud chat + MP3/file drop (&le;15 MB) + P2P 2GB+ video</span>
+        </div>
+        <button class="btn btn-blurple" id="copy-link-btn" type="button">Copy Invite Link</button>
+      </header>
+
+      <div class="chat-log" id="chat-log"></div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="chat-form">
+          <button class="plus-btn" id="quick-attach-btn" type="button" title="Upload MP3 / Image / Video (&le;15 MB) to Chat">+</button>
+          <input id="quick-file-input" type="file" style="display:none;" />
+          <input id="chat-input" type="text" placeholder="Message #ERAM-KRYLO (or click + to drop an MP3/file)" maxlength="900" autocomplete="off" />
+          <button class="btn btn-blurple" type="submit">Send</button>
         </form>
-      </section>
+      </div>
+    </main>
 
-      <!-- Large Video P2P Drop -->
-      <section class="panel">
-        <h2>🎬 Direct Video &amp; File Drop (No Nitro Limit)</h2>
-        <p class="sub">Encrypted P2P transfer — send 10-minute animations (100 MB – 2 GB+) directly to each other's browser.</p>
+    <!-- Right P2P Large File Panel -->
+    <aside class="p2p-panel">
+      <div class="p2p-title">⚡ Large Video Drop (No Nitro)</div>
+      <div class="p2p-sub">For 10-min animations (15 MB – 2 GB+), stream directly P2P. For MP3s/clips &le;15 MB, click the <b>+</b> button in chat!</div>
 
-        <div class="tabs">
-          <button class="tab active" id="tab-receive" type="button">📥 Receive File</button>
-          <button class="tab" id="tab-send" type="button">📤 Send File</button>
+      <div class="tabs">
+        <button class="tab active" id="tab-receive" type="button">📥 Receive</button>
+        <button class="tab" id="tab-send" type="button">📤 Send</button>
+      </div>
+
+      <div id="panel-receive">
+        <button class="btn btn-cyan" id="start-receive-btn" type="button" style="width:100%;padding:10px;">Open Receiver &amp; Wait</button>
+      </div>
+
+      <div id="panel-send" style="display:none;">
+        <div class="dropzone" id="dropzone">
+          <div style="font-size:1.4rem;margin-bottom:4px;">🎬</div>
+          <div id="dz-label" style="font-weight:600;">Drop Video / File Here</div>
+          <input id="file-input" type="file" style="display:none;" />
         </div>
+        <button class="btn btn-cyan" id="start-send-btn" type="button" style="width:100%;padding:10px;" disabled>Stream P2P (Any Size)</button>
+      </div>
 
-        <div id="panel-receive">
-          <button class="btn btn-accent" id="start-receive-btn" type="button" style="width:100%;padding:12px;">Open Receiver &amp; Wait for Sender</button>
-        </div>
-
-        <div id="panel-send" style="display:none;">
-          <div class="dropzone" id="dropzone">
-            <div style="font-size:1.6rem;margin-bottom:6px;">📁</div>
-            <div style="font-weight:700;">Click or Drag &amp; Drop Video, MP3, or File</div>
-            <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Files &le; 15 MB (MP3, PNG, clips) can be posted straight to Chat! Larger videos use P2P.</div>
-            <input id="file-input" type="file" style="display:none;" />
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="upload-chat-btn" type="button" style="flex:1;padding:12px;" disabled>☁️ Post File/MP3 to Chat (&le;15 MB)</button>
-            <button class="btn btn-accent" id="start-send-btn" type="button" style="flex:1;padding:12px;" disabled>⚡ Stream P2P (Any Size)</button>
-          </div>
-        </div>
-
-        <div class="bar-wrap"><div class="bar-fill" id="progress-bar"></div></div>
-        <div class="status-line" id="p2p-status">Idle — pick Receive or Send to connect.</div>
-        <audio id="preview-audio" controls style="width:100%;margin-top:12px;display:none;"></audio>
-        <video id="preview-video" controls></video>
-        <a id="download-link" class="btn btn-primary" style="display:none;margin-top:10px;text-align:center;text-decoration:none;">⬇️ Download Received File</a>
-      </section>
-    </div>
-  </main>
+      <div class="bar-wrap"><div class="bar-fill" id="progress-bar"></div></div>
+      <div class="status-line" id="p2p-status">Idle — ready for P2P or + chat upload.</div>
+      <audio id="preview-audio" controls style="width:100%;margin-top:10px;display:none;"></audio>
+      <video id="preview-video" controls></video>
+      <a id="download-link" class="btn btn-blurple" style="display:none;margin-top:10px;text-align:center;text-decoration:none;">⬇️ Download File</a>
+    </aside>
+  </div>
 
   <script>
     const API_BASE = location.hostname === 'api.krims-code.net' ? '' : 'https://api.krims-code.net';
     const params = new URLSearchParams(location.search);
-    let room = (params.get('room') || '').replace(/[^a-zA-Z0-9_-]/g, '');
-    if (!room) {
-      room = 'KRIMS-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-      history.replaceState(null, '', '?room=' + room);
-    }
+    let room = (params.get('room') || 'ERAM-KRYLO').replace(/[^a-zA-Z0-9_-]/g, '');
+    history.replaceState(null, '', '?room=' + room);
 
-    const roomPill = document.getElementById('room-pill');
-    const roomInput = document.getElementById('room-input');
+    document.getElementById('header-room').textContent = room;
+    document.getElementById('chat-input').placeholder = `Message #${room} (or click + to drop an MP3/file)`;
+
+    document.querySelectorAll('.chan-item').forEach((el) => {
+      el.classList.toggle('active', el.dataset.room === room);
+      el.addEventListener('click', () => { location.href = '/chat?room=' + encodeURIComponent(el.dataset.room); });
+    });
+
+    document.getElementById('new-room-btn').addEventListener('click', () => {
+      const code = prompt('Enter a room name (letters/numbers):', 'KRIMS-' + Math.random().toString(36).slice(2, 6).toUpperCase());
+      if (code) location.href = '/chat?room=' + encodeURIComponent(code.replace(/[^a-zA-Z0-9_-]/g, ''));
+    });
+
     const nameInput = document.getElementById('name-input');
-    roomPill.textContent = 'ROOM: ' + room;
-    roomInput.value = room;
+    const myAv = document.getElementById('my-av');
     if (localStorage.getItem('krims_chat_name')) nameInput.value = localStorage.getItem('krims_chat_name');
-    nameInput.addEventListener('change', () => localStorage.setItem('krims_chat_name', nameInput.value.trim() || 'Guest'));
+    function syncAv() {
+      const n = nameInput.value.trim() || 'G';
+      myAv.childNodes[0].textContent = n[0].toUpperCase();
+      localStorage.setItem('krims_chat_name', n);
+    }
+    syncAv();
+    nameInput.addEventListener('input', syncAv);
 
     document.getElementById('copy-link-btn').addEventListener('click', async () => {
-      const shareUrl = location.origin + '/chat?room=' + encodeURIComponent(room);
+      const shareUrl = 'https://api.krims-code.net/chat?room=' + encodeURIComponent(room);
       await navigator.clipboard.writeText(shareUrl);
       const b = document.getElementById('copy-link-btn');
-      b.textContent = 'Copied Link!';
+      b.textContent = 'Copied!';
       setTimeout(() => { b.textContent = 'Copy Invite Link'; }, 1600);
     });
 
-    document.getElementById('join-room-btn').addEventListener('click', () => {
-      const next = roomInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-      if (next) location.href = '/chat?room=' + encodeURIComponent(next);
-    });
+    const COLORS = ['#5865f2', '#23a55a', '#eb459e', '#f59e0b', '#00a8fc', '#8b5cf6'];
+    function colorFor(name) {
+      let h = 0;
+      for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) | 0;
+      return COLORS[Math.abs(h) % COLORS.length];
+    }
 
-    // ---- Live Chat Polling ----
+    // ---- Live Chat ----
     const chatLog = document.getElementById('chat-log');
     let lastCount = -1;
     async function loadChat() {
@@ -185,29 +234,39 @@
         const msgs = await res.json();
         if (msgs.length === lastCount) return;
         lastCount = msgs.length;
-        chatLog.innerHTML = msgs.map((m) => {
+        if (!msgs.length) {
+          chatLog.innerHTML = `<div style="padding:24px;color:var(--muted);">Welcome to <b>#${room}</b>! Send a message or click <b>+</b> to drop an MP3/file.</div>`;
+          return;
+        }
+        chatLog.innerHTML = '';
+        for (const m of msgs) {
+          const row = document.createElement('div');
+          row.className = 'msg';
+          const c = colorFor(m.author || 'Guest');
           const t = new Date(m.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          const div = document.createElement('div');
-          div.className = 'msg';
-          div.innerHTML = `<div class="msg-head"><span></span><span class="msg-time">${t}</span></div><div class="msg-body"></div>`;
-          div.querySelector('.msg-head span').textContent = m.author;
+          row.innerHTML = `<div class="msg-av" style="background:${c}"></div><div class="msg-content"><div class="msg-head"><span class="msg-author" style="color:${c}"></span><span class="msg-time">Today at ${t}</span></div><div class="msg-body"></div></div>`;
+          row.querySelector('.msg-av').textContent = (m.author || 'G')[0].toUpperCase();
+          row.querySelector('.msg-author').textContent = m.author || 'Guest';
+          const bodyEl = row.querySelector('.msg-body');
           const fileMatch = m.text.match(/^\[FILE:([^:\]]+):([^:\]]+):([^\]]+)\]$/);
           if (fileMatch) {
             const [, fid, fname, fmime] = fileMatch;
             const fileUrl = `${API_BASE}/api/chat-file?id=${encodeURIComponent(fid)}`;
-            const bodyEl = div.querySelector('.msg-body');
+            const card = document.createElement('div');
+            card.className = 'attach-card';
             if (fmime.startsWith('audio/') || /\.(mp3|wav|ogg|m4a)$/i.test(fname)) {
-              bodyEl.innerHTML = `<div style="margin-bottom:6px;font-weight:600;">🎵 ${fname}</div><audio controls src="${fileUrl}" style="width:100%;height:36px;"></audio><div style="margin-top:4px;"><a href="${fileUrl}" download="${fname}" style="color:var(--cyan);font-size:0.8rem;">Download MP3</a></div>`;
+              card.innerHTML = `<div style="font-weight:600;margin-bottom:6px;">🎵 ${fname}</div><audio controls src="${fileUrl}" style="width:100%;height:36px;"></audio><div style="margin-top:6px;"><a href="${fileUrl}" download="${fname}" style="color:var(--cyan);font-size:0.8rem;">Download MP3</a></div>`;
             } else if (fmime.startsWith('video/') || /\.(mp4|webm|mov)$/i.test(fname)) {
-              bodyEl.innerHTML = `<div style="margin-bottom:6px;font-weight:600;">🎬 ${fname}</div><video controls src="${fileUrl}" style="display:block;max-height:220px;margin-top:4px;"></video>`;
+              card.innerHTML = `<div style="font-weight:600;margin-bottom:6px;">🎬 ${fname}</div><video controls src="${fileUrl}" style="display:block;max-height:240px;"></video>`;
             } else {
-              bodyEl.innerHTML = `📎 <a href="${fileUrl}" download="${fname}" style="color:var(--cyan);font-weight:600;">${fname}</a>`;
+              card.innerHTML = `📎 <a href="${fileUrl}" download="${fname}" style="color:var(--cyan);font-weight:600;">${fname}</a>`;
             }
+            bodyEl.appendChild(card);
           } else {
-            div.querySelector('.msg-body').textContent = m.text;
+            bodyEl.textContent = m.text;
           }
-          return div.outerHTML;
-        }).join('') || '<div style="color:#64748b;font-size:0.85rem;">No messages yet — say hi!</div>';
+          chatLog.appendChild(row);
+        }
         chatLog.scrollTop = chatLog.scrollHeight;
       } catch {}
     }
@@ -228,14 +287,51 @@
       loadChat();
     });
 
-    // ---- WebRTC P2P Large File Drop ----
+    // ---- Quick + Attach (<= 15 MB to Cloudflare KV) ----
+    const quickBtn = document.getElementById('quick-attach-btn');
+    const quickInput = document.getElementById('quick-file-input');
+    const statusEl = document.getElementById('p2p-status');
+    const barEl = document.getElementById('progress-bar');
+
+    quickBtn.addEventListener('click', () => quickInput.click());
+    quickInput.addEventListener('change', async () => {
+      const f = quickInput.files[0];
+      quickInput.value = '';
+      if (!f) return;
+      if (f.size > 15 * 1024 * 1024) {
+        statusEl.textContent = `${f.name} is >15 MB! Use "Send -> Stream P2P" on the right panel.`;
+        switchTab('send');
+        setFile(f);
+        return;
+      }
+      try {
+        statusEl.textContent = `Uploading ${f.name} to cloud chat...`;
+        barEl.style.width = '50%';
+        const res = await fetch(`${API_BASE}/api/chat-file?name=${encodeURIComponent(f.name)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': f.type || 'application/octet-stream' },
+          body: f,
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
+        await fetch(`${API_BASE}/api/chat-room?room=${encodeURIComponent(room)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ author: nameInput.value.trim() || 'Guest', text: `[FILE:${data.id}:${data.name}:${data.mime}]` }),
+        });
+        barEl.style.width = '100%';
+        statusEl.textContent = `Posted ${f.name} to #${room}!`;
+        loadChat();
+      } catch (err) {
+        statusEl.textContent = 'Upload error: ' + err.message;
+      }
+    });
+
+    // ---- WebRTC P2P Large Video Drop ----
     const tabReceive = document.getElementById('tab-receive');
     const tabSend = document.getElementById('tab-send');
     const panelReceive = document.getElementById('panel-receive');
     const panelSend = document.getElementById('panel-send');
-    const statusEl = document.getElementById('p2p-status');
-    const barEl = document.getElementById('progress-bar');
-
     function switchTab(mode) {
       const isRecv = mode === 'receive';
       tabReceive.classList.toggle('active', isRecv);
@@ -250,57 +346,17 @@
     const fileInput = document.getElementById('file-input');
     const dropzone = document.getElementById('dropzone');
     const sendBtn = document.getElementById('start-send-btn');
-    const uploadChatBtn = document.getElementById('upload-chat-btn');
-
     dropzone.addEventListener('click', () => fileInput.click());
-    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); });
-    dropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
-    });
+    dropzone.addEventListener('dragover', (e) => e.preventDefault());
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
     fileInput.addEventListener('change', () => { if (fileInput.files[0]) setFile(fileInput.files[0]); });
-
     function setFile(f) {
       selectedFile = f;
-      const mb = (f.size / (1024 * 1024)).toFixed(2);
-      dropzone.querySelector('div:nth-child(2)').textContent = `${f.name} (${mb} MB)`;
+      document.getElementById('dz-label').textContent = `${f.name} (${(f.size / 1048576).toFixed(2)} MB)`;
       sendBtn.disabled = false;
-      uploadChatBtn.disabled = f.size > 15 * 1024 * 1024;
     }
 
-    uploadChatBtn.addEventListener('click', async () => {
-      if (!selectedFile || selectedFile.size > 15 * 1024 * 1024) return;
-      try {
-        uploadChatBtn.disabled = true;
-        statusEl.textContent = `Uploading ${selectedFile.name} to chat...`;
-        barEl.style.width = '50%';
-        const res = await fetch(`${API_BASE}/api/chat-file?name=${encodeURIComponent(selectedFile.name)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': selectedFile.type || 'application/octet-stream' },
-          body: selectedFile,
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
-        await fetch(`${API_BASE}/api/chat-room?room=${encodeURIComponent(room)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            author: nameInput.value.trim() || 'Guest',
-            text: `[FILE:${data.id}:${data.name}:${data.mime}]`,
-          }),
-        });
-        barEl.style.width = '100%';
-        statusEl.textContent = `Posted ${selectedFile.name} to Chat!`;
-        loadChat();
-      } catch (err) {
-        statusEl.textContent = 'Upload error: ' + err.message;
-      } finally {
-        uploadChatBtn.disabled = false;
-      }
-    });
-
     const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
-
     function waitIceComplete(pc) {
       return new Promise((resolve) => {
         if (pc.iceGatheringState === 'complete') return resolve();
@@ -309,13 +365,9 @@
         setTimeout(resolve, 2000);
       });
     }
-
     async function postSignal(role, data) {
-      await fetch(`${API_BASE}/api/drop-signal?room=${encodeURIComponent(room)}&role=${role}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
-      });
+      await fetch(`${API_BASE}/api/drop-signal?room=${encodeURIComponent(room)}&role=${role}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     }
-
     async function pollSignal(role) {
       for (let i = 0; i < 150; i++) {
         const res = await fetch(`${API_BASE}/api/drop-signal?room=${encodeURIComponent(room)}&role=${role}`);
@@ -327,110 +379,80 @@
 
     document.getElementById('start-receive-btn').addEventListener('click', async () => {
       try {
-        statusEl.textContent = 'Waiting for sender to select a file & connect...';
+        statusEl.textContent = 'Waiting for sender...';
         const pc = new RTCPeerConnection(ICE);
-        let meta = null;
-        let chunks = [];
-        let receivedBytes = 0;
-        let startTime = 0;
-
+        let meta = null, chunks = [], receivedBytes = 0, startTime = 0;
         pc.ondatachannel = (ev) => {
           const dc = ev.channel;
           dc.binaryType = 'arraybuffer';
           dc.onmessage = (msg) => {
             if (typeof msg.data === 'string') {
               const obj = JSON.parse(msg.data);
-              if (obj.type === 'meta') {
-                meta = obj;
-                chunks = [];
-                receivedBytes = 0;
-                startTime = Date.now();
-                statusEl.textContent = `Receiving ${meta.name} (${(meta.size / 1048576).toFixed(2)} MB)...`;
-              } else if (obj.type === 'done') {
+              if (obj.type === 'meta') { meta = obj; chunks = []; receivedBytes = 0; startTime = Date.now(); }
+              else if (obj.type === 'done') {
                 const blob = new Blob(chunks, { type: meta.mime || 'application/octet-stream' });
                 const url = URL.createObjectURL(blob);
                 barEl.style.width = '100%';
-                statusEl.textContent = `Received ${meta.name} (${(meta.size / 1048576).toFixed(2)} MB)!`;
+                statusEl.textContent = `Received ${meta.name}!`;
                 const dl = document.getElementById('download-link');
-                dl.href = url;
-                dl.download = meta.name;
-                dl.style.display = 'block';
+                dl.href = url; dl.download = meta.name; dl.style.display = 'block';
                 if ((meta.mime || '').startsWith('video/') || /\.(mp4|webm|mov)$/i.test(meta.name)) {
-                  const vid = document.getElementById('preview-video');
-                  vid.src = url;
-                  vid.style.display = 'block';
+                  const vid = document.getElementById('preview-video'); vid.src = url; vid.style.display = 'block';
                 } else if ((meta.mime || '').startsWith('audio/') || /\.(mp3|wav|ogg|m4a)$/i.test(meta.name)) {
-                  const aud = document.getElementById('preview-audio');
-                  aud.src = url;
-                  aud.style.display = 'block';
+                  const aud = document.getElementById('preview-audio'); aud.src = url; aud.style.display = 'block';
                 }
               }
               return;
             }
-            chunks.push(msg.data);
-            receivedBytes += msg.data.byteLength;
+            chunks.push(msg.data); receivedBytes += msg.data.byteLength;
             const pct = meta ? Math.min(100, (receivedBytes / meta.size) * 100) : 0;
             barEl.style.width = pct.toFixed(1) + '%';
             const mbps = ((receivedBytes / 1048576) / Math.max(0.2, (Date.now() - startTime) / 1000)).toFixed(1);
             statusEl.textContent = `Receiving ${meta?.name || 'file'}: ${pct.toFixed(1)}% (${mbps} MB/s)`;
           };
         };
-
         const offer = await pollSignal('sender');
         await pc.setRemoteDescription(offer);
         const answer = await pc.createAnswer();
         await pc.setLocalDescription(answer);
         await waitIceComplete(pc);
         await postSignal('receiver', pc.localDescription);
-        statusEl.textContent = 'Connected P2P! Ready for incoming file...';
-      } catch (err) {
-        statusEl.textContent = 'Receiver error: ' + err.message;
-      }
+        statusEl.textContent = 'Connected P2P!';
+      } catch (err) { statusEl.textContent = 'Receiver error: ' + err.message; }
     });
 
     sendBtn.addEventListener('click', async () => {
       if (!selectedFile) return;
       try {
         sendBtn.disabled = true;
-        statusEl.textContent = 'Creating P2P connection... (make sure receiver clicked Open Receiver!)';
+        statusEl.textContent = 'Connecting P2P...';
         const pc = new RTCPeerConnection(ICE);
         const dc = pc.createDataChannel('krims-drop', { ordered: true });
         dc.bufferedAmountLowThreshold = 512 * 1024;
-
         dc.onopen = async () => {
           const f = selectedFile;
           dc.send(JSON.stringify({ type: 'meta', name: f.name, size: f.size, mime: f.type }));
-          const CHUNK = 65536;
-          let offset = 0;
-          const start = Date.now();
+          const CHUNK = 65536; let offset = 0; const start = Date.now();
           while (offset < f.size) {
-            if (dc.bufferedAmount > 4 * 1024 * 1024) {
-              await new Promise((r) => { dc.onbufferedamountlow = r; });
-            }
+            if (dc.bufferedAmount > 4 * 1024 * 1024) await new Promise((r) => { dc.onbufferedamountlow = r; });
             const slice = await f.slice(offset, offset + CHUNK).arrayBuffer();
-            dc.send(slice);
-            offset += slice.byteLength;
+            dc.send(slice); offset += slice.byteLength;
             const pct = Math.min(100, (offset / f.size) * 100);
             barEl.style.width = pct.toFixed(1) + '%';
             const mbps = ((offset / 1048576) / Math.max(0.2, (Date.now() - start) / 1000)).toFixed(1);
             statusEl.textContent = `Sending ${f.name}: ${pct.toFixed(1)}% (${mbps} MB/s)`;
           }
           dc.send(JSON.stringify({ type: 'done' }));
-          statusEl.textContent = `Sent ${f.name} cleanly!`;
+          statusEl.textContent = `Sent ${f.name}!`;
           sendBtn.disabled = false;
         };
-
         const offer = await pc.createOffer();
         await pc.setLocalDescription(offer);
         await waitIceComplete(pc);
         await postSignal('sender', pc.localDescription);
-        statusEl.textContent = 'Waiting for receiver to accept...';
         const answer = await pollSignal('receiver');
         await pc.setRemoteDescription(answer);
-      } catch (err) {
-        statusEl.textContent = 'Send error: ' + err.message;
-        sendBtn.disabled = false;
-      }
+      } catch (err) { statusEl.textContent = 'Send error: ' + err.message; sendBtn.disabled = false; }
     });
   </script>
 </body>
