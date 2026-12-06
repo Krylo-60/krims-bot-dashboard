@@ -150,25 +150,25 @@
 
     <!-- Right P2P Large File Panel -->
     <aside class="p2p-panel">
-      <div class="p2p-title">⚡ Large Video Drop (No Nitro)</div>
-      <div class="p2p-sub">For 10-min animations (15 MB – 2 GB+), stream directly P2P. For MP3s/clips &le;15 MB, click the <b>+</b> button in chat!</div>
+      <div class="p2p-title">🎬 Video &amp; File Drop (No Nitro)</div>
+      <div class="p2p-sub">Files up to <b>250 MB</b> upload straight to the cloud chat automatically! Over 250 MB uses live P2P.</div>
 
       <div class="tabs">
-        <button class="tab active" id="tab-receive" type="button">📥 Receive</button>
-        <button class="tab" id="tab-send" type="button">📤 Send</button>
+        <button class="tab active" id="tab-send" type="button">📤 Send File</button>
+        <button class="tab" id="tab-receive" type="button">📥 P2P (&gt;250 MB)</button>
       </div>
 
-      <div id="panel-receive">
-        <button class="btn btn-cyan" id="start-receive-btn" type="button" style="width:100%;padding:10px;">Open Receiver &amp; Wait</button>
+      <div id="panel-receive" style="display:none;">
+        <button class="btn btn-cyan" id="start-receive-btn" type="button" style="width:100%;padding:10px;">Open P2P Receiver &amp; Wait</button>
       </div>
 
-      <div id="panel-send" style="display:none;">
+      <div id="panel-send">
         <div class="dropzone" id="dropzone">
           <div style="font-size:1.4rem;margin-bottom:4px;">🎬</div>
-          <div id="dz-label" style="font-weight:600;">Drop Video / File Here</div>
+          <div id="dz-label" style="font-weight:600;">Drop Video / Animation Here</div>
           <input id="file-input" type="file" style="display:none;" />
         </div>
-        <button class="btn btn-cyan" id="start-send-btn" type="button" style="width:100%;padding:10px;" disabled>Stream P2P (Any Size)</button>
+        <button class="btn btn-cyan" id="start-send-btn" type="button" style="width:100%;padding:10px;" disabled>Upload &amp; Send to Chat</button>
       </div>
 
       <div class="bar-wrap"><div class="bar-fill" id="progress-bar"></div></div>
@@ -313,43 +313,43 @@
     const statusEl = document.getElementById('p2p-status');
     const barEl = document.getElementById('progress-bar');
 
+    async function uploadCloudFile(f) {
+      const CHUNK = 8 * 1024 * 1024;
+      const total = Math.max(1, Math.ceil(f.size / CHUNK));
+      const fileId = crypto.randomUUID ? crypto.randomUUID() : ('f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+      for (let i = 0; i < total; i++) {
+        const slice = f.slice(i * CHUNK, (i + 1) * CHUNK);
+        statusEl.textContent = `Uploading ${f.name} (part ${i + 1}/${total})...`;
+        barEl.style.width = `${Math.round(((i + 0.5) / total) * 100)}%`;
+        const res = await fetch(
+          `${API_BASE}/api/chat-file?id=${encodeURIComponent(fileId)}&chunk=${i}&total=${total}&size=${f.size}&name=${encodeURIComponent(f.name)}`,
+          { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: slice }
+        );
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
+      }
+      await fetch(`${API_BASE}/api/chat-room?room=${encodeURIComponent(room)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ author: nameInput.value.trim() || 'Guest', text: `[FILE:${fileId}:${f.name}:${f.type || 'application/octet-stream'}]` }),
+      });
+      barEl.style.width = '100%';
+      statusEl.textContent = `Uploaded ${f.name} to #${room}!`;
+      loadChat();
+    }
+
     quickBtn.addEventListener('click', () => quickInput.click());
     quickInput.addEventListener('change', async () => {
       const f = quickInput.files[0];
       quickInput.value = '';
       if (!f) return;
       if (f.size > 250 * 1024 * 1024) {
-        statusEl.textContent = `${f.name} is >250 MB! Use "Send -> Stream P2P" on the right panel.`;
+        statusEl.textContent = `${f.name} is >250 MB! Click "Upload & Send to Chat" for P2P.`;
         switchTab('send');
         setFile(f);
         return;
       }
-      try {
-        const CHUNK = 8 * 1024 * 1024;
-        const total = Math.max(1, Math.ceil(f.size / CHUNK));
-        const fileId = crypto.randomUUID ? crypto.randomUUID() : ('f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
-        for (let i = 0; i < total; i++) {
-          const slice = f.slice(i * CHUNK, (i + 1) * CHUNK);
-          statusEl.textContent = `Uploading ${f.name} (part ${i + 1}/${total})...`;
-          barEl.style.width = `${Math.round(((i + 0.5) / total) * 100)}%`;
-          const res = await fetch(
-            `${API_BASE}/api/chat-file?id=${encodeURIComponent(fileId)}&chunk=${i}&total=${total}&size=${f.size}&name=${encodeURIComponent(f.name)}`,
-            { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: slice }
-          );
-          const data = await res.json();
-          if (!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
-        }
-        await fetch(`${API_BASE}/api/chat-room?room=${encodeURIComponent(room)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ author: nameInput.value.trim() || 'Guest', text: `[FILE:${fileId}:${f.name}:${f.type || 'application/octet-stream'}]` }),
-        });
-        barEl.style.width = '100%';
-        statusEl.textContent = `Uploaded ${f.name} to #${room}!`;
-        loadChat();
-      } catch (err) {
-        statusEl.textContent = 'Upload error: ' + err.message;
-      }
+      try { await uploadCloudFile(f); } catch (err) { statusEl.textContent = 'Upload error: ' + err.message; }
     });
 
     // ---- WebRTC P2P Large Video Drop ----
@@ -448,6 +448,17 @@
 
     sendBtn.addEventListener('click', async () => {
       if (!selectedFile) return;
+      if (selectedFile.size <= 250 * 1024 * 1024) {
+        try {
+          sendBtn.disabled = true;
+          await uploadCloudFile(selectedFile);
+        } catch (err) {
+          statusEl.textContent = 'Upload error: ' + err.message;
+        } finally {
+          sendBtn.disabled = false;
+        }
+        return;
+      }
       try {
         sendBtn.disabled = true;
         statusEl.textContent = 'Connecting P2P...';
