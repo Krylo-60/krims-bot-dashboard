@@ -24,6 +24,7 @@ export default {
     ],
     env: {
       ASSETS: bindings.assets(),
+      DROP_KV: bindings.kv("66fd1aa9b8f14e61bf4c05ff534a291b"),
     },
   },
 } satisfies CloudflareConfig;

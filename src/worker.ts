@@ -7,7 +7,7 @@ const BYPASS_EXACT = new Set(['/logo.png', '/favicon.ico']);
 
 const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, HEAD, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
 };
 
@@ -34,12 +34,60 @@ const PROBE_TARGETS = [
 ];
 
 export default {
-  async fetch(request: Request, env: { ASSETS: { fetch: typeof fetch } }): Promise<Response> {
+  async fetch(
+    request: Request,
+    env: { ASSETS: { fetch: typeof fetch }; DROP_KV?: { get: (k: string) => Promise<string | null>; put: (k: string, v: string, opts?: { expirationTtl?: number }) => Promise<void> } }
+  ): Promise<Response> {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
 
     const url = new URL(request.url);
+
+    // WebRTC P2P signaling for Krims Drop (/api/drop-signal)
+    if (url.pathname === '/api/drop-signal' && env.DROP_KV) {
+      const room = (url.searchParams.get('room') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+      const role = url.searchParams.get('role');
+      if (!room || (role !== 'receiver' && role !== 'sender')) {
+        return withCors(Response.json({ error: 'Invalid room or role' }, { status: 400 }));
+      }
+      const key = `drop:${room}:${role}`;
+      if (request.method === 'POST') {
+        const body = await request.text();
+        if (body.length > 65536) {
+          return withCors(Response.json({ error: 'Payload too large' }, { status: 413 }));
+        }
+        await env.DROP_KV.put(key, body, { expirationTtl: 600 });
+        return withCors(Response.json({ ok: true }));
+      }
+      if (request.method === 'GET') {
+        const val = await env.DROP_KV.get(key);
+        if (!val) return withCors(Response.json({ ready: false }, { status: 404 }));
+        return withCors(new Response(val, { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }));
+      }
+    }
+
+    // Live chat room messages backed by Cloudflare KV (/api/chat-room)
+    if (url.pathname === '/api/chat-room' && env.DROP_KV) {
+      const room = (url.searchParams.get('room') || 'krims-hq').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+      const key = `chat:${room}`;
+      if (request.method === 'GET') {
+        const raw = await env.DROP_KV.get(key);
+        return withCors(new Response(raw || '[]', { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }));
+      }
+      if (request.method === 'POST') {
+        const body = (await request.json().catch(() => null)) as { author?: string; text?: string } | null;
+        const author = String(body?.author || 'Guest').trim().slice(0, 32) || 'Guest';
+        const text = String(body?.text || '').trim().slice(0, 1000);
+        if (!text) return withCors(Response.json({ error: 'Empty message' }, { status: 400 }));
+        const raw = await env.DROP_KV.get(key);
+        const list = raw ? (JSON.parse(raw) as Array<{ id: string; author: string; text: string; ts: number }>) : [];
+        list.push({ id: crypto.randomUUID(), author, text, ts: Date.now() });
+        const trimmed = list.slice(-100);
+        await env.DROP_KV.put(key, JSON.stringify(trimmed), { expirationTtl: 604800 });
+        return withCors(Response.json({ ok: true, messages: trimmed }));
+      }
+    }
     const isAssetPath =
       url.pathname.startsWith('/assets/') ||
       url.pathname.startsWith('/fonts/') ||
@@ -54,7 +102,7 @@ export default {
         res.headers.set('Cache-Control', 'no-store');
         return res;
       }
-      if (!url.pathname.startsWith('/api/') && !isAssetPath) {
+      if (!url.pathname.startsWith('/api/') && url.pathname !== '/drop' && url.pathname !== '/chat' && !isAssetPath) {
         return Response.redirect(`https://www.krims-code.net${url.pathname}${url.search}`, 302);
       }
     }

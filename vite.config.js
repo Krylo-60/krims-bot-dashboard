@@ -31,6 +31,8 @@ const htmlInputs = {
   kpbVault: resolve(__dirname, 'kpb-vault.html'),
   maintenance: resolve(__dirname, 'maintenance.html'),
   serverBuilder: resolve(__dirname, 'server-builder.html'),
+  drop: resolve(__dirname, 'drop.html'),
+  chat: resolve(__dirname, 'chat.html'),
 };
 
 export default defineConfig({
