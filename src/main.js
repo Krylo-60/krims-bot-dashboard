@@ -1302,11 +1302,22 @@ function initLiveEmbedStudio() {
     if (previewBox) {
       previewBox.style.borderLeftColor = color;
     }
+    const previewBtns = document.getElementById('preview-embed-buttons');
+    if (previewBtns) {
+      const b1 = document.getElementById('embed-btn1-label')?.value.trim();
+      const b2 = document.getElementById('embed-btn2-label')?.value.trim();
+      const pills = [b1, b2].filter(Boolean).map(
+        (lbl) => `<span style="background:#4e5058;color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;">${lbl.replace(/</g, '&lt;')} ↗</span>`
+      );
+      previewBtns.innerHTML = pills.join('');
+    }
   };
 
   titleInput?.addEventListener('input', updatePreview);
   descInput?.addEventListener('input', updatePreview);
   footerInput?.addEventListener('input', updatePreview);
+  document.getElementById('embed-btn1-label')?.addEventListener('input', updatePreview);
+  document.getElementById('embed-btn2-label')?.addEventListener('input', updatePreview);
 
   colorSelect?.addEventListener('change', (e) => {
     if (customColorInput) customColorInput.value = e.target.value;
