@@ -89,39 +89,75 @@ export default {
       }
     }
 
-    // Direct async file/MP3 sharing up to 15 MB backed by Cloudflare KV (/api/chat-file)
+    // Chunked async file/video/MP3 sharing up to 200 MB backed by Cloudflare KV (/api/chat-file)
     if (url.pathname === '/api/chat-file' && env.DROP_KV) {
+      const kvBin = env.DROP_KV as unknown as {
+        get: (k: string, t?: 'arrayBuffer' | 'text') => Promise<ArrayBuffer | string | null>;
+        put: (k: string, v: string | ArrayBuffer, opts?: { expirationTtl?: number }) => Promise<void>;
+      };
       const id = (url.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+      const chunkIdx = url.searchParams.get('chunk');
+      const totalChunks = Number(url.searchParams.get('total') || '1');
+
       if (request.method === 'POST') {
-        const len = Number(request.headers.get('content-length') || 0);
-        if (len > 16 * 1024 * 1024) {
-          return withCors(Response.json({ error: 'File too large for async KV (use P2P Drop for >15 MB)' }, { status: 413 }));
-        }
         const name = (url.searchParams.get('name') || 'file.bin').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80);
         const mime = (request.headers.get('content-type') || 'application/octet-stream').slice(0, 80);
         const buf = await request.arrayBuffer();
         if (buf.byteLength > 15 * 1024 * 1024) {
-          return withCors(Response.json({ error: 'Max 15 MB for async upload (use P2P Drop for bigger files)' }, { status: 413 }));
+          return withCors(Response.json({ error: 'Single chunk must be <= 15 MB' }, { status: 413 }));
         }
-        const fileId = crypto.randomUUID();
-        await env.DROP_KV.put(`filemeta:${fileId}`, JSON.stringify({ name, mime, size: buf.byteLength }), { expirationTtl: 604800 });
-        await env.DROP_KV.put(`filebin:${fileId}`, buf as unknown as string, { expirationTtl: 604800 });
+        const fileId = id || crypto.randomUUID();
+        if (chunkIdx !== null) {
+          const idx = Number(chunkIdx);
+          if (!Number.isInteger(idx) || idx < 0 || idx >= 30 || totalChunks < 1 || totalChunks > 30) {
+            return withCors(Response.json({ error: 'Invalid chunk index (max 300 MB)' }, { status: 400 }));
+          }
+          await kvBin.put(`filechunk:${fileId}:${idx}`, buf, { expirationTtl: 604800 });
+          if (idx === totalChunks - 1) {
+            const totalSize = Number(url.searchParams.get('size') || buf.byteLength);
+            await env.DROP_KV.put(`filemeta:${fileId}`, JSON.stringify({ name, mime, size: totalSize, chunks: totalChunks }), { expirationTtl: 604800 });
+          }
+          return withCors(Response.json({ ok: true, id: fileId, chunk: idx, name, mime }));
+        }
+        await env.DROP_KV.put(`filemeta:${fileId}`, JSON.stringify({ name, mime, size: buf.byteLength, chunks: 1 }), { expirationTtl: 604800 });
+        await kvBin.put(`filechunk:${fileId}:0`, buf, { expirationTtl: 604800 });
         return withCors(Response.json({ ok: true, id: fileId, name, mime, size: buf.byteLength }));
       }
+
       if (request.method === 'GET' && id) {
         const metaRaw = await env.DROP_KV.get(`filemeta:${id}`);
         if (!metaRaw) return withCors(Response.json({ error: 'File expired or not found' }, { status: 404 }));
-        const meta = JSON.parse(metaRaw) as { name: string; mime: string };
-        const bin = await (env.DROP_KV as unknown as { get: (k: string, t: 'arrayBuffer') => Promise<ArrayBuffer | null> }).get(`filebin:${id}`, 'arrayBuffer');
-        if (!bin) return withCors(Response.json({ error: 'File missing' }, { status: 404 }));
-        return withCors(new Response(bin, {
-          status: 200,
-          headers: {
-            'Content-Type': meta.mime || 'application/octet-stream',
-            'Content-Disposition': `inline; filename="${meta.name}"`,
-            'Cache-Control': 'public, max-age=86400',
+        const meta = JSON.parse(metaRaw) as { name: string; mime: string; size?: number; chunks?: number };
+        const count = meta.chunks || 1;
+        if (count === 1) {
+          const bin = ((await kvBin.get(`filechunk:${id}:0`, 'arrayBuffer')) || (await kvBin.get(`filebin:${id}`, 'arrayBuffer'))) as ArrayBuffer | null;
+          if (!bin) return withCors(Response.json({ error: 'File missing' }, { status: 404 }));
+          return withCors(new Response(bin, {
+            status: 200,
+            headers: {
+              'Content-Type': meta.mime || 'application/octet-stream',
+              'Content-Disposition': `inline; filename="${meta.name}"`,
+              'Cache-Control': 'public, max-age=86400',
+            },
+          }));
+        }
+        const stream = new ReadableStream({
+          async start(controller) {
+            for (let i = 0; i < count; i++) {
+              const part = (await kvBin.get(`filechunk:${id}:${i}`, 'arrayBuffer')) as ArrayBuffer | null;
+              if (!part) { controller.error(new Error('Missing chunk ' + i)); return; }
+              controller.enqueue(new Uint8Array(part));
+            }
+            controller.close();
           },
-        }));
+        });
+        const headers: Record<string, string> = {
+          'Content-Type': meta.mime || 'application/octet-stream',
+          'Content-Disposition': `inline; filename="${meta.name}"`,
+          'Cache-Control': 'public, max-age=86400',
+        };
+        if (meta.size) headers['Content-Length'] = String(meta.size);
+        return withCors(new Response(stream, { status: 200, headers }));
       }
     }
     const isAssetPath =

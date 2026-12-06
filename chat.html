@@ -318,29 +318,34 @@
       const f = quickInput.files[0];
       quickInput.value = '';
       if (!f) return;
-      if (f.size > 15 * 1024 * 1024) {
-        statusEl.textContent = `${f.name} is >15 MB! Use "Send -> Stream P2P" on the right panel.`;
+      if (f.size > 250 * 1024 * 1024) {
+        statusEl.textContent = `${f.name} is >250 MB! Use "Send -> Stream P2P" on the right panel.`;
         switchTab('send');
         setFile(f);
         return;
       }
       try {
-        statusEl.textContent = `Uploading ${f.name} to cloud chat...`;
-        barEl.style.width = '50%';
-        const res = await fetch(`${API_BASE}/api/chat-file?name=${encodeURIComponent(f.name)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': f.type || 'application/octet-stream' },
-          body: f,
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
+        const CHUNK = 8 * 1024 * 1024;
+        const total = Math.max(1, Math.ceil(f.size / CHUNK));
+        const fileId = crypto.randomUUID ? crypto.randomUUID() : ('f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+        for (let i = 0; i < total; i++) {
+          const slice = f.slice(i * CHUNK, (i + 1) * CHUNK);
+          statusEl.textContent = `Uploading ${f.name} (part ${i + 1}/${total})...`;
+          barEl.style.width = `${Math.round(((i + 0.5) / total) * 100)}%`;
+          const res = await fetch(
+            `${API_BASE}/api/chat-file?id=${encodeURIComponent(fileId)}&chunk=${i}&total=${total}&size=${f.size}&name=${encodeURIComponent(f.name)}`,
+            { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: slice }
+          );
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Upload failed');
+        }
         await fetch(`${API_BASE}/api/chat-room?room=${encodeURIComponent(room)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ author: nameInput.value.trim() || 'Guest', text: `[FILE:${data.id}:${data.name}:${data.mime}]` }),
+          body: JSON.stringify({ author: nameInput.value.trim() || 'Guest', text: `[FILE:${fileId}:${f.name}:${f.type || 'application/octet-stream'}]` }),
         });
         barEl.style.width = '100%';
-        statusEl.textContent = `Posted ${f.name} to #${room}!`;
+        statusEl.textContent = `Uploaded ${f.name} to #${room}!`;
         loadChat();
       } catch (err) {
         statusEl.textContent = 'Upload error: ' + err.message;
