@@ -88,6 +88,42 @@ export default {
         return withCors(Response.json({ ok: true, messages: trimmed }));
       }
     }
+
+    // Direct async file/MP3 sharing up to 15 MB backed by Cloudflare KV (/api/chat-file)
+    if (url.pathname === '/api/chat-file' && env.DROP_KV) {
+      const id = (url.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+      if (request.method === 'POST') {
+        const len = Number(request.headers.get('content-length') || 0);
+        if (len > 16 * 1024 * 1024) {
+          return withCors(Response.json({ error: 'File too large for async KV (use P2P Drop for >15 MB)' }, { status: 413 }));
+        }
+        const name = (url.searchParams.get('name') || 'file.bin').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80);
+        const mime = (request.headers.get('content-type') || 'application/octet-stream').slice(0, 80);
+        const buf = await request.arrayBuffer();
+        if (buf.byteLength > 15 * 1024 * 1024) {
+          return withCors(Response.json({ error: 'Max 15 MB for async upload (use P2P Drop for bigger files)' }, { status: 413 }));
+        }
+        const fileId = crypto.randomUUID();
+        await env.DROP_KV.put(`filemeta:${fileId}`, JSON.stringify({ name, mime, size: buf.byteLength }), { expirationTtl: 604800 });
+        await env.DROP_KV.put(`filebin:${fileId}`, buf as unknown as string, { expirationTtl: 604800 });
+        return withCors(Response.json({ ok: true, id: fileId, name, mime, size: buf.byteLength }));
+      }
+      if (request.method === 'GET' && id) {
+        const metaRaw = await env.DROP_KV.get(`filemeta:${id}`);
+        if (!metaRaw) return withCors(Response.json({ error: 'File expired or not found' }, { status: 404 }));
+        const meta = JSON.parse(metaRaw) as { name: string; mime: string };
+        const bin = await (env.DROP_KV as unknown as { get: (k: string, t: 'arrayBuffer') => Promise<ArrayBuffer | null> }).get(`filebin:${id}`, 'arrayBuffer');
+        if (!bin) return withCors(Response.json({ error: 'File missing' }, { status: 404 }));
+        return withCors(new Response(bin, {
+          status: 200,
+          headers: {
+            'Content-Type': meta.mime || 'application/octet-stream',
+            'Content-Disposition': `inline; filename="${meta.name}"`,
+            'Cache-Control': 'public, max-age=86400',
+          },
+        }));
+      }
+    }
     const isAssetPath =
       url.pathname.startsWith('/assets/') ||
       url.pathname.startsWith('/fonts/') ||
