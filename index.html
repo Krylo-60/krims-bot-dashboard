@@ -1122,6 +1122,21 @@
                 </div>
               </div>
 
+              <div class="card module-box" style="margin-bottom:18px;border:1px solid rgba(0,242,255,0.28);background:linear-gradient(135deg,rgba(0,242,255,0.06),rgba(139,92,246,0.06));">
+                <div class="setting-row" style="border-bottom:none;padding-bottom:0;">
+                  <div class="setting-meta">
+                    <span class="setting-title">⚡ 1-Click Server Setup Templates (10-Second Setup)</span>
+                    <p class="setting-desc">Instantly configure AutoMod, AI replies, Welcome Cards &amp; Leveling for your server type.</p>
+                  </div>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                  <button type="button" class="btn-secondary" data-preset="smp">🎮 SMP / Gaming</button>
+                  <button type="button" class="btn-secondary" data-preset="creator">📺 YouTube / Creator</button>
+                  <button type="button" class="btn-secondary" data-preset="dev">💻 Dev / Coding</button>
+                  <button type="button" class="btn-secondary" data-preset="community">💬 Community Hub</button>
+                </div>
+              </div>
+
               <div class="card module-box">
                 <div class="setting-row">
                   <div class="setting-meta">
@@ -2366,11 +2381,28 @@
 
                   <div class="form-group">
                     <label for="embed-footer" class="form-label">Footer Tagline</label>
-                    <input type="text" id="embed-footer" class="form-input" placeholder="E.g. Community Team • Server Announcement" value="Community Team • Official Announcement">
+                    <input type="text" id="embed-footer" class="form-input" placeholder="E.g. Community Team • Server Announcement" value="Powered by Krims Code AI™ • krims-code.net">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="embed-thumbnail" class="form-label">Thumbnail Image URL (Optional)</label>
+                    <input type="url" id="embed-thumbnail" class="form-input" placeholder="https://www.krims-code.net/logo.png">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Clickable Discord Link Buttons (Optional, up to 2)</label>
+                    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-bottom:8px;">
+                      <input type="text" id="embed-btn1-label" class="form-input" placeholder="Button 1 Label (e.g. 🌐 Website)">
+                      <input type="url" id="embed-btn1-url" class="form-input" placeholder="https://www.krims-code.net">
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;">
+                      <input type="text" id="embed-btn2-label" class="form-input" placeholder="Button 2 Label (e.g. 🤖 Add Krims)">
+                      <input type="url" id="embed-btn2-url" class="form-input" placeholder="https://discord.com/oauth2/authorize?client_id=1562586215822266599&permissions=8&scope=bot%20applications.commands">
+                    </div>
                   </div>
 
                   <button type="button" class="btn-broadcast" id="broadcast-embed-btn">
-                    🚀 BROADCAST EMBED MESSAGE NOW
+                    🚀 BROADCAST EMBED &amp; BUTTONS NOW
                   </button>
                 </div>
 

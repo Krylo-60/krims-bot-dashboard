@@ -1330,6 +1330,17 @@ function broadcastEmbed() {
   const description = document.getElementById('embed-description').value.trim();
   const color = document.getElementById('embed-custom-color')?.value || document.getElementById('embed-color')?.value || '#00f2ff';
   const footer = document.getElementById('embed-footer')?.value.trim() || '';
+  const thumbnail = document.getElementById('embed-thumbnail')?.value.trim() || '';
+  const buttons = [
+    {
+      label: document.getElementById('embed-btn1-label')?.value.trim() || '',
+      url: document.getElementById('embed-btn1-url')?.value.trim() || ''
+    },
+    {
+      label: document.getElementById('embed-btn2-label')?.value.trim() || '',
+      url: document.getElementById('embed-btn2-url')?.value.trim() || ''
+    }
+  ].filter(b => b.label && b.url);
 
   if (!channelId || !title || !description) {
     alert("Please select a target channel and fill in the embed title and description!");
@@ -1350,7 +1361,9 @@ function broadcastEmbed() {
       title,
       description,
       color,
-      footer
+      footer,
+      thumbnail,
+      buttons
     })
   })
     .then(async res => {
@@ -1374,6 +1387,34 @@ function broadcastEmbed() {
       alert("Error broadcasting embed: " + err.message);
     });
 }
+
+// ==========================================
+// 1-CLICK SERVER SETUP TEMPLATES
+// ==========================================
+const SERVER_PRESETS = {
+  smp: { prefix: '!', footer: 'SMP & Gaming • Powered by Krims Code AI™', ai: true, automod: true, welcome: true, levels: true },
+  creator: { prefix: '!', footer: 'Creator HQ • Powered by Krims Code AI™', ai: true, automod: true, welcome: true, levels: true },
+  dev: { prefix: '?', footer: 'Developer Hub • Powered by Krims Code AI™', ai: true, automod: true, welcome: true, levels: true },
+  community: { prefix: '!', footer: 'Community HQ • Powered by Krims Code AI™', ai: true, automod: true, welcome: true, levels: true },
+};
+
+document.querySelectorAll('[data-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const p = SERVER_PRESETS[btn.getAttribute('data-preset')];
+    if (!p) return;
+    const prefixEl = document.getElementById('bot-prefix');
+    const footerEl = document.getElementById('bot-embed-footer');
+    if (prefixEl) prefixEl.value = p.prefix;
+    if (footerEl) footerEl.value = p.footer;
+    const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = val; };
+    setChk('toggle-ai', p.ai);
+    setChk('toggle-automod', p.automod);
+    setChk('toggle-welcome', p.welcome);
+    setChk('toggle-levels', p.levels);
+    triggerAutoSave();
+    showToast(`⚡ Applied "${btn.textContent.trim()}" 1-Click Server Template!`);
+  });
+});
 
 // ==========================================
 // UNSAVED CHANGES FLOATING BAR

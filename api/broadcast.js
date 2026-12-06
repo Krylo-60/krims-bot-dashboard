@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const { channelId, title, description, color, footer } = req.body || {};
+  const { channelId, title, description, color, footer, thumbnail, buttons } = req.body || {};
   if (!channelId || !title || !description) {
     res.status(400).json({ error: 'channelId, title, and description are required' });
     return;
@@ -39,20 +39,37 @@ export default async function handler(req, res) {
 
   const footerText = (typeof footer === 'string' && footer.trim().length > 0)
     ? footer.trim()
-    : 'Krylo Team • Bot Broadcast';
+    : 'Powered by Krims Code AI™ • krims-code.net';
+
+  const embedObj = {
+    title: title,
+    description: description,
+    color: decimalColor,
+    footer: {
+      text: footerText
+    },
+    timestamp: new Date().toISOString()
+  };
+
+  if (typeof thumbnail === 'string' && /^https?:\/\//i.test(thumbnail.trim())) {
+    embedObj.thumbnail = { url: thumbnail.trim() };
+  }
+
+  const validButtons = Array.isArray(buttons)
+    ? buttons
+        .filter((b) => b && typeof b.label === 'string' && b.label.trim() && typeof b.url === 'string' && /^https?:\/\//i.test(b.url.trim()))
+        .slice(0, 5)
+        .map((b) => ({
+          type: 2,
+          style: 5,
+          label: b.label.trim().slice(0, 80),
+          url: b.url.trim()
+        }))
+    : [];
 
   const embedPayload = {
-    embeds: [
-      {
-        title: title,
-        description: description,
-        color: decimalColor,
-        footer: {
-          text: footerText
-        },
-        timestamp: new Date().toISOString()
-      }
-    ]
+    embeds: [embedObj],
+    ...(validButtons.length > 0 ? { components: [{ type: 1, components: validButtons }] } : {})
   };
 
   try {
