@@ -112,15 +112,15 @@
         <span style="font-size:0.72rem;color:var(--green);">● LIVE</span>
       </div>
       <div class="chan-list" id="chan-list">
-        <div class="chan-cat">Direct Rooms</div>
-        <div class="chan-item active" data-room="ERAM-KRYLO"><span>#</span> eram-krylo</div>
-        <div class="chan-item" data-room="KRIMS-HQ"><span>#</span> krims-hq</div>
-        <div class="chan-item" data-room="ANIMATIONS"><span>#</span> animations</div>
+        <div class="chan-cat">Current Room</div>
+        <div class="chan-item active" id="current-chan-item"><span>#</span> <span id="sidebar-room-name">room</span></div>
+        <div class="chan-cat" style="margin-top:12px;">Your Recent Rooms</div>
+        <div id="recent-rooms-list"></div>
       </div>
       <div class="user-bar">
-        <div class="avatar" id="my-av">K<span class="status-dot"></span></div>
+        <div class="avatar" id="my-av">?<span class="status-dot"></span></div>
         <div style="flex:1;min-width:0;">
-          <input class="name-edit" id="name-input" value="Krylo" maxlength="24" title="Click to edit your display name" />
+          <input class="name-edit" id="name-input" placeholder="Enter your name..." maxlength="24" title="Click to edit your display name" />
           <div style="font-size:0.7rem;color:var(--muted);padding-left:5px;">Cloudflare KV</div>
         </div>
       </div>
@@ -186,10 +186,23 @@
     history.replaceState(null, '', '?room=' + room);
 
     document.getElementById('header-room').textContent = room;
+    document.getElementById('sidebar-room-name').textContent = room.toLowerCase();
     document.getElementById('chat-input').placeholder = `Message #${room} (or click + to drop an MP3/file)`;
 
-    document.querySelectorAll('.chan-item').forEach((el) => {
-      el.classList.toggle('active', el.dataset.room === room);
+    // Track only rooms THIS browser has visited (keeps private rooms private!)
+    let recentRooms = [];
+    try { recentRooms = JSON.parse(localStorage.getItem('krims_recent_rooms') || '[]'); } catch {}
+    if (!recentRooms.includes(room)) {
+      recentRooms.unshift(room);
+      recentRooms = recentRooms.slice(0, 6);
+      localStorage.setItem('krims_recent_rooms', JSON.stringify(recentRooms));
+    }
+    const recentEl = document.getElementById('recent-rooms-list');
+    recentEl.innerHTML = recentRooms
+      .filter((r) => r !== room)
+      .map((r) => `<div class="chan-item" data-room="${r}"><span>#</span> ${r.toLowerCase()}</div>`)
+      .join('');
+    recentEl.querySelectorAll('.chan-item').forEach((el) => {
       el.addEventListener('click', () => { location.href = '/chat?room=' + encodeURIComponent(el.dataset.room); });
     });
 
@@ -200,9 +213,16 @@
 
     const nameInput = document.getElementById('name-input');
     const myAv = document.getElementById('my-av');
-    if (localStorage.getItem('krims_chat_name')) nameInput.value = localStorage.getItem('krims_chat_name');
+    const savedName = (localStorage.getItem('krims_chat_name') || '').trim();
+    if (savedName) {
+      nameInput.value = savedName;
+    } else {
+      const picked = (prompt('Enter your display name for #' + room + ' (e.g. Krylo or Eram):', '') || '').trim().slice(0, 24);
+      nameInput.value = picked || ('User-' + Math.random().toString(36).slice(2, 5).toUpperCase());
+      localStorage.setItem('krims_chat_name', nameInput.value);
+    }
     function syncAv() {
-      const n = nameInput.value.trim() || 'G';
+      const n = nameInput.value.trim() || 'Guest';
       myAv.childNodes[0].textContent = n[0].toUpperCase();
       localStorage.setItem('krims_chat_name', n);
     }
