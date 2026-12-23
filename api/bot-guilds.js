@@ -446,13 +446,11 @@ export default async function handler(req, res) {
       if (liveRes.ok) {
         const liveData = await liveRes.json();
         const rawList = Array.isArray(liveData?.customBots?.list) ? liveData.customBots.list : [];
-        const proEntry = rawList.find(b => b.id === '1572758718091890818' || b.guildId === 'global_1572758718091890818');
         const userCustomCount = rawList.length > 0
           ? rawList.filter(b => b.id !== '1572758718091890818' && b.guildId !== 'global_1572758718091890818').length
           : (liveData?.customBots?.count || 0);
         const updatedFleet = {
-          ...(liveData?.fleet || {}),
-          pro: liveData?.fleet?.pro || { name: 'Krims Code Pro', isOnline: proEntry ? !!proEntry.isOnline : true }
+          ...(liveData?.fleet || {})
         };
         return res.status(200).json({
           source: 'live-cloud-shard-sync',
