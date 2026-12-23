@@ -13,7 +13,7 @@ export default async function handler(req, res) {
 
   try {
     // Forward code to Render's secure backend exchange bridge
-    const bridgeRes = await fetch('https://krims-discord-bot-d57m.onrender.com/api/auth/github/exchange', {
+    const bridgeRes = await fetch('https://shards.krims-code.net/api/auth/github/exchange', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

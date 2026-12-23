@@ -38,6 +38,16 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "builder.krims-code.net"
+        }
+      ],
+      "destination": "/server-builder"
+    },
+    {
       "source": "/api/agent",
       "destination": "/api/guild-settings?mode=agent"
     },
@@ -59,11 +69,15 @@
     },
     {
       "source": "/api/transcripts",
-      "destination": "/api/bot-guilds?mode=transcript_save"
+      "destination": "https://shards.krims-code.net/api/transcripts"
+    },
+    {
+      "source": "/api/guild/:path*",
+      "destination": "https://shards.krims-code.net/api/guild/:path*"
     },
     {
       "source": "/transcript/:id",
-      "destination": "/api/bot-guilds?mode=transcript_view&id=:id"
+      "destination": "https://shards.krims-code.net/transcript/:id"
     },
     {
       "source": "/custombot/:appid",

@@ -166,6 +166,38 @@ export default {
       url.pathname.startsWith('/audio/') ||
       /\.(png|jpe?g|gif|webp|svg|ico|css|js|mp3|ttf|woff2?)$/i.test(url.pathname);
 
+    // custom-bot.krims-code.net: Custom Bot Spawner + Automation Studio portal
+    if (url.hostname === 'custom-bot.krims-code.net') {
+      if (url.pathname === '/' || url.pathname === '') {
+        const cbUrl = new URL('/custombot', url.origin);
+        const res = withCors(await env.ASSETS.fetch(new Request(cbUrl.toString(), request)));
+        res.headers.set('Cache-Control', 'no-store');
+        return res;
+      }
+      if (url.pathname === '/automations' || url.pathname === '/automations/') {
+        const autoUrl = new URL('/automations', url.origin);
+        const res = withCors(await env.ASSETS.fetch(new Request(autoUrl.toString(), request)));
+        res.headers.set('Cache-Control', 'no-store');
+        return res;
+      }
+      if (!url.pathname.startsWith('/api/') && url.pathname !== '/custombot' && !isAssetPath) {
+        return Response.redirect(`https://www.krims-code.net${url.pathname}${url.search}`, 302);
+      }
+    }
+
+    // builder.krims-code.net: dedicated Server Builder portal
+    if (url.hostname === 'builder.krims-code.net') {
+      if (url.pathname === '/' || url.pathname === '') {
+        const sbUrl = new URL('/server-builder', url.origin);
+        const res = withCors(await env.ASSETS.fetch(new Request(sbUrl.toString(), request)));
+        res.headers.set('Cache-Control', 'no-store');
+        return res;
+      }
+      if (!url.pathname.startsWith('/api/') && url.pathname !== '/server-builder' && !isAssetPath) {
+        return Response.redirect(`https://www.krims-code.net${url.pathname}${url.search}`, 302);
+      }
+    }
+
     // api.krims-code.net: dedicated Developer API Keys & Docs portal
     if (url.hostname === 'api.krims-code.net') {
       if (url.pathname === '/' || url.pathname === '') {
@@ -192,21 +224,15 @@ export default {
       }
     }
 
-    // dash.krims-code.net: keep Control Room & dashboard tools; redirect public/info pages (wiki, pricing, updates, krylo, etc.) to www.krims-code.net
+    // dash.krims-code.net: keep only root Control Room (/), /api/*, /transcript/*, and static assets; redirect /server-builder -> builder.krims-code.net and other /<page> routes -> www.krims-code.net
     if (url.hostname === 'dash.krims-code.net') {
-      const DASH_PATHS = new Set([
-        '/',
-        '',
-        '/pro',
-        '/premium',
-        '/custombot',
-        '/server-builder',
-        '/devcustombot',
-        '/linked-roles',
-        '/maintenance',
-      ]);
+      if (url.pathname === '/server-builder' || url.pathname === '/server-builder/') {
+        return Response.redirect(`https://builder.krims-code.net/${url.search}`, 302);
+      }
       const keepOnDash =
-        DASH_PATHS.has(url.pathname) ||
+        url.pathname === '/' ||
+        url.pathname === '' ||
+        url.pathname === '/transcripts' ||
         url.pathname.startsWith('/api/') ||
         url.pathname.startsWith('/transcript/') ||
         isAssetPath;
@@ -265,8 +291,18 @@ export default {
       return res;
     }
 
-    // Proxy /api/* and /transcript/* requests to www.krims-code.net serverless backend
-    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/transcript/')) {
+    // Proxy bot-backed endpoints (/api/transcripts, /api/guild/*, /transcript/*) to bot origin so users only ever see krims-code.net
+    if (
+      url.pathname === '/api/transcripts' ||
+      url.pathname.startsWith('/api/guild/') ||
+      url.pathname.startsWith('/transcript/')
+    ) {
+      const botOriginUrl = `https://shards.krims-code.net${url.pathname}${url.search}`;
+      return withCors(await fetch(new Request(botOriginUrl, request)));
+    }
+
+    // Proxy remaining /api/* requests to www.krims-code.net serverless backend
+    if (url.pathname.startsWith('/api/')) {
       const targetUrl = `https://www.krims-code.net${url.pathname}${url.search}`;
       return withCors(await fetch(new Request(targetUrl, request)));
     }

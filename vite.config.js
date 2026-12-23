@@ -33,6 +33,9 @@ const htmlInputs = {
   serverBuilder: resolve(__dirname, 'server-builder.html'),
   drop: resolve(__dirname, 'drop.html'),
   chat: resolve(__dirname, 'chat.html'),
+  videos: resolve(__dirname, 'videos.html'),
+  automations: resolve(__dirname, 'automations.html'),
+  transcripts: resolve(__dirname, 'transcripts.html'),
 };
 
 export default defineConfig({

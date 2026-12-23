@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krims Automation Studio | No-Code Discord Workflow Builder</title>
+  <meta name="description" content="Build visual no-code Discord automations — connect triggers, conditions, embeds, roles, KryloCoins, and AI replies in seconds." />
+  <link rel="icon" type="image/png" href="/assets/bot-avatar.png" />
+  <script src="/discord-auth-gate.js"></script>
+  <style>
+    @font-face {
+      font-family: 'KrimsDisplay';
+      src: url('/fonts/KrimsDisplay-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'KrimsDisplay';
+      src: url('/fonts/KrimsDisplay-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(0, 242, 255, 0.08), transparent 40%), #020617;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-family: 'KrimsDisplay', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #00f2ff;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .btn:hover { border-color: rgba(0, 242, 255, 0.5); color: #fff; }
+    .btn-primary {
+      background: linear-gradient(135deg, #00f2ff, #0ea5e9);
+      color: #020617;
+      border: none;
+      font-weight: 700;
+    }
+    .btn-primary:hover { filter: brightness(1.08); color: #020617; }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 8px; }
+    .btn-danger { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.15); color: #fecaca; }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero { margin-bottom: 22px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 242, 255, 0.1);
+      border: 1px solid rgba(0, 242, 255, 0.3);
+      color: #00f2ff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'KrimsDisplay', sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      margin-bottom: 8px;
+    }
+    .sub { color: #94a3b8; font-size: 0.94rem; max-width: 780px; line-height: 1.5; }
+
+    .guild-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #020617;
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .input:focus { outline: none; border-color: #00f2ff; }
+    textarea.input { min-height: 74px; resize: vertical; }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .preset-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .preset-card:hover { border-color: #00f2ff; transform: translateY(-1px); }
+    .preset-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; color: #fff; }
+    .preset-desc { font-size: 0.76rem; color: #94a3b8; }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .panel h2 { font-size: 1rem; margin-bottom: 12px; color: #f8fafc; display: flex; align-items: center; justify-content: space-between; }
+
+    .wf-item {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(2, 6, 23, 0.7);
+      margin-bottom: 10px;
+    }
+    .wf-item.active { border-color: #00f2ff; }
+    .wf-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .wf-name { font-weight: 700; font-size: 0.88rem; color: #fff; }
+    .wf-meta { font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px; }
+    .wf-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .step-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      background: rgba(2, 6, 23, 0.75);
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .step-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .badge-when { background: rgba(0, 242, 255, 0.15); color: #00f2ff; }
+    .badge-if { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .badge-then { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .field label { display: block; font-size: 0.76rem; color: #94a3b8; margin-bottom: 5px; font-weight: 600; }
+
+    .action-box {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      margin-bottom: 10px;
+    }
+    .action-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .var-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .var-chip {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0, 242, 255, 0.08);
+      border: 1px solid rgba(0, 242, 255, 0.2);
+      color: #67e8f9;
+      cursor: pointer;
+    }
+    .preview-embed {
+      border-left: 4px solid #00f2ff;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .preview-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; color: #fff; }
+    .preview-desc { font-size: 0.82rem; color: #cbd5e1; white-space: pre-wrap; line-height: 1.45; }
+    .preview-foot { font-size: 0.7rem; color: #94a3b8; margin-top: 8px; }
+    .status-msg { margin-top: 10px; font-size: 0.84rem; font-weight: 600; }
+    .status-msg.ok { color: #34d399; }
+    .status-msg.err { color: #f87171; }
+  </style>
+  <link rel="canonical" href="https://www.krims-code.net/automations" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/">⚡ KRIMS AUTOMATION STUDIO</a>
+    <div class="nav-links">
+      <a class="btn" href="https://www.krims-code.net/custombot">🤖 Custom Bots</a>
+      <a class="btn" href="https://builder.krims-code.net/">🏗️ Server Builder</a>
+      <a class="btn" href="https://dash.krims-code.net/">🎛️ Control Room</a>
+      <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1523794466740371586&permissions=8&scope=bot%20applications.commands">➕ Invite Bot</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="pill">⚡ NO-CODE WORKFLOW BUILDER • FREE IN BETA v6</div>
+      <h1>Krims Automation Studio</h1>
+      <p class="sub">Connect Discord triggers, smart conditions, custom embeds, role assignments, Krims Rewards points, and Krims AI replies in a visual no-code pipeline. Syncs live to your server in real time.</p>
+    </div>
+
+    <div class="guild-bar">
+      <div style="flex:1; min-width:220px;">
+        <select id="wf-guild-id" class="input"><option value="">Loading your Discord servers...</option></select>
+      </div>
+      <button id="wf-load-btn" class="btn btn-primary" type="button">🔄 Load Server Workflows</button>
+      <span id="wf-guild-label" style="font-size:0.84rem; color:#94a3b8;"></span>
+    </div>
+
+    <div style="font-size:0.8rem; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">⚡ 1-Click Workflow Presets</div>
+    <div class="presets" id="wf-presets"></div>
+
+    <div class="studio-grid">
+      <div class="panel">
+        <h2>
+          <span>📋 Saved Workflows</span>
+          <button id="wf-new-btn" class="btn btn-sm btn-primary" type="button">+ New</button>
+        </h2>
+        <div id="wf-list" style="color:#94a3b8; font-size:0.84rem;">Enter a Server ID above and click <strong>Load Server Workflows</strong>.</div>
+      </div>
+
+      <div class="panel">
+        <h2>
+          <span id="wf-editor-title">🛠️ Visual Workflow Builder</span>
+          <span style="font-size:0.75rem; color:#64748b;" id="wf-editing-id">New Workflow</span>
+        </h2>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label for="wf-name">Workflow Name</label>
+          <input id="wf-name" class="input" value="SMP IP Auto-Responder" />
+        </div>
+
+        <div class="step-card">
+          <span class="step-badge badge-when">1. WHEN (Trigger)</span>
+          <div class="field-grid">
+            <div class="field">
+              <label for="wf-trigger">Trigger Event</label>
+              <select id="wf-trigger" class="input">
+                <option value="message_keyword">💬 Message Contains Keyword</option>
+                <option value="member_join">👋 Member Joins Server</option>
+                <option value="server_boost">🚀 Member Boosts Server</option>
+                <option value="role_added">🏷️ Role Added to Member</option>
+                <option value="level_up">⬆️ Member Levels Up</option>
+              </select>
+            </div>
+            <div class="field" id="wrap-kw">
+              <label for="wf-keyword">Keyword(s) (comma-separated)</label>
+              <input id="wf-keyword" class="input" placeholder="!ip, server ip, join smp" value="!ip, server ip" />
+            </div>
+            <div class="field" id="wrap-match">
+              <label for="wf-match-mode">Match Mode</label>
+              <select id="wf-match-mode" class="input">
+                <option value="contains">Contains</option>
+                <option value="starts_with">Starts With</option>
+                <option value="exact">Exact Match</option>
+              </select>
+            </div>
+            <div class="field" id="wrap-trig-role" style="display:none;">
+              <label for="wf-trig-role">Target Role ID (optional)</label>
+              <input id="wf-trig-role" class="input" placeholder="Role ID" />
+            </div>
+            <div class="field" id="wrap-trig-level" style="display:none;">
+              <label for="wf-trig-level">Target Level (0 = any level up)</label>
+              <input id="wf-trig-level" type="number" class="input" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-badge badge-if">2. IF (Optional Filter)</span>
+          <div class="field-grid">
+            <div class="field">
+              <label for="wf-cond-channel">Only in Channel ID (optional)</label>
+              <input id="wf-cond-channel" class="input" placeholder="Leave blank for any channel" list="dl-channels" />
+            </div>
+            <div class="field">
+              <label for="wf-cond-role">Require Role ID (optional)</label>
+              <input id="wf-cond-role" class="input" placeholder="Leave blank for anyone" list="dl-roles" />
+            </div>
+            <div class="field">
+              <label for="wf-cond-cd">Cooldown (seconds)</label>
+              <input id="wf-cond-cd" type="number" min="2" max="3600" class="input" value="5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="step-badge badge-then" style="margin-bottom:0;">3. THEN (Actions Pipeline)</span>
+            <button id="wf-add-action" type="button" class="btn btn-sm">+ Add Action</button>
+          </div>
+          <div id="wf-actions-list"></div>
+          <div class="var-chips">
+            <span style="font-size:0.72rem; color:#64748b;">Variables:</span>
+            <span class="var-chip">{user}</span>
+            <span class="var-chip">{username}</span>
+            <span class="var-chip">{server}</span>
+            <span class="var-chip">{channel}</span>
+            <span class="var-chip">{level}</span>
+            <span class="var-chip">{memberCount}</span>
+          </div>
+          <div class="preview-embed" id="wf-preview">
+            <div class="preview-title" id="pv-title">🌐 Server Connection Info</div>
+            <div class="preview-desc" id="pv-desc">Hey {user}, connect to {server} right now!</div>
+            <div class="preview-foot">Powered by Krims Automation Studio • custom-bot.krims-code.net</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="wf-save-btn" type="button" class="btn btn-primary" style="flex:1; justify-content:center;">💾 Save &amp; Sync Live</button>
+          <button id="wf-test-btn" type="button" class="btn" style="justify-content:center;">⚡ Test in Discord</button>
+        </div>
+        <div id="wf-status" class="status-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <datalist id="dl-channels"></datalist>
+  <datalist id="dl-roles"></datalist>
+
+  <script>
+    const API_BASE = '';
+    const PRESETS = [
+      {
+        name: '🌐 SMP IP Auto-Responder',
+        desc: 'Replies with a cyan IP embed whenever someone types !ip',
+        triggerType: 'message_keyword',
+        triggerConfig: { keyword: '!ip, server ip', matchMode: 'contains' },
+        conditions: { cooldownSec: 5 },
+        actions: [{ type: 'send_embed', title: '⛏️ Connect to {server}', message: 'Hey {user}! Join our Java & Bedrock crossplay server:\n• **IP:** `play.krims-code.net`\n• **Port:** `19132`', color: '#00f2ff' }]
+      },
+      {
+        name: '👋 Welcome Embed + DM',
+        desc: 'Greets new members in chat and sends them a welcome DM',
+        triggerType: 'member_join',
+        triggerConfig: {},
+        conditions: { cooldownSec: 2 },
+        actions: [
+          { type: 'send_embed', title: '👋 Welcome to {server}!', message: 'Glad you joined, {user}! You are member **#{memberCount}**.', color: '#10b981' },
+          { type: 'dm_user', message: 'Welcome to **{server}**, {username}! Check out our rules and have fun!' }
+        ]
+      },
+      {
+        name: '🚀 Booster Thank-You + Krims Rewards',
+        desc: 'Thanks server boosters with an embed + 500 Krims Rewards',
+        triggerType: 'server_boost',
+        triggerConfig: {},
+        conditions: { cooldownSec: 5 },
+        actions: [
+          { type: 'send_embed', title: '💎 Thank You for Boosting!', message: '{user} just boosted **{server}** and earned **+500 Krims Rewards**!', color: '#ec4899' },
+          { type: 'give_coins', amount: 500 }
+        ]
+      },
+      {
+        name: '🤖 AI Support Helper',
+        desc: 'Answers questions mentioning "how do i" using Krims AI',
+        triggerType: 'message_keyword',
+        triggerConfig: { keyword: 'how do i, help me', matchMode: 'contains' },
+        conditions: { cooldownSec: 10 },
+        actions: [{ type: 'ai_reply', prompt: 'Answer the user helpfully and concisely about this Discord community.', message: '' }]
+      }
+    ];
+
+    let currentId = null;
+    let workflows = [];
+    let actions = JSON.parse(JSON.stringify(PRESETS[0].actions));
+
+    const elGuild = document.getElementById('wf-guild-id');
+    const elName = document.getElementById('wf-name');
+    const elTrig = document.getElementById('wf-trigger');
+    const elKw = document.getElementById('wf-keyword');
+    const elMatch = document.getElementById('wf-match-mode');
+    const elTrigRole = document.getElementById('wf-trig-role');
+    const elTrigLevel = document.getElementById('wf-trig-level');
+    const elCondCh = document.getElementById('wf-cond-channel');
+    const elCondRole = document.getElementById('wf-cond-role');
+    const elCondCd = document.getElementById('wf-cond-cd');
+    const elStatus = document.getElementById('wf-status');
+
+    function setStatus(msg, ok = true) {
+      elStatus.className = 'status-msg ' + (ok ? 'ok' : 'err');
+      elStatus.textContent = msg;
+    }
+
+    function syncTriggerFields() {
+      const t = elTrig.value;
+      document.getElementById('wrap-kw').style.display = t === 'message_keyword' ? '' : 'none';
+      document.getElementById('wrap-match').style.display = t === 'message_keyword' ? '' : 'none';
+      document.getElementById('wrap-trig-role').style.display = t === 'role_added' ? '' : 'none';
+      document.getElementById('wrap-trig-level').style.display = t === 'level_up' ? '' : 'none';
+    }
+    elTrig.addEventListener('change', syncTriggerFields);
+
+    function renderPreview() {
+      const firstEmbed = actions.find((a) => a.type === 'send_embed') || actions[0];
+      const pv = document.getElementById('wf-preview');
+      if (!firstEmbed || (firstEmbed.type !== 'send_embed' && firstEmbed.type !== 'send_message')) {
+        pv.style.display = 'none';
+        return;
+      }
+      pv.style.display = '';
+      pv.style.borderLeftColor = firstEmbed.color || '#00f2ff';
+      document.getElementById('pv-title').textContent = firstEmbed.type === 'send_embed' ? (firstEmbed.title || elName.value || 'Workflow Embed') : '💬 Discord Message Preview';
+      document.getElementById('pv-desc').textContent = firstEmbed.message || 'Hey {user}, workflow triggered!';
+    }
+
+    function renderActions() {
+      const host = document.getElementById('wf-actions-list');
+      host.innerHTML = actions.map((a, idx) => `
+        <div class="action-box">
+          <div class="action-head">
+            <select class="input" style="max-width:240px;" onchange="updateAction(${idx}, 'type', this.value)">
+              <option value="send_embed" ${a.type==='send_embed'?'selected':''}>📨 Send Custom Embed</option>
+              <option value="send_message" ${a.type==='send_message'?'selected':''}>💬 Send Plain Message</option>
+              <option value="add_role" ${a.type==='add_role'?'selected':''}>🏷️ Add Role</option>
+              <option value="remove_role" ${a.type==='remove_role'?'selected':''}>➖ Remove Role</option>
+              <option value="dm_user" ${a.type==='dm_user'?'selected':''}>📩 DM Member</option>
+              <option value="react_emoji" ${a.type==='react_emoji'?'selected':''}>⚡ React with Emoji</option>
+              <option value="give_coins" ${a.type==='give_coins'?'selected':''}>⭐ Give Krims Rewards</option>
+              <option value="ai_reply" ${a.type==='ai_reply'?'selected':''}>🤖 Krims AI Reply</option>
+            </select>
+            ${actions.length > 1 ? `<button type="button" class="btn btn-sm btn-danger" onclick="removeAction(${idx})">Remove</button>` : ''}
+          </div>
+          <div class="field-grid">
+            ${(a.type === 'send_embed' || a.type === 'send_message' || a.type === 'ai_reply') ? `
+              <div class="field"><label>Target Channel ID (blank = trigger channel)</label><input class="input" list="dl-channels" value="${a.channelId || ''}" oninput="updateAction(${idx}, 'channelId', this.value)" /></div>
+            ` : ''}
+            ${a.type === 'send_embed' ? `
+              <div class="field"><label>Embed Title</label><input class="input" value="${(a.title || '').replace(/"/g, '&quot;')}" oninput="updateAction(${idx}, 'title', this.value)" /></div>
+              <div class="field"><label>Embed Color</label><input type="color" class="input" style="height:38px; padding:3px;" value="${a.color || '#00f2ff'}" oninput="updateAction(${idx}, 'color', this.value)" /></div>
+            ` : ''}
+            ${(a.type === 'add_role' || a.type === 'remove_role') ? `
+              <div class="field"><label>Role ID</label><input class="input" list="dl-roles" value="${a.roleId || ''}" oninput="updateAction(${idx}, 'roleId', this.value)" /></div>
+            ` : ''}
+            ${a.type === 'react_emoji' ? `
+              <div class="field"><label>Emoji</label><input class="input" value="${a.emoji || '⚡'}" oninput="updateAction(${idx}, 'emoji', this.value)" /></div>
+            ` : ''}
+            ${a.type === 'give_coins' ? `
+              <div class="field"><label>Krims Rewards Points</label><input type="number" class="input" value="${a.amount || 50}" oninput="updateAction(${idx}, 'amount', this.value)" /></div>
+            ` : ''}
+          </div>
+          ${(a.type === 'send_embed' || a.type === 'send_message' || a.type === 'dm_user') ? `
+            <div class="field" style="margin-top:8px;"><label>Message / Description</label><textarea class="input" oninput="updateAction(${idx}, 'message', this.value)">${a.message || ''}</textarea></div>
+          ` : ''}
+          ${a.type === 'ai_reply' ? `
+            <div class="field" style="margin-top:8px;"><label>AI System Instructions</label><textarea class="input" oninput="updateAction(${idx}, 'prompt', this.value)">${a.prompt || ''}</textarea></div>
+          ` : ''}
+        </div>
+      `).join('');
+      renderPreview();
+    }
+
+    window.updateAction = (idx, key, val) => {
+      actions[idx][key] = val;
+      if (key === 'type') renderActions();
+      else renderPreview();
+    };
+    window.removeAction = (idx) => { actions.splice(idx, 1); renderActions(); };
+
+    document.getElementById('wf-add-action').addEventListener('click', () => {
+      if (actions.length >= 5) return setStatus('Max 5 chained actions per workflow.', false);
+      actions.push({ type: 'send_message', message: '⚡ Done!' });
+      renderActions();
+    });
+
+    function loadIntoEditor(wf) {
+      currentId = wf.id || null;
+      document.getElementById('wf-editing-id').textContent = currentId ? `Editing ${currentId}` : 'New Workflow';
+      elName.value = wf.name || '';
+      elTrig.value = wf.triggerType || 'message_keyword';
+      elKw.value = wf.triggerConfig?.keyword || '';
+      elMatch.value = wf.triggerConfig?.matchMode || 'contains';
+      elTrigRole.value = wf.triggerConfig?.roleId || '';
+      elTrigLevel.value = wf.triggerConfig?.targetLevel || 10;
+      elCondCh.value = wf.conditions?.channelId || '';
+      elCondRole.value = wf.conditions?.hasRoleId || '';
+      elCondCd.value = wf.conditions?.cooldownSec || 5;
+      actions = JSON.parse(JSON.stringify(wf.actions || [{ type: 'send_embed', title: '', message: '' }]));
+      syncTriggerFields();
+      renderActions();
+      renderWorkflowList();
+    }
+
+    function collectWorkflowPayload() {
+      return {
+        id: currentId || undefined,
+        guildId: elGuild.value.trim(),
+        name: elName.value.trim() || 'Untitled Workflow',
+        triggerType: elTrig.value,
+        triggerConfig: {
+          keyword: elKw.value.trim(),
+          matchMode: elMatch.value,
+          roleId: elTrigRole.value.trim(),
+          targetLevel: parseInt(elTrigLevel.value || '0', 10) || 0,
+        },
+        conditions: {
+          channelId: elCondCh.value.trim(),
+          hasRoleId: elCondRole.value.trim(),
+          cooldownSec: parseInt(elCondCd.value || '5', 10) || 5,
+        },
+        actions,
+      };
+    }
+
+    function renderWorkflowList() {
+      const box = document.getElementById('wf-list');
+      if (!workflows.length) {
+        box.innerHTML = '<div style="color:#64748b;">No workflows saved for this server yet. Pick a preset or build one on the right!</div>';
+        return;
+      }
+      box.innerHTML = workflows.map((w) => `
+        <div class="wf-item ${w.id === currentId ? 'active' : ''}">
+          <div class="wf-top">
+            <span class="wf-name">${w.enabled ? '🟢' : '⚪'} ${w.name}</span>
+            <span style="font-size:0.72rem; color:#00f2ff; font-weight:700;">${w.runsCount || 0} runs</span>
+          </div>
+          <div class="wf-meta">${w.triggerType} → ${w.actions?.length || 0} action(s) • <code>${w.id}</code></div>
+          <div class="wf-actions">
+            <button type="button" class="btn btn-sm" onclick="editWf('${w.id}')">✏️ Edit</button>
+            <button type="button" class="btn btn-sm" onclick="toggleWf('${w.id}', ${!w.enabled})">${w.enabled ? '⏸️ Pause' : '▶️ Enable'}</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteWf('${w.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.editWf = (id) => {
+      const w = workflows.find((x) => x.id === id);
+      if (w) loadIntoEditor(w);
+    };
+    window.toggleWf = async (id, enabled) => {
+      try {
+        const res = await fetch(`${API_BASE}/api/guild/automations/toggle`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ guildId: elGuild.value.trim(), id, enabled }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Toggle failed');
+        await fetchWorkflows();
+      } catch (e) { setStatus('❌ ' + e.message, false); }
+    };
+    window.deleteWf = async (id) => {
+      try {
+        const res = await fetch(`${API_BASE}/api/guild/automations`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ guildId: elGuild.value.trim(), id }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Delete failed');
+        if (currentId === id) currentId = null;
+        await fetchWorkflows();
+        setStatus('🗑️ Workflow deleted.');
+      } catch (e) { setStatus('❌ ' + e.message, false); }
+    };
+
+    async function fetchWorkflows() {
+      const guildId = elGuild.value.trim();
+      if (!guildId) return setStatus('Enter your Discord Server ID first.', false);
+      try {
+        const res = await fetch(`${API_BASE}/api/guild/automations?guildId=${encodeURIComponent(guildId)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Load failed');
+        workflows = data.workflows || [];
+        document.getElementById('wf-guild-label').textContent = data.guildName ? `Connected: ${data.guildName}` : 'Guild connected';
+        document.getElementById('dl-channels').innerHTML = (data.channels || []).map((c) => `<option value="${c.id}">#${c.name}</option>`).join('');
+        document.getElementById('dl-roles').innerHTML = (data.roles || []).map((r) => `<option value="${r.id}">@${r.name}</option>`).join('');
+        renderWorkflowList();
+        setStatus(`Loaded ${workflows.length} workflow(s).`);
+      } catch (e) {
+        setStatus('❌ ' + e.message, false);
+      }
+    }
+
+    document.getElementById('wf-load-btn').addEventListener('click', fetchWorkflows);
+    document.getElementById('wf-new-btn').addEventListener('click', () => loadIntoEditor(PRESETS[0]));
+
+    document.getElementById('wf-save-btn').addEventListener('click', async () => {
+      const payload = collectWorkflowPayload();
+      if (!payload.guildId) return setStatus('Enter your Discord Server ID first!', false);
+      setStatus('⏳ Saving & syncing workflow to Discord...');
+      try {
+        const res = await fetch(`${API_BASE}/api/guild/automations`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Save failed');
+        currentId = data.workflow.id;
+        document.getElementById('wf-editing-id').textContent = `Editing ${currentId}`;
+        await fetchWorkflows();
+        setStatus(`✅ Saved "${data.workflow.name}" (${data.workflow.id}) — active live in Discord!`);
+      } catch (e) {
+        setStatus('❌ ' + e.message, false);
+      }
+    });
+
+    document.getElementById('wf-test-btn').addEventListener('click', async () => {
+      const payload = collectWorkflowPayload();
+      if (!payload.guildId) return setStatus('Enter your Discord Server ID first!', false);
+      setStatus('⚡ Firing test run in Discord...');
+      try {
+        const res = await fetch(`${API_BASE}/api/guild/automations/test`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ guildId: payload.guildId, id: currentId, workflow: payload, channelId: payload.conditions.channelId }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Test failed');
+        setStatus('✅ Test workflow executed in Discord!');
+      } catch (e) {
+        setStatus('❌ ' + e.message, false);
+      }
+    });
+
+    document.getElementById('wf-presets').innerHTML = PRESETS.map((p, i) => `
+      <button type="button" class="preset-card" onclick="applyPreset(${i})">
+        <div class="preset-title">${p.name}</div>
+        <div class="preset-desc">${p.desc}</div>
+      </button>
+    `).join('');
+    window.applyPreset = (i) => { currentId = null; loadIntoEditor(PRESETS[i]); };
+
+    window.addEventListener('krims:auth-ready', (e) => {
+      const guilds = e.detail?.guilds || [];
+      const qGuild = new URLSearchParams(window.location.search).get('guildId');
+      if (!guilds.length) {
+        elGuild.innerHTML = '<option value="">No managed servers found</option>';
+        return;
+      }
+      elGuild.innerHTML = guilds.map((g) => `<option value="${g.id}" ${qGuild === g.id ? 'selected' : ''}>${g.name} (${g.id})</option>`).join('');
+      fetchWorkflows();
+    });
+    syncTriggerFields();
+    renderActions();
+  </script>
+</body>
+</html>

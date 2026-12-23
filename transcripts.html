@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krims Ticket Transcripts | Archive Viewer</title>
+  <link rel="icon" type="image/png" href="/assets/bot-avatar.png" />
+  <script src="/discord-auth-gate.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #020617;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(2,6,23,0.9); flex-wrap: wrap; gap: 10px;
+    }
+    .brand { color: #00f2ff; font-weight: 800; text-decoration: none; font-size: 1.05rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: #0f172a; color: #e2e8f0; text-decoration: none; font-size: 0.84rem;
+      font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, #00f2ff, #0ea5e9); color: #020617; border: none; font-weight: 700; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    .sub { color: #94a3b8; font-size: 0.92rem; margin-bottom: 20px; }
+    .bar {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      background: #0f172a; border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px; border-radius: 14px; margin-bottom: 20px;
+    }
+    .input {
+      flex: 1; min-width: 220px; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14); background: #020617; color: #fff; font-size: 0.9rem;
+    }
+    .card {
+      background: #0f172a; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .meta { color: #94a3b8; font-size: 0.8rem; margin-top: 4px; }
+    .err { color: #f87171; font-size: 0.88rem; margin-top: 8px; }
+  </style>
+  <link rel="canonical" href="https://www.krims-code.net/transcripts" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/">🎫 KRIMS TRANSCRIPTS</a>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn" href="https://dash.krims-code.net/">🎛️ Control Room</a>
+      <a class="btn" href="https://www.krims-code.net/automations">⚡ Automation Studio</a>
+      <a class="btn" href="https://builder.krims-code.net/">🏗️ Server Builder</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <h1>🎫 Saved Ticket Transcripts</h1>
+    <p class="sub">Enter your Discord Server ID to view all closed ticket transcripts saved for your server.</p>
+    <div class="bar">
+      <select id="tr-guild" class="input"><option value="">Loading your Discord servers...</option></select>
+      <button id="tr-load" class="btn btn-primary" type="button">🔍 Load Transcripts</button>
+    </div>
+    <div id="tr-list" style="color:#94a3b8;">Enter a Server ID above to load saved transcripts.</div>
+  </div>
+  <script>
+    const API_BASE = '';
+    const elGuild = document.getElementById('tr-guild');
+    const elList = document.getElementById('tr-list');
+
+    async function loadTranscripts() {
+      const gId = elGuild.value.trim();
+      if (!gId) { elList.innerHTML = '<div class="err">Please enter a Server ID.</div>'; return; }
+      elList.textContent = '⏳ Loading transcripts...';
+      try {
+        const res = await fetch(`${API_BASE}/api/transcripts?guildId=${encodeURIComponent(gId)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to load');
+        const list = data.transcripts || [];
+        if (!list.length) {
+          elList.innerHTML = '<div>No closed ticket transcripts recorded for this server yet.</div>';
+          return;
+        }
+        elList.innerHTML = list.map((t) => `
+          <div class="card">
+            <div>
+              <div style="font-weight:700; color:#fff;">#${t.channelName || 'ticket'} <span style="color:#00f2ff; font-size:0.8rem; margin-left:6px;">${t.messageCount} msgs</span></div>
+              <div class="meta">Opened by ${t.openerTag || t.openerId || 'Unknown'} • Closed by ${t.closedByTag || 'Staff'} • ${new Date(t.createdAt).toLocaleString()}</div>
+            </div>
+            <a class="btn btn-primary" href="/transcript/${t.id}" target="_blank" rel="noopener">📄 Open Transcript</a>
+          </div>
+        `).join('');
+      } catch (e) {
+        elList.innerHTML = `<div class="err">❌ ${e.message}</div>`;
+      }
+    }
+
+    document.getElementById('tr-load').addEventListener('click', loadTranscripts);
+    window.addEventListener('krims:auth-ready', (e) => {
+      const guilds = e.detail?.guilds || [];
+      const qG = new URLSearchParams(window.location.search).get('guildId');
+      if (!guilds.length) {
+        elGuild.innerHTML = '<option value="">No managed servers found</option>';
+        return;
+      }
+      elGuild.innerHTML = guilds.map((g) => `<option value="${g.id}" ${qG === g.id ? 'selected' : ''}>${g.name} (${g.id})</option>`).join('');
+      loadTranscripts();
+    });
+  </script>
+</body>
+</html>

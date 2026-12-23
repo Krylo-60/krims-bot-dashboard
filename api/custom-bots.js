@@ -136,7 +136,7 @@ export default async function handler(req, res) {
       const inviteUrl = `https://discord.com/api/oauth2/authorize?client_id=${botUser.id}&permissions=8&scope=bot%20applications.commands`;
 
       // Forward to live Render backend to boot the bot online
-      const renderApiUrl = process.env.RENDER_BOT_WEBHOOK_URL || 'https://krims-discord-bot-d57m.onrender.com/api/custom-bots';
+      const renderApiUrl = process.env.RENDER_BOT_WEBHOOK_URL || 'https://shards.krims-code.net/api/custom-bots';
       let renderResult = null;
       let isBotRunning = false;
       try {

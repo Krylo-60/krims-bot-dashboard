@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Krims Server Builder — Pro Discord Server Architect</title>
+  <script src="/discord-auth-gate.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -83,6 +84,7 @@
     .status-msg.ok { display: block; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; }
     .status-msg.err { display: block; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; }
   </style>
+  <link rel="canonical" href="https://www.krims-code.net/server-builder" />
 </head>
 <body>
   <div class="wrap">
@@ -137,11 +139,16 @@
         </div>
 
         <div class="field">
-          <label for="sb-guild-id">Target Discord Server ID</label>
-          <input id="sb-guild-id" class="input" placeholder="Enable Developer Mode → Right-click server → Copy ID" />
+          <label for="sb-guild-id">Target Discord Server</label>
+          <select id="sb-guild-id" class="input"><option value="">Loading your Discord servers...</option></select>
         </div>
+        <label class="addon-chk" style="margin-bottom:10px;"><input type="checkbox" id="sb-overwrite"> ♻️ Overwrite existing channels &amp; categories (clean rebuild)</label>
         <button id="sb-build-btn" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;">🚀 Build Live in Discord</button>
-        <button id="sb-copy-btn" class="btn btn-secondary" style="width:100%; justify-content:center;">📋 Copy Blueprint JSON</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button id="sb-copy-btn" class="btn btn-secondary" style="width:100%; justify-content:center;">📋 Copy JSON</button>
+          <button id="sb-import-btn" class="btn btn-secondary" style="width:100%; justify-content:center;">📥 Import JSON</button>
+        </div>
+        <input type="file" id="sb-import-file" accept=".json,application/json" style="display:none;" />
         <div id="sb-status" class="status-msg"></div>
       </div>
 
@@ -486,6 +493,73 @@
       st.textContent = '📋 Blueprint JSON copied to clipboard!';
     });
 
+    function applyImportedBlueprint(bp, sourceLabel = 'blueprint') {
+      if (!bp || !Array.isArray(bp.categories)) {
+        throw new Error('Invalid blueprint format (missing categories array).');
+      }
+      const roles = Array.isArray(bp.roles) ? bp.roles.map(r => ({
+        name: String(r.name || 'Role').slice(0, 100),
+        color: r.color || '#00f2ff',
+        hoist: !!r.hoist
+      })) : [];
+      const categories = bp.categories.map(cat => ({
+        name: String(cat.name || 'GENERAL').slice(0, 100),
+        channels: Array.isArray(cat.channels) ? cat.channels.map(ch => ({
+          name: String(ch.name || 'general').slice(0, 100),
+          type: ch.type === 'voice' ? 'voice' : 'text'
+        })) : []
+      }));
+      activeTpl = {
+        id: 'imported',
+        name: bp.serverName || 'Imported Blueprint',
+        meta: 'Imported Layout',
+        roles,
+        categories,
+        rulesText: bp.rulesText || '1. Follow Discord Terms of Service.\n2. Respect staff and members.',
+        welcomeText: bp.welcomeText || 'Welcome to the server!'
+      };
+      if (bp.serverName) document.getElementById('sb-server-name').value = bp.serverName;
+      fontSel.value = 'plain';
+      ['addon-tickets', 'addon-games', 'addon-partners', 'addon-staff'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      const totalCh = categories.reduce((a, c) => a + c.channels.length, 0);
+      const st = document.getElementById('sb-status');
+      st.className = 'status-msg ok';
+      st.textContent = `✅ Loaded ${sourceLabel}: "${activeTpl.name}" (${roles.length} roles, ${totalCh} channels across ${categories.length} categories).`;
+      window.addEventListener('krims:auth-ready', (e) => {
+      const guilds = e.detail?.guilds || [];
+      const sel = document.getElementById('sb-guild-id');
+      if (!sel) return;
+      if (!guilds.length) {
+        sel.innerHTML = '<option value="">No managed servers found</option>';
+        return;
+      }
+      sel.innerHTML = guilds.map((g) => `<option value="${g.id}">${g.name} (${g.id})</option>`).join('');
+    });
+
+    renderTemplates();
+      renderBlueprint();
+    }
+
+    const importFileInput = document.getElementById('sb-import-file');
+    document.getElementById('sb-import-btn').addEventListener('click', () => importFileInput.click());
+    importFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        applyImportedBlueprint(JSON.parse(text), file.name);
+      } catch (err) {
+        const st = document.getElementById('sb-status');
+        st.className = 'status-msg err';
+        st.textContent = `❌ Import failed: ${err.message}`;
+      } finally {
+        importFileInput.value = '';
+      }
+    });
+
     document.getElementById('sb-build-btn').addEventListener('click', async () => {
       const guildId = document.getElementById('sb-guild-id').value.trim();
       const st = document.getElementById('sb-status');
@@ -497,19 +571,70 @@
       st.className = 'status-msg ok';
       st.textContent = '⏳ Building roles, categories, channels, rules, and welcome embeds in your Discord server...';
       try {
-        const res = await fetch('https://krims-discord-bot-d57m.onrender.com/api/guild/build-template', {
+        const res = await fetch('/api/guild/build-template', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ guildId, ...getStyledBlueprint() }),
+          body: JSON.stringify({ guildId, overwrite: !!document.getElementById('sb-overwrite')?.checked, ...getStyledBlueprint() }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Build failed');
+        if (res.status === 202 && data.jobId) {
+          const est = data.estimatedSeconds ? `~${data.estimatedSeconds}s` : 'a moment';
+          st.textContent = `⏳ Building inside "${data.guildName || 'Discord'}" (est. ${est})...`;
+          for (let i = 0; i < 90; i++) {
+            await new Promise(r => setTimeout(r, 2000));
+            const poll = await fetch(`/api/guild/build-template/status?jobId=${encodeURIComponent(data.jobId)}`);
+            const job = await poll.json();
+            if (job.status === 'done') {
+              const errNote = Array.isArray(job.errors) && job.errors.length
+                ? ` ⚠️ (${job.errors.length} skipped/failed: ${job.errors[0]})`
+                : '';
+              st.className = (job.createdChannels === 0 && job.errors?.length) ? 'status-msg err' : 'status-msg ok';
+              st.textContent = `✅ Built inside "${job.guildName}"! Created ${job.createdRoles} roles & ${job.createdChannels} channels.${errNote}`;
+              return;
+            }
+            if (job.status === 'error') throw new Error(job.errors?.[0] || job.error || 'Build failed');
+            if (job.currentStep) st.textContent = `⏳ ${job.currentStep} (${job.createdRoles}/${job.totalRoles} roles, ${job.createdChannels}/${job.totalChannels} ch)...`;
+          }
+          throw new Error('Build is still running in Discord — check your server shortly.');
+        }
         st.className = 'status-msg ok';
         st.textContent = `✅ Built inside "${data.guildName}"! Created ${data.createdRoles} roles & ${data.createdChannels} channels.`;
       } catch (e) {
         st.className = 'status-msg err';
         st.textContent = `❌ ${e.message}`;
       }
+    });
+
+    (function loadFromQuery() {
+      try {
+        const bpParam = new URLSearchParams(window.location.search).get('bp');
+        if (!bpParam) return;
+        const b64 = bpParam.replace(/-/g, '+').replace(/_/g, '/');
+        const pad = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+        const bin = atob(pad);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const json = new TextDecoder().decode(bytes);
+        applyImportedBlueprint(JSON.parse(json), 'Discord /export-template');
+      } catch (err) {
+        const st = document.getElementById('sb-status');
+        if (st) {
+          st.className = 'status-msg err';
+          st.textContent = `❌ Could not decode ?bp= blueprint: ${err.message}`;
+        }
+      }
+    })();
+
+    window.addEventListener('krims:auth-ready', (e) => {
+      const guilds = e.detail?.guilds || [];
+      const sel = document.getElementById('sb-guild-id');
+      if (!sel) return;
+      if (!guilds.length) {
+        sel.innerHTML = '<option value="">No managed servers found</option>';
+        return;
+      }
+      sel.innerHTML = guilds.map((g) => `<option value="${g.id}">${g.name} (${g.id})</option>`).join('');
     });
 
     renderTemplates();

@@ -42,9 +42,11 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      gap: 28px;
+      justify-content: space-between;
       align-items: center;
-      padding: 36px 16px;
+      padding: 40px 0 0;
       overflow-x: hidden;
       position: relative;
       perspective: 1200px;
@@ -257,6 +259,7 @@
     }
     .footer a { color: var(--cyan); text-decoration: none; font-weight: 700; }
   </style>
+  <link rel="canonical" href="https://www.krims-code.net/krylo" />
 </head>
 <body>
   <canvas id="particles"></canvas>
@@ -452,8 +455,8 @@
         setTimeout(() => s.remove(), 650);
       }
       if (window.innerWidth > 640) {
-        const rx = ((e.clientY / window.innerHeight) - 0.5) * -7;
-        const ry = ((e.clientX / window.innerWidth) - 0.5) * 7;
+        const rx = ((e.clientY / window.innerHeight) - 0.5) * -3;
+        const ry = ((e.clientX / window.innerWidth) - 0.5) * 3;
         card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
       }
     });

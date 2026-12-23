@@ -55,7 +55,7 @@ export default async function handler(req, res) {
       // Notify live Render Bot backend to sync key to Neon Cloud Postgres & dispatch DM
       const renderApiUrl = process.env.RENDER_BOT_WEBHOOK_URL 
         ? process.env.RENDER_BOT_WEBHOOK_URL.replace('/api/custom-bots', '/api/generate-key')
-        : 'https://krims-discord-bot-d57m.onrender.com/api/generate-key';
+        : 'https://shards.krims-code.net/api/generate-key';
 
       let cloudSynced = false;
       let dmSent = false;

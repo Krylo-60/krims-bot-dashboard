@@ -418,7 +418,7 @@ export default async function handler(req, res) {
 
   const isDblWebhook = req.query?.mode === 'dbl_webhook' || (req.url && (req.url.includes('mode=dbl_webhook') || req.url.startsWith('/api/dbl/webhook')));
   if (isDblWebhook) {
-    const backendBase = process.env.RENDER_BOT_URL || (process.env.RENDER_BOT_WEBHOOK_URL ? process.env.RENDER_BOT_WEBHOOK_URL.replace('/api/custom-bots', '') : 'https://krims-discord-bot-d57m.onrender.com');
+    const backendBase = process.env.RENDER_BOT_URL || (process.env.RENDER_BOT_WEBHOOK_URL ? process.env.RENDER_BOT_WEBHOOK_URL.replace('/api/custom-bots', '') : 'https://shards.krims-code.net');
     try {
       const fwdHeaders = { 'Content-Type': 'application/json' };
       if (req.headers['authorization']) fwdHeaders['Authorization'] = req.headers['authorization'];
@@ -437,7 +437,7 @@ export default async function handler(req, res) {
   const isStatus = req.query?.mode === 'status' || (req.url && (req.url.includes('mode=status') || req.url.startsWith('/api/status')));
   if (isStatus) {
     res.setHeader('Cache-Control', 'no-store, max-age=0');
-    const backendBase = process.env.RENDER_BOT_URL || (process.env.RENDER_BOT_WEBHOOK_URL ? process.env.RENDER_BOT_WEBHOOK_URL.replace('/api/custom-bots', '') : 'https://krims-discord-bot-d57m.onrender.com');
+    const backendBase = process.env.RENDER_BOT_URL || (process.env.RENDER_BOT_WEBHOOK_URL ? process.env.RENDER_BOT_WEBHOOK_URL.replace('/api/custom-bots', '') : 'https://shards.krims-code.net');
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);

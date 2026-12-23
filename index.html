@@ -39,6 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/logo.png">
+  <script src="/discord-auth-gate.js"></script>
 </head>
 <body>
   <div id="app">
@@ -171,8 +172,6 @@
           <div class="hero-fleet-row" style="display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 14px;">
             <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">Official Fleet:</span>
             <a href="https://discord.com/oauth2/authorize?client_id=1523794466740371586&permissions=8&scope=bot%20applications.commands" target="_blank" style="text-decoration: none; padding: 4px 10px; border-radius: 9999px; background: rgba(0, 242, 255, 0.08); border: 1px solid rgba(0, 242, 255, 0.3); color: #00f2ff; font-size: 0.74rem; font-weight: 700; transition: all 0.2s;" title="Add Krims Code AI Core">🤖 Krims Code AI</a>
-            <a href="https://discord.com/oauth2/authorize?client_id=1562586215822266599&permissions=8&scope=bot%20applications.commands" target="_blank" style="text-decoration: none; padding: 4px 10px; border-radius: 9999px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); color: #f59e0b; font-size: 0.74rem; font-weight: 700; transition: all 0.2s;" title="Add Krims Code Premium VIP">👑 Krims Code Premium</a>
-            <a href="https://discord.com/oauth2/authorize?client_id=1572758718091890818&permissions=8&scope=bot%20applications.commands" target="_blank" style="text-decoration: none; padding: 4px 10px; border-radius: 9999px; background: rgba(129, 140, 248, 0.12); border: 1px solid rgba(129, 140, 248, 0.4); color: #a5b4fc; font-size: 0.74rem; font-weight: 700; transition: all 0.2s; box-shadow: 0 0 10px rgba(129, 140, 248, 0.2);" title="Add Krims Code Pro Enterprise">⚡ Krims Code Pro</a>
           </div>
 
           <!-- Quick Interactive Login / Simulator Card -->
@@ -443,8 +442,6 @@
               <h4>Products & Bot Fleet</h4>
               <ul class="footer-links">
                 <li><a href="https://discord.com/oauth2/authorize?client_id=1523794466740371586&permissions=8&scope=bot%20applications.commands" target="_blank">🤖 Add Krims Code AI</a></li>
-                <li><a href="https://discord.com/oauth2/authorize?client_id=1562586215822266599&permissions=8&scope=bot%20applications.commands" target="_blank" style="color: #f59e0b;">👑 Add Krims Code Premium</a></li>
-                <li><a href="https://discord.com/oauth2/authorize?client_id=1572758718091890818&permissions=8&scope=bot%20applications.commands" target="_blank" style="color: #818cf8;">⚡ Add Krims Code Pro</a></li>
                 <li><a href="https://dash.krims-code.net/">Web Dashboard</a></li>
                 <li><a href="https://api.krims-code.net/">🤖 Developer API Keys</a></li>
                 <li><a href="/rewards" style="color: #00f2ff; font-weight: 700;">💎 Krims Rewards Hub</a></li>
@@ -608,16 +605,6 @@
               <span class="nav-icon">💎</span>
               <span class="nav-label" style="color: #00f2ff; font-weight: 700;">Krims Rewards</span>
               <span class="nav-badge" style="background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;">NEW</span>
-            </a>
-            <a href="/pro" class="nav-item pro-tier-nav-item" style="text-decoration: none; color: inherit; margin-bottom: 6px;">
-              <span class="nav-icon">⚡</span>
-              <span class="nav-label">Krims Pro</span>
-              <span class="nav-badge" style="background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);">FREE '27</span>
-            </a>
-            <a href="/premium" class="nav-item" style="text-decoration: none; color: inherit; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);">
-              <span class="nav-icon">👑</span>
-              <span class="nav-label" style="color: #fbbf24; font-weight: 700;">Krims Premium</span>
-              <span class="nav-badge" style="background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);">FREE '27</span>
             </a>
           </nav>
 
@@ -983,14 +970,6 @@
                         <span>🤖 <strong>Krims Code AI</strong> (Core Neural Bot)</span>
                         <span style="font-size: 0.72rem; color: #38bdf8;">Invite ➔</span>
                       </a>
-                      <a href="https://discord.com/oauth2/authorize?client_id=1562586215822266599&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn-secondary" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; text-decoration: none; font-weight: 700; border-color: rgba(245, 158, 11, 0.4); color: #f59e0b; border-radius: 8px;">
-                        <span>👑 <strong>Krims Code Premium</strong> (VIP Flagship)</span>
-                        <span style="font-size: 0.72rem; color: #f59e0b;">Invite ➔</span>
-                      </a>
-                      <a href="https://discord.com/oauth2/authorize?client_id=1572758718091890818&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn-secondary" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; text-decoration: none; font-weight: 700; border-color: rgba(129, 140, 248, 0.45); color: #a5b4fc; background: rgba(129, 140, 248, 0.08); border-radius: 8px;">
-                        <span>⚡ <strong>Krims Code Pro</strong> (Enterprise Power)</span>
-                        <span style="font-size: 0.72rem; color: #818cf8; font-weight: 800;">Invite Free ➔</span>
-                      </a>
                     </div>
                   </div>
 
@@ -1071,7 +1050,7 @@
                       <li><span>✅</span> <span><strong>Directly Funds krims-code.net Domain &amp; Servers</strong></span></li>
                       <li><span>✅</span> <span>Priority 24/7 High-Availability Cluster</span></li>
                     </ul>
-                    <a href="/pro" class="btn-primary" style="display: block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #818CF8, #6366F1); color: #050a14; border: none; font-weight: 800; width: 100%; border-radius: 8px; padding: 10px; box-sizing: border-box; box-shadow: 0 0 15px rgba(129, 140, 248, 0.4); cursor: pointer;">⚡ Open Krims Pro</a>
+                    <a href="/custombot" class="btn-primary" style="display: block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #818CF8, #6366F1); color: #050a14; border: none; font-weight: 800; width: 100%; border-radius: 8px; padding: 10px; box-sizing: border-box; box-shadow: 0 0 15px rgba(129, 140, 248, 0.4); cursor: pointer;">🤖 Open Custom Bots</a>
                   </div>
 
                   <!-- TIER 3: ENTERPRISE CLUSTER (UNLIMITED BOTS & MINECRAFT BRIDGES) -->
@@ -1100,13 +1079,12 @@
                     <div style="font-size: 1.6rem; font-weight: 900; color: #F59E0B; margin-bottom: 12px;">$0.00 <span style="font-size: 0.75rem; color: #34D399; font-weight: 700;">/ Free Instant Add</span></div>
                     <ul class="tier-feature-list">
                       <li><span>✅</span> <span><strong>Official Pre-Configured Bot Instance</strong></span></li>
-                      <li><span>✅</span> <span>Full Master 100 Slash Commands + /premium</span></li>
+                      <li><span>✅</span> <span>Full Master 100+ Slash Commands</span></li>
                       <li><span>✅</span> <span>0ms Queue Proprietary Neural Compute</span></li>
                       <li><span>✅</span> <span>Automatic 2.0x VIP XP Multiplier</span></li>
                       <li><span>✅</span> <span>Dual-Mode Invocation: Slash (/) + Prefix (!)</span></li>
                       <li><span>✅</span> <span>No Discord Token Setup Needed</span></li>
                     </ul>
-                    <a href="https://discord.com/oauth2/authorize?client_id=1562586215822266599&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn-primary" style="display: block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #F59E0B, #D97706); color: #050a14; border: none; font-weight: 800; width: 100%; border-radius: 8px; padding: 10px; box-sizing: border-box; box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);">👑 Add Official Bot (Free)</a>
                   </div>
 
                 </div>
@@ -2159,6 +2137,47 @@
                         </div>
                       </div>
                     </div>
+                    <div id="rank-color-studio" style="margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:0.82rem;font-weight:700;color:#e2e8f0;">🎨 Rank Card Accent Color (<code>/rank-color</code>)</span>
+                        <code id="rank-color-cmd-preview" style="font-size:0.78rem;color:#22d3ee;">/rank-color color:#22d3ee</code>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="rank-swatch" data-hex="#22d3ee" style="width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#22d3ee;cursor:pointer;" title="Electric Cyan"></button>
+                        <button type="button" class="rank-swatch" data-hex="#a855f7" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#a855f7;cursor:pointer;" title="Mystic Purple"></button>
+                        <button type="button" class="rank-swatch" data-hex="#10b981" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#10b981;cursor:pointer;" title="Emerald Green"></button>
+                        <button type="button" class="rank-swatch" data-hex="#f59e0b" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#f59e0b;cursor:pointer;" title="Neon Gold"></button>
+                        <button type="button" class="rank-swatch" data-hex="#ef4444" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#ef4444;cursor:pointer;" title="Crimson Red"></button>
+                        <button type="button" class="rank-swatch" data-hex="#ec4899" style="width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:#ec4899;cursor:pointer;" title="Hot Pink"></button>
+                        <input type="color" id="rank-custom-hex" value="#22d3ee" style="width:30px;height:24px;border:0;background:transparent;cursor:pointer;" title="Custom Hex" />
+                        <button type="button" id="copy-rank-color-btn" class="btn-secondary" style="margin-left:auto;padding:5px 10px;font-size:0.76rem;border-radius:8px;cursor:pointer;">📋 Copy /rank-color</button>
+                      </div>
+                    </div>
+                    <script>
+                      (function(){
+                        const applyHex = (hex) => {
+                          const fill = document.getElementById('rank-sim-fill');
+                          const cmd = document.getElementById('rank-color-cmd-preview');
+                          const card = document.querySelector('.rank-card-bg');
+                          const picker = document.getElementById('rank-custom-hex');
+                          if (fill) fill.style.background = hex;
+                          if (card) card.style.borderColor = hex;
+                          if (cmd) { cmd.textContent = '/rank-color color:' + hex; cmd.style.color = hex; }
+                          if (picker) picker.value = hex;
+                          document.querySelectorAll('.rank-swatch').forEach(b => {
+                            b.style.borderColor = b.dataset.hex === hex ? '#fff' : 'transparent';
+                          });
+                        };
+                        document.querySelectorAll('.rank-swatch').forEach(b => b.addEventListener('click', () => applyHex(b.dataset.hex)));
+                        document.getElementById('rank-custom-hex')?.addEventListener('input', (e) => applyHex(e.target.value));
+                        document.getElementById('copy-rank-color-btn')?.addEventListener('click', () => {
+                          const txt = document.getElementById('rank-color-cmd-preview')?.textContent || '/rank-color color:#22d3ee';
+                          navigator.clipboard?.writeText(txt);
+                          const btn = document.getElementById('copy-rank-color-btn');
+                          if (btn) { btn.textContent = '✅ Copied!'; setTimeout(() => { btn.textContent = '📋 Copy /rank-color'; }, 1600); }
+                        });
+                      })();
+                    </script>
                     <p class="sim-note">✨ Changes to colors and titles in the Branding tab update this card instantly.</p>
                   </div>
                 </div>
@@ -2842,12 +2861,6 @@
                   <button type="button" class="btn-primary" id="premium-claim-btn" style="background: linear-gradient(135deg, #F59E0B, #D97706); color: #050a14; font-weight: 800; border: none; border-radius: 8px; padding: 12px 24px; box-shadow: 0 0 20px rgba(245, 158, 11, 0.4); cursor: pointer;">
                     👑 Claim Free Enterprise Premium (This Server)
                   </button>
-                  <a href="https://discord.com/oauth2/authorize?client_id=1562586215822266599&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; border-radius: 8px; padding: 12px 20px; border-color: rgba(245, 158, 11, 0.4); color: #f59e0b;">
-                    👑 Add Premium Bot to Discord
-                  </a>
-                  <a href="https://discord.com/oauth2/authorize?client_id=1572758718091890818&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; border-radius: 8px; padding: 12px 20px; border-color: rgba(129, 140, 248, 0.4); color: #a5b4fc; background: rgba(129, 140, 248, 0.08);">
-                    ⚡ Add Pro Bot to Discord
-                  </a>
                 </div>
               </div>
             </section>
@@ -3154,9 +3167,6 @@
               <button type="button" class="btn-primary" id="claim-premium-modal-btn" style="background: linear-gradient(135deg, #F59E0B, #D97706); color: #050a14; font-weight: 800; border: none; padding: 12px 20px; border-radius: 8px; box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); cursor: pointer;">
                 <span>👑 Claim Free Premium (This Server)</span>
               </button>
-              <a href="https://discord.com/oauth2/authorize?client_id=1572758718091890818&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(135deg, #818CF8, #6366F1); color: #050a14; font-weight: 800; border: none; padding: 12px 20px; border-radius: 8px; text-decoration: none; box-shadow: 0 0 15px rgba(129, 140, 248, 0.4);">
-                <span>⚡ Add Krims Code Pro (Free)</span>
-              </a>
               <button type="button" class="btn-test-drive" id="test-drive-tiers-btn">
                 <span>🎮 Test Drive in Simulator</span>
               </button>

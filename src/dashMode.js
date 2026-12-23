@@ -12,9 +12,7 @@
     const links = [
       { label: '🎛️ Control Room', href: 'https://dash.krims-code.net/', match: '/' },
       { label: '🤖 Custom Bots', href: 'https://dash.krims-code.net/custombot', match: '/custombot' },
-      { label: '🏗️ Server Builder', href: 'https://dash.krims-code.net/server-builder', match: '/server-builder' },
-      { label: '⚡ Pro', href: 'https://dash.krims-code.net/pro', match: '/pro' },
-      { label: '👑 Premium', href: 'https://dash.krims-code.net/premium', match: '/premium' },
+      { label: '🏗️ Server Builder', href: 'https://builder.krims-code.net', match: '/server-builder' },
       { label: '💎 Rewards', href: 'https://www.krims-code.net/rewards', ext: true },
       { label: '🔑 API Keys', href: 'https://api.krims-code.net/', ext: true },
       { label: '🌐 Main Site', href: 'https://www.krims-code.net/', ext: true },
@@ -34,6 +32,7 @@
   };
 
   const applyTierKeyGate = () => {
+    return;
     const path = window.location.pathname.replace(/\/+$/, '') || '/';
     if (path !== '/pro' && path !== '/premium') return;
     const tier = path === '/premium' ? 'premium' : 'pro';
@@ -257,17 +256,9 @@
             <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">🤖 Custom Bot Fleet</div>
             <div style="font-size:0.84rem;color:#94a3b8;">Spawn &amp; configure your own branded Discord bots.</div>
           </a>
-          <a href="/server-builder" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(16,185,129,0.28);border-radius:16px;padding:18px;color:#f8fafc;">
+          <a href="https://builder.krims-code.net" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(16,185,129,0.28);border-radius:16px;padding:18px;color:#f8fafc;">
             <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">🏗️ Server Builder</div>
             <div style="font-size:0.84rem;color:#94a3b8;">Deploy channels, roles, and templates in one click.</div>
-          </a>
-          <a href="/pro" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(129,140,248,0.3);border-radius:16px;padding:18px;color:#f8fafc;">
-            <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">⚡ Krims Pro <span style="color:#34d399;font-size:0.75rem;">(FREE '27)</span></div>
-            <div style="font-size:0.84rem;color:#94a3b8;">Up to 5 custom bots, cloud shards &amp; AI personas.</div>
-          </a>
-          <a href="/premium" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:18px;color:#f8fafc;">
-            <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">👑 Krims Premium <span style="color:#34d399;font-size:0.75rem;">(FREE '27)</span></div>
-            <div style="font-size:0.84rem;color:#94a3b8;">0ms priority neural compute &amp; 3.0x XP boost.</div>
           </a>
           <a href="https://status.krims-code.net/" style="text-decoration:none;background:rgba(13,18,32,0.88);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:18px;color:#f8fafc;">
             <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">📊 Live System Status</div>

@@ -1445,6 +1445,7 @@
       }
     }
 </style>
+  <link rel="canonical" href="https://www.krims-code.net/wiki" />
 </head>
 <body>
 
@@ -1615,8 +1616,6 @@
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <a href="#command-directory" class="btn btn-primary">📖 Explore 105+ Commands</a>
           <a href="https://discord.com/oauth2/authorize?client_id=1523794466740371586&scope=bot%20applications.commands&permissions=8" target="_blank" class="btn btn-secondary">🤖 Krims Code AI</a>
-          <a href="https://discord.com/oauth2/authorize?client_id=1562586215822266599&scope=bot%20applications.commands&permissions=8" target="_blank" class="btn btn-secondary" style="border-color: rgba(245, 158, 11, 0.4); color: #f59e0b;">👑 Krims Code Premium</a>
-          <a href="https://discord.com/oauth2/authorize?client_id=1572758718091890818&scope=bot%20applications.commands&permissions=8" target="_blank" class="btn btn-secondary" style="border-color: rgba(129, 140, 248, 0.4); color: #a5b4fc; background: rgba(129, 140, 248, 0.08);">⚡ Krims Code Pro</a>
         </div>
       </div>
 
@@ -1770,8 +1769,8 @@
             <code>Required XP = 5 * (L²) + (50 * L) + 100</code>
           </div>
 
-          <h3>Rank Cards (<code>/rank</code> or <code>!rank</code>)</h3>
-          <p>Displays your current Level, total text XP, dynamic progress bar, total messages sent, server rank position, and active vote booster status.</p>
+          <h3>Rank Cards (<code>/rank</code>, <code>!rank</code> &amp; <code>/rank-color</code>)</h3>
+          <p>Displays your current Level, total text XP, dynamic progress bar, server rank position, and active vote booster status. Customize your card's accent hex anytime with <code>/rank-color color:#22d3ee</code> (supports 6 presets or any custom <code>#RRGGBB</code> hex, persisted per user).</p>
 
           <h3>Dual-Mode Interactive Leaderboard (<code>/leaderboard</code>)</h3>
           <p>Switch between message volume and raw XP levels with real-time interactive buttons:</p>
@@ -3893,6 +3892,24 @@
                   <div>View your chat level, rank position, and total XP card!</div>
                   <span class="syntax-preview">Syntax: /rank [user]</span>
                 </td>
+              </tr>
+              <tr class="cmd-row" data-search="/rank-color economy & leveling customize your /rank card accent color (preset or custom #hex) /rank-color <color>" data-category="Economy & Leveling">
+                <td><span class="cmd-chip" onclick="copyToClipboard('/rank-color')" title="Click to copy /rank-color">/rank-color</span></td>
+                <td><span style="color:#64748b;font-size:0.8rem;">Slash only</span></td>
+                <td><span class="cat-badge cat-econ"><span>🎨</span><span>Economy &amp; Leveling</span></span></td>
+                <td><div>Customize your <code>/rank</code> card accent color with presets or any <code>#RRGGBB</code> hex!</div><span class="syntax-preview">Syntax: /rank-color &lt;color&gt;</span></td>
+              </tr>
+              <tr class="cmd-row" data-search="/videos utility watch official krims code ai trailers (part 1/5, part 2/5) & shorts /videos" data-category="Utilities">
+                <td><span class="cmd-chip" onclick="copyToClipboard('/videos')" title="Click to copy /videos">/videos</span></td>
+                <td><span style="color:#64748b;font-size:0.8rem;">Slash only</span></td>
+                <td><span class="cat-badge"><span>🎬</span><span>Utilities</span></span></td>
+                <td><div>Watch the Official Krims Code AI™ Trailers (Part 1/5, Part 2/5) &amp; Shorts!</div><span class="syntax-preview">Syntax: /videos</span></td>
+              </tr>
+              <tr class="cmd-row" data-search="/export-template server builder export server roles & channels to builder.krims-code.net /export-template" data-category="Server Setup">
+                <td><span class="cmd-chip" onclick="copyToClipboard('/export-template')" title="Click to copy /export-template">/export-template</span></td>
+                <td><span style="color:#64748b;font-size:0.8rem;">Slash only</span></td>
+                <td><span class="cat-badge"><span>🏗️</span><span>Server Setup</span></span></td>
+                <td><div>Snapshot your server layout into a shareable <code>builder.krims-code.net</code> blueprint!</div><span class="syntax-preview">Syntax: /export-template</span></td>
               </tr>
               <tr class="cmd-row" data-search="/calc !calc economy & leveling calculate any mathematical expression, equation, or formula! /calc <expression>" data-category="Economy & Leveling">
                 <td>

@@ -181,7 +181,7 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const renderBackendUrl = process.env.RENDER_BOT_URL || 'https://krims-discord-bot-d57m.onrender.com';
+  const renderBackendUrl = process.env.RENDER_BOT_URL || 'https://shards.krims-code.net';
 
   if (req.query?.mode === 'agent' || req.body?.mode === 'agent') {
     try {

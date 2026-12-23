@@ -4,7 +4,17 @@
   window.__krimsHcaptchaInit = true;
 
   const host = window.location.hostname.toLowerCase();
-  if (host.startsWith('status.') || window.location.pathname === '/status') return;
+  const path = window.location.pathname.toLowerCase();
+  if (
+    host.startsWith('status.') ||
+    path === '/status' ||
+    path === '/krylo' ||
+    path === '/krylo.html' ||
+    path === '/videos' ||
+    path === '/wiki' ||
+    path === '/portfolio' ||
+    path.startsWith('/projects')
+  ) return;
 
   const SITEKEY = '2422da10-1774-4eda-a688-cf0c04a2b24a';
   const STORAGE_KEY = 'krims_human_verified_at';
@@ -105,7 +115,12 @@
     script.src = 'https://js.hcaptcha.com/1/api.js?onload=__renderKrimsHcaptcha&render=explicit';
     script.async = true;
     script.defer = true;
+    script.onerror = completeVerification;
     document.head.appendChild(script);
+    setTimeout(() => {
+      const w = document.getElementById('krims-hcaptcha-widget');
+      if (w && !w.querySelector('iframe')) completeVerification();
+    }, 2500);
   };
 
   if (document.readyState === 'loading') {

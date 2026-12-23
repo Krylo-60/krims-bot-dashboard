@@ -28,7 +28,7 @@ export default async function handler(req, res) {
 
   const RENDER_BASE = process.env.RENDER_BOT_WEBHOOK_URL 
     ? process.env.RENDER_BOT_WEBHOOK_URL.replace('/api/custom-bots', '') 
-    : 'https://krims-discord-bot-d57m.onrender.com';
+    : 'https://shards.krims-code.net';
 
   const action = req.query.action || (req.body && req.body.action) || 'info';
 

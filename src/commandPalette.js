@@ -9,8 +9,6 @@
     { group: 'Ecosystem', icon: '📡', title: 'System Status & Telemetry', sub: 'status.krims-code.net', keys: 'status uptime ping health telemetry', url: 'https://status.krims-code.net/' },
     { group: 'Ecosystem', icon: '🔑', title: 'Developer API Keys & Docs', sub: 'api.krims-code.net', keys: 'api key developer codex agent skill', url: 'https://api.krims-code.net/' },
     { group: 'Ecosystem', icon: '📄', title: 'Agent SKILL.md Spec', sub: 'www.krims-code.net/skill.md', keys: 'skill md cli codex agent docs', url: 'https://www.krims-code.net/skill.md', external: true },
-    { group: 'Features', icon: '⚡', title: 'Krims Pro (Free ’27)', sub: 'www.krims-code.net/pro', keys: 'pro plan', url: 'https://www.krims-code.net/pro' },
-    { group: 'Features', icon: '👑', title: 'Krims Premium (Free ’27)', sub: 'www.krims-code.net/premium', keys: 'premium plan', url: 'https://www.krims-code.net/premium' },
     { group: 'Features', icon: '🤖', title: 'Custom Bot Spawner', sub: 'www.krims-code.net/custombot', keys: 'custom bot spawner token', url: 'https://www.krims-code.net/custombot' },
     { group: 'Features', icon: '🎁', title: 'Rewards & Economy', sub: 'www.krims-code.net/rewards', keys: 'rewards vote coins', url: 'https://www.krims-code.net/rewards' },
     { group: 'Features', icon: '🔴', title: 'Skybase YouTube Verifier', sub: 'www.krims-code.net/skybase', keys: 'skybase youtube link', url: 'https://www.krims-code.net/skybase' },
@@ -102,9 +100,9 @@
       background: rgba(255, 255, 255, 0.02);
     }
     #krims-cmdk-hint {
-      position: fixed; bottom: 16px; left: 16px; z-index: 99990;
+      position: fixed; top: 16px; right: 16px; z-index: 99990;
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 11px; border-radius: 999px;
+      padding: 7px 12px; border-radius: 999px;
       background: rgba(12, 15, 26, 0.85);
       border: 1px solid rgba(0, 242, 255, 0.28);
       color: #cbd5e1; font-size: 12px; font-weight: 600;
@@ -112,6 +110,7 @@
       cursor: pointer; backdrop-filter: blur(8px);
       box-shadow: 0 4px 18px rgba(0,0,0,0.4);
       transition: border-color 0.15s, color 0.15s, transform 0.15s;
+      user-select: none;
     }
     #krims-cmdk-hint:hover { border-color: #00f2ff; color: #fff; transform: translateY(-1px); }
     @media (max-width: 640px) { #krims-cmdk-hint { display: none; } }
@@ -147,7 +146,7 @@
   if (!document.getElementById('krims-eco-footer')) {
     const ecoFooter = document.createElement('div');
     ecoFooter.id = 'krims-eco-footer';
-    ecoFooter.style.cssText = 'width:100%;margin-top:32px;padding:18px 16px 26px;border-top:1px solid rgba(255,255,255,0.08);background:rgba(6,8,17,0.85);text-align:center;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#64748b;';
+    ecoFooter.style.cssText = 'width:100%;margin-top:32px;padding:18px 16px 26px;border-top:1px solid rgba(255,255,255,0.08);background:rgba(6,8,17,0.85);text-align:center;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#64748b;user-select:none;';
     ecoFooter.innerHTML = `
       <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px;">
         <a href="https://www.krims-code.net/" style="color:#cbd5e1;text-decoration:none;font-weight:600;">🌐 Main Portal</a>

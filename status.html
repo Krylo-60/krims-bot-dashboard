@@ -100,6 +100,7 @@
       .nav { justify-content: center; gap: 12px; }
     }
   </style>
+  <link rel="canonical" href="https://www.krims-code.net/status" />
 </head>
 <body>
   <header class="topbar">
@@ -108,8 +109,6 @@
       <a href="https://www.krims-code.net/">Main</a>
       <a href="https://dash.krims-code.net/">Dashboard</a>
       <a href="https://status.krims-code.net/" class="active">Status</a>
-      <a href="https://www.krims-code.net/pro">Krims Pro</a>
-      <a href="https://www.krims-code.net/premium">Krims Premium</a>
       <a href="https://www.krims-code.net/updates">Updates</a>
       <a href="https://www.krims-code.net/wiki">Wiki</a>
     </nav>
@@ -160,14 +159,6 @@
         <div class="service-row">
           <div><div class="svc-name">Krims Code Beta</div><div class="svc-url">Dedicated Fleet Instance</div></div>
           <div class="svc-right"><span class="pill-wait" id="fleet-beta">Checking...</span></div>
-        </div>
-        <div class="service-row">
-          <div><div class="svc-name">Krims Code Premium</div><div class="svc-url">Dedicated Fleet Instance</div></div>
-          <div class="svc-right"><span class="pill-wait" id="fleet-premium">Checking...</span></div>
-        </div>
-        <div class="service-row">
-          <div><div class="svc-name">Krims Code Pro</div><div class="svc-url">Dedicated Fleet Instance</div></div>
-          <div class="svc-right"><span class="pill-wait" id="fleet-pro">Checking...</span></div>
         </div>
         <div class="service-row">
           <div><div class="svc-name">Krims Twitch Bridge</div><div class="svc-url" id="fleet-twitch-sub">Live Stream & !link Listener</div></div>
@@ -332,8 +323,6 @@
         setBadge('fleet-master', online, online ? `ONLINE (${m.ping ?? 0}ms)` : 'OFFLINE');
         setBadge('fleet-alpha', Boolean(fleet.alpha?.isOnline));
         setBadge('fleet-beta', Boolean(fleet.beta?.isOnline));
-        setBadge('fleet-premium', Boolean(fleet.premium?.isOnline));
-        setBadge('fleet-pro', Boolean(fleet.pro?.isOnline));
 
         const twitch = fleet.twitch || {};
         const rawCh = Array.isArray(twitch.channels) && twitch.channels.length ? twitch.channels.join(', ') : `#${twitch.username || 'krylomc'}`;
