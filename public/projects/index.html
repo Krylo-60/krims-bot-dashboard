@@ -3,185 +3,346 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects — Krims Code & Krylo Ecosystem</title>
-  <meta name="description" content="Explore every Krylo & Krims Code project: Krylo Client, Krims Code AI, KrimsConfig, KryloPlus, KryloSMP, Automation Studio, Server Builder & Agent API." />
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>Projects — Krims Code &amp; Krylo Ecosystem</title>
+  <meta name="description" content="Explore every Krylo & Krims Code project: Krylo Client, Krims Code AI, KrimsConfig 1.13.0, KryloPlus 2.7.1, KryloSMP, Automation Studio, Server Builder & Agent API." />
+  <link rel="canonical" href="https://www.krims-code.net/projects" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23081620'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M50 8.3 L78.2 25.4 L83.3 31.8 L83.3 75.5 L59 90.1 L50 91.6 L41 90.1 L16.7 75.5 L16.7 31.8 L21.8 25.4 Z M50 13.7 L25 28.8 L21.2 33.7 L21.2 72.9 L42.6 85.7 L50 86.9 L57.4 85.7 L78.8 72.9 L78.8 33.7 L75 28.8 Z' fill='%235ee7d6'/%3E%3Cpath d='M40.9 30.1 L41 48.7 L60 30.1 L67.2 34.3 L54.7 46.6 L67.3 59 L67.3 68.2 L59.2 73 L59 62.1 L49 52.3 L41 60.1 L41 73 L32.7 68.2 L32.7 34.9 Z' fill='%235ee7d6'/%3E%3C/svg%3E" />
   <style>
-    @font-face { font-family: 'KrimsDisplay'; src: url('/fonts/KrimsDisplay-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: 'KrimsDisplay'; src: url('/fonts/KrimsDisplay-Bold.ttf') format('truetype'); font-weight: 700 900; font-display: swap; }
+    :root {
+      color-scheme: dark;
+      --bg: #06090e;
+      --surface: #0c121b;
+      --surface-2: #111926;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(94, 231, 214, 0.36);
+      --text: #eef3f9;
+      --muted: #8494aa;
+      --cyan: #5ee7d6;
+      --blue: #00b4f0;
+      --green: #3ddc97;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+        radial-gradient(ellipse 65% 42% at 50% -10%, rgba(0,180,240,0.16), transparent);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+      color: var(--text);
       min-height: 100vh;
-      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,242,255,0.09) 0%, #05070e 70%);
-      color: #f8fafc;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .topbar {
-      max-width: 1200px; margin: 0 auto; padding: 20px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 9, 14, 0.84);
+      backdrop-filter: blur(14px);
     }
-    .brand { display: flex; align-items: center; gap: 12px; color: #fff; font-family: 'KrimsDisplay', 'Orbitron', sans-serif; font-size: 1.2rem; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; }
-    .nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    .nav a { color: #94a3b8; font-size: 0.92rem; font-weight: 600; }
-    .nav a:hover, .nav a.active { color: #00f2ff; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
-    .eyebrow { font-family: 'Orbitron', sans-serif; font-size: 0.78rem; letter-spacing: 3px; color: #00f2ff; text-transform: uppercase; margin-bottom: 10px; display: inline-block; }
-    h1 { font-family: 'KrimsDisplay', 'Orbitron', sans-serif; font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: 12px; }
-    h2 { font-family: 'KrimsDisplay', 'Orbitron', sans-serif; }
-    .lead { color: #94a3b8; font-size: 1.05rem; max-width: 700px; line-height: 1.6; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; margin-top: 28px; }
+    .nav {
+      height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.94rem; letter-spacing: 0.08em; }
+    .brand svg { width: 26px; height: 26px; color: var(--cyan); filter: drop-shadow(0 0 6px rgba(0,229,255,0.5)); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.86rem; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      color: var(--text); border: 1px solid var(--border); background: var(--surface);
+      transition: border-color 140ms ease;
+    }
+    .nav-cta:hover { border-color: var(--border-hi); color: var(--cyan); }
+
+    /* Hero */
+    .hero { padding: 64px 0 36px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 14px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+      font-weight: 900; letter-spacing: -0.04em; line-height: 1.06;
+      margin-bottom: 12px;
+    }
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 600px; }
+
+    /* Controls */
+    .controls {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin: 28px 0 24px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      font-family: Inter, sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      transition: all 140ms ease;
+    }
+    .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+    .tab.active { background: var(--text); color: #05080d; border-color: var(--text); }
+    .search {
+      height: 36px; width: 240px; max-width: 100%;
+      padding: 0 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-family: Inter, sans-serif; font-size: 0.84rem;
+      outline: none; transition: border-color 140ms ease;
+    }
+    .search:focus { border-color: var(--border-hi); }
+    .search::placeholder { color: var(--muted); }
+
+    /* Grid */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 64px; }
     .card {
-      background: rgba(13, 18, 32, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 26px;
-      display: flex; flex-direction: column; gap: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      transition: transform 160ms ease, border-color 160ms ease;
+      padding: 22px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(0,242,255,0.4); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.14); color: #f8fafc; background: rgba(255,255,255,0.04); }
-    .btn.primary { background: #00f2ff; color: #05070e; border-color: #00f2ff; }
-    .pill { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; }
-    .footer { max-width: 1200px; margin: 0 auto; padding: 26px 24px 44px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: #64748b; font-size: 0.88rem; }
+    .card:hover { border-color: var(--border-hi); transform: translateY(-2px); background: #0e1520; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--cyan); padding: 3px 8px; border-radius: 6px;
+      background: rgba(94, 231, 214, 0.09); border: 1px solid rgba(94, 231, 214, 0.16);
+    }
+    .ver {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--muted);
+    }
+    .card h2 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 12px; margin-bottom: 6px; }
+    .card p { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    .card-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
+    .btn-sm {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 13px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 600; transition: all 140ms ease;
+    }
+    .btn-sm.primary { background: var(--text); color: #05080d; }
+    .btn-sm.primary:hover { background: var(--cyan); }
+    .btn-sm.ghost { color: var(--muted); padding: 0 4px; }
+    .btn-sm.ghost:hover { color: var(--cyan); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 44px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } .search { width: 100%; } }
   </style>
-  <link rel="canonical" href="https://www.krims-code.net/projects" />
 </head>
 <body>
-  
-  <header class="topbar">
-    <a class="brand" href="/">
-      <img src="/logo.png" alt="Krims Code AI" />
-      <span>KRIMS CODE</span>
-    </a>
-    <nav class="nav">
-      <a href="/">Home</a>
-      <a href="https://builder.krims-code.net/">Server Builder</a>
-      <a href="/videos">Videos</a>
-      <a href="/projects" class="active">Projects</a>
-      <a href="/portfolio">Portfolio</a>
-      <a href="https://dash.krims-code.net/">Dashboard</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <div class="eyebrow">Krylo &amp; Krims Ecosystem • Created by Krylo</div>
-    <h1>All Krylo &amp; Krims Projects</h1>
-    <p class="lead">Every Discord bot, Minecraft client, Fabric mod, web studio, and developer API built by <strong>Krylo</strong> &amp; <strong>Krims Code Studio</strong>.</p>
-    <div class="grid">
-      
-        <article class="card" style="border-top: 3px solid #00f2ff;">
-          <div class="eyebrow" style="margin:0;color:#00f2ff;">MINECRAFT CLIENT • ONECLIENT FORK</div>
-          <h2 style="font-size:1.35rem;">Krylo Client</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">A custom Minecraft client made with OneClient — featuring Krims Config, KryloPlus, and 5-target multi-OS support.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/kryloclient">Open Project</a>
-            
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #00f2ff;">
-          <div class="eyebrow" style="margin:0;color:#00f2ff;">DISCORD BOT • 58 GROUPED COMMANDS</div>
-          <h2 style="font-size:1.35rem;">Krims Code AI™</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">All-in-one AI Discord bot with 0–100 Security Audit, 4-Step Wizard, 7 Animated Bot Emojis, Smart AI Tickets, RPG & Economy.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/krims-code-ai">Open Project</a>
-            <a class="btn" href="https://www.krims-code.net" target="_blank" rel="noreferrer">Open Dashboard</a>
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #10b981;">
-          <div class="eyebrow" style="margin:0;color:#10b981;">MINECRAFT MOD • CONFIG ENGINE</div>
-          <h2 style="font-size:1.35rem;">KrimsConfig</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">Lightweight, fast client-side configuration & profile manager built for Krylo Client and Fabric modpacks.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/krimsconfig">Open Project</a>
-            <a class="btn" href="/projects/kryloclient" >Open Krylo Client</a>
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #38bdf8;">
-          <div class="eyebrow" style="margin:0;color:#38bdf8;">MINECRAFT MOD • PERFORMANCE & QOL</div>
-          <h2 style="font-size:1.35rem;">KryloPlus</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">Custom quality-of-life, PvP HUD, and utility enhancement mod built by Krylo for Krylo Client & KryloSMP.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/kryloplus">Open Project</a>
-            <a class="btn" href="/projects/kryloclient" >Open Krylo Client</a>
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #f59e0b;">
-          <div class="eyebrow" style="margin:0;color:#f59e0b;">MINECRAFT SMP • JAVA + BEDROCK</div>
-          <h2 style="font-size:1.35rem;">KryloSMP Network</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">Crossplay Java & Bedrock survival multiplayer network with custom economy, crates, DiscordSRV sync, and Krims Code AI integration.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/krylosmp">Open Project</a>
-            <a class="btn" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noreferrer">Join Discord HQ</a>
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #00f2ff;">
-          <div class="eyebrow" style="margin:0;color:#00f2ff;">NO-CODE WORKFLOWS • PHASE 1</div>
-          <h2 style="font-size:1.35rem;">Krims Automation Studio</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">Visual no-code workflow builder connecting Discord triggers, conditions, and actions across Krims Code AI and the web.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/automation-studio">Open Project</a>
-            <a class="btn" href="https://www.krims-code.net/automations" target="_blank" rel="noreferrer">Launch Automation Studio</a>
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #10b981;">
-          <div class="eyebrow" style="margin:0;color:#10b981;">DISCORD ARCHITECT • TEMPLATES</div>
-          <h2 style="font-size:1.35rem;">1-Click Server Builder</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">Build full Discord servers with roles, categories, voice hubs & Overwrite Mode — or clone any server via /export-template.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/server-builder">Open Project</a>
-            <a class="btn" href="https://builder.krims-code.net" target="_blank" rel="noreferrer">Open Server Builder</a>
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #a855f7;">
-          <div class="eyebrow" style="margin:0;color:#a855f7;">DEVELOPER PLATFORM • V1.0</div>
-          <h2 style="font-size:1.35rem;">Krims Agent API & SKILL.md</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">Issue SHA-256 scoped krims_live_... API keys per Discord server so Codex, Antigravity, or Cursor can manage servers safely.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/agent-api">Open Project</a>
-            <a class="btn" href="https://api.krims-code.net" target="_blank" rel="noreferrer">Open API Portal</a>
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #38bdf8;">
-          <div class="eyebrow" style="margin:0;color:#38bdf8;">DISCORD TOOLING • UTILITIES</div>
-          <h2 style="font-size:1.35rem;">KryloDisc</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">Dedicated Discord automation, verification, and community management utilities powering Krylo & Krims servers.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/krylodisc">Open Project</a>
-            <a class="btn" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noreferrer">Join Discord HQ</a>
-          </div>
-        </article>
-      
-        <article class="card" style="border-top: 3px solid #00f2ff;">
-          <div class="eyebrow" style="margin:0;color:#00f2ff;">DISCORD RICH PRESENCE • ZERO DEPS</div>
-          <h2 style="font-size:1.35rem;">Krims Code RPC</h2>
-          <p style="color:#94a3b8;font-size:0.93rem;line-height:1.55;flex:1;">Live Discord Rich Presence for Krims Code & AI coding sessions — shows active workspace, live file edits, elapsed timer, and clickable Krims links.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn primary" href="/projects/krims-rpc">Open Project</a>
-            <a class="btn" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noreferrer">Join Discord HQ</a>
-          </div>
-        </article>
-      
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M50 8.3 L78.2 25.4 L83.3 31.8 L83.3 75.5 L59 90.1 L50 91.6 L41 90.1 L16.7 75.5 L16.7 31.8 L21.8 25.4 Z M50 13.7 L25 28.8 L21.2 33.7 L21.2 72.9 L42.6 85.7 L50 86.9 L57.4 85.7 L78.8 72.9 L78.8 33.7 L75 28.8 Z" fill="currentColor"/>
+          <path d="M40.9 30.1 L41 48.7 L60 30.1 L67.2 34.3 L54.7 46.6 L67.3 59 L67.3 68.2 L59.2 73 L59 62.1 L49 52.3 L41 60.1 L41 73 L32.7 68.2 L32.7 34.9 Z" fill="currentColor"/>
+        </svg>
+        <span>KRIMS CODE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects" class="active">Projects</a>
+        <a href="https://builder.krims-code.net/">Server Builder</a>
+        <a href="/videos">Videos</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="https://dash.krims-code.net/">Dashboard</a>
+      </nav>
+      <a class="nav-cta" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord HQ &rarr;</a>
     </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span>Krims Code &amp; Krylo Ecosystem &bull; 10 Projects</div>
+      <h1>Built by Krylo</h1>
+      <p class="lead">Every Minecraft client, Fabric mod, Discord bot, automation studio, and developer API shipped by Krims Code.</p>
+    </section>
+
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-cat="all">All (10)</button>
+        <button class="tab" data-cat="minecraft">Minecraft (4)</button>
+        <button class="tab" data-cat="discord">Discord (4)</button>
+        <button class="tab" data-cat="platform">APIs &amp; Tools (2)</button>
+      </div>
+      <input id="project-search" class="search" type="search" placeholder="Filter projects..." aria-label="Filter projects" />
+    </div>
+
+    <div class="grid" id="project-grid">
+      <article class="card" data-cat="minecraft">
+        <div>
+          <div class="card-top"><span class="tag">Minecraft Client</span><span class="ver">5 OS Builds</span></div>
+          <h2>Krylo Client</h2>
+          <p>Cross-platform custom Minecraft launcher with KrimsConfig 1.13.0, KryloPlus 2.7.1, Krylo K badges, and anti-spoof Discord RPC.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/kryloclient">View Project</a>
+          <a class="btn-sm ghost" href="https://github.com/Krylo-60/KryloClient/releases/tag/latest" target="_blank" rel="noopener">Download &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="discord">
+        <div>
+          <div class="card-top"><span class="tag">Discord Bot</span><span class="ver">58 Commands</span></div>
+          <h2>Krims Code AI&trade;</h2>
+          <p>All-in-one AI Discord bot with 0&ndash;100 Security Audit, 4-Step Wizard, Smart AI Tickets, AutoMod, RPG &amp; Economy.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/krims-code-ai">View Project</a>
+          <a class="btn-sm ghost" href="https://www.krims-code.net" target="_blank" rel="noopener">Dashboard &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="minecraft">
+        <div>
+          <div class="card-top"><span class="tag">Minecraft Mod</span><span class="ver">v1.13.0</span></div>
+          <h2>KrimsConfig</h2>
+          <p>Electric-cyan configuration and HUD framework built across all 7 supported Minecraft versions from 1.8.9 to 26.4.1.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/krimsconfig">View Project</a>
+          <a class="btn-sm ghost" href="https://github.com/Krylo-60/KrimsConfig" target="_blank" rel="noopener">GitHub &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="minecraft">
+        <div>
+          <div class="card-top"><span class="tag">Minecraft Mod</span><span class="ver">v2.7.1</span></div>
+          <h2>KryloPlus</h2>
+          <p>In-game companion mod with custom menus, live Krylo K nametag &amp; Tab badges, and anti-spoof server status reporting.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/kryloplus">View Project</a>
+          <a class="btn-sm ghost" href="https://github.com/Krylo-60/KryloPlus" target="_blank" rel="noopener">GitHub &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="minecraft">
+        <div>
+          <div class="card-top"><span class="tag">Minecraft SMP</span><span class="ver">Java + Bedrock</span></div>
+          <h2>KryloSMP Network</h2>
+          <p>Crossplay survival multiplayer network featuring custom economy, crates, DiscordSRV sync, and Krims Code AI integration.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/krylosmp">View Project</a>
+          <a class="btn-sm ghost" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="platform">
+        <div>
+          <div class="card-top"><span class="tag">No-Code Studio</span><span class="ver">Phase 1</span></div>
+          <h2>Krims Automation Studio</h2>
+          <p>Visual workflow builder connecting Discord triggers, conditions, and automated actions across Krims Code AI and the web.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/automation-studio">View Project</a>
+          <a class="btn-sm ghost" href="https://www.krims-code.net/automations" target="_blank" rel="noopener">Launch &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="discord">
+        <div>
+          <div class="card-top"><span class="tag">Discord Architect</span><span class="ver">Templates</span></div>
+          <h2>1-Click Server Builder</h2>
+          <p>Build full Discord servers with roles, categories, voice hubs &amp; Overwrite Mode &mdash; or clone templates via /export-template.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/server-builder">View Project</a>
+          <a class="btn-sm ghost" href="https://builder.krims-code.net" target="_blank" rel="noopener">Open &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="platform">
+        <div>
+          <div class="card-top"><span class="tag">Developer API</span><span class="ver">v1.0</span></div>
+          <h2>Krims Agent API &amp; SKILL.md</h2>
+          <p>Scoped SHA-256 <code>krims_live_...</code> keys per Discord server so AI coding agents can manage servers safely.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/agent-api">View Project</a>
+          <a class="btn-sm ghost" href="https://api.krims-code.net" target="_blank" rel="noopener">API Portal &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="discord">
+        <div>
+          <div class="card-top"><span class="tag">Discord Tooling</span><span class="ver">Utilities</span></div>
+          <h2>KryloDisc</h2>
+          <p>Dedicated Discord automation, verification, and community management utilities powering Krylo &amp; Krims servers.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/krylodisc">View Project</a>
+          <a class="btn-sm ghost" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="discord">
+        <div>
+          <div class="card-top"><span class="tag">Rich Presence</span><span class="ver">Zero Deps</span></div>
+          <h2>Krims Code RPC</h2>
+          <p>Live Discord Rich Presence for coding sessions &mdash; displays active workspace, file edits, elapsed timer, and clickable links.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-sm primary" href="/projects/krims-rpc">View Project</a>
+          <a class="btn-sm ghost" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      <span>Krims Code Studio &bull; Built &amp; Owned by Krylo</span>
+      <div class="foot-links">
+        <a href="/projects/kryloclient">Krylo Client</a>
+        <a href="/videos">Trailers</a>
+        <a href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord HQ</a>
+      </div>
+    </footer>
   </main>
-  
-  <footer class="footer">
-    <span>Krims Code Studio &bull; Built &amp; Owned by Krylo</span>
-    <span><a href="/projects">All Projects</a> &bull; <a href="/videos">Trailers</a> &bull; <a href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noreferrer">Discord HQ</a></span>
-  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const search = document.getElementById('project-search');
+    const cards = document.querySelectorAll('#project-grid .card');
+    let activeCat = 'all';
+
+    function filterCards() {
+      const q = (search.value || '').trim().toLowerCase();
+      cards.forEach((c) => {
+        const catOk = activeCat === 'all' || c.dataset.cat === activeCat;
+        const textOk = !q || c.textContent.toLowerCase().includes(q);
+        c.style.display = catOk && textOk ? '' : 'none';
+      });
+    }
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.classList.remove('active'));
+        t.classList.add('active');
+        activeCat = t.dataset.cat;
+        filterCards();
+      });
+    });
+    search.addEventListener('input', filterCards);
+  </script>
   <script src="/bgMusic.js" defer></script>
 </body>
 </html>
