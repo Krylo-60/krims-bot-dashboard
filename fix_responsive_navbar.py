@@ -200,7 +200,7 @@ def make_header(brand_title, active_tab):
         <span>🗳️</span>
         <span>Vote (2x XP)</span>
       </a>
-      <a href="https://discord.gg/sYaVJtXgQb" target="_blank" class="nav-cta-gradient">
+      <a href="https://discord.com/invite/S6eZp5nKs5" target="_blank" class="nav-cta-gradient">
         <span>💭</span>
         <span>Support Server</span>
       </a>

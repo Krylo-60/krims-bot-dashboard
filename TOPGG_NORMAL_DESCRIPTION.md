@@ -2,7 +2,7 @@
 
 > **The ultra-fast AI coding companion built specifically for Discord communities.** Instant coding solutions, server administration, custom bot management, and intelligent moderation — zero paywalls, zero fluff.
 
-**[⚡ Add Krims Code™ to Discord](https://discord.com/oauth2/authorize?client_id=1523794466740371586&permissions=8&scope=bot+applications.commands)** • **[🌐 Web Dashboard](https://krims-code.net)** • **[💎 KR Rewards Vault](https://krims-code.net/rewards)** • **[💬 Support Discord](https://discord.gg/sYaVJtXgQb)**
+**[⚡ Add Krims Code™ to Discord](https://discord.com/oauth2/authorize?client_id=1523794466740371586&permissions=8&scope=bot+applications.commands)** • **[🌐 Web Dashboard](https://krims-code.net)** • **[💎 KR Rewards Vault](https://krims-code.net/rewards)** • **[💬 Support Discord](https://discord.com/invite/S6eZp5nKs5)**
 
 ---
 
@@ -30,7 +30,7 @@ To keep the entire platform 100% free and fair for every member, we created the 
 ### 🤝 Community Compute & API Key Donations
 Krims Code is dedicated to staying 100% free for everyone without ads or paywalls. If you have spare API keys (free tier or paid provider keys) and would like to support the bot's compute power, donations are always deeply appreciated!
 
-* **How to Contribute:** Simply DM **Krylo** in our [Official Community Discord](https://discord.gg/sYaVJtXgQb). Every community key donated helps keep response times lightning fast for developers worldwide!
+* **How to Contribute:** Simply DM **Krylo** in our [Official Community Discord](https://discord.com/invite/S6eZp5nKs5). Every community key donated helps keep response times lightning fast for developers worldwide!
 
 ---
 
@@ -91,7 +91,7 @@ Krims Code is dedicated to staying 100% free for everyone without ads or paywall
 * 🌐 **[Official Web Dashboard](https://krims-code.net)**
 * 💎 **[Krims Rewards (KR) Web Vault](https://krims-code.net/rewards)**
 * 🤖 **[Custom Bot Control Room](https://krims-code.net/custombot)**
-* 💬 **[Join Official Community & Support Discord](https://discord.gg/sYaVJtXgQb)**
+* 💬 **[Join Official Community & Support Discord](https://discord.com/invite/S6eZp5nKs5)**
 * 📖 **[Command Documentation & Wiki](https://krims-code.net/wiki)**
 
 ---

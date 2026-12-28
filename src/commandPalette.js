@@ -15,7 +15,7 @@
     { group: 'Community', icon: '🧬', title: 'Krylo Bio & Hub', sub: 'www.krims-code.net/krylo', keys: 'krylo founder bio', url: 'https://www.krims-code.net/krylo' },
     { group: 'Community', icon: '📝', title: 'Updates & Changelog', sub: 'www.krims-code.net/updates', keys: 'updates changelog releases', url: 'https://www.krims-code.net/updates' },
     { group: 'Community', icon: '📖', title: 'Krims Wiki & Docs', sub: 'www.krims-code.net/wiki', keys: 'wiki docs commands help', url: 'https://www.krims-code.net/wiki' },
-    { group: 'Community', icon: '💬', title: 'Join Krims Discord HQ', sub: 'discord.gg/sYaVJtXgQb', keys: 'discord hq support server', url: 'https://discord.gg/sYaVJtXgQb', external: true },
+    { group: 'Community', icon: '💬', title: 'Join Krims Discord HQ', sub: 'discord.com/invite/S6eZp5nKs5', keys: 'discord hq support server', url: 'https://discord.com/invite/S6eZp5nKs5', external: true },
     {
       group: 'Actions',
       icon: '🔊',

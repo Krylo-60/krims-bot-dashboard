@@ -151,7 +151,7 @@ def generate_nav_html(active_tab="rewards"):
       <a href="https://top.gg/bot/1523794466740371586/vote" target="_blank" class="nav-link">
         🗳️ Vote (2x XP)
       </a>
-      <a href="https://discord.gg/sYaVJtXgQb" target="_blank" class="nav-btn-primary">
+      <a href="https://discord.com/invite/S6eZp5nKs5" target="_blank" class="nav-btn-primary">
         💭 Support Server
       </a>
     </nav>

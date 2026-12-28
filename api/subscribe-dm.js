@@ -229,7 +229,7 @@ export default async function handler(req, res) {
                 style: 5,
                 label: 'Join Support Discord',
                 emoji: { name: '💬' },
-                url: 'https://discord.gg/sYaVJtXgQb'
+                url: 'https://discord.com/invite/S6eZp5nKs5'
               }
             ]
           }
