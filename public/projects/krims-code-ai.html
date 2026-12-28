@@ -3,104 +3,195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krims Code AI™ — Krims Code Projects</title>
-  <meta name="description" content="All-in-one AI Discord bot with 0–100 Security Audit, 4-Step Wizard, 7 Animated Bot Emojis, Smart AI Tickets, RPG & Economy." />
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>Krims Code AI™ — Krims Code</title>
+  <meta name="description" content="All-in-one AI Discord bot featuring a 0–100 Security Audit, 4-Step Setup Wizard, Smart AI Tickets, AutoMod, Leveling, RPG, and Economy." />
+  <link rel="canonical" href="https://www.krims-code.net/projects/krims-code-ai" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23081620'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M50 8.3 L78.2 25.4 L83.3 31.8 L83.3 75.5 L59 90.1 L50 91.6 L41 90.1 L16.7 75.5 L16.7 31.8 L21.8 25.4 Z M50 13.7 L25 28.8 L21.2 33.7 L21.2 72.9 L42.6 85.7 L50 86.9 L57.4 85.7 L78.8 72.9 L78.8 33.7 L75 28.8 Z' fill='%235ee7d6'/%3E%3Cpath d='M40.9 30.1 L41 48.7 L60 30.1 L67.2 34.3 L54.7 46.6 L67.3 59 L67.3 68.2 L59.2 73 L59 62.1 L49 52.3 L41 60.1 L41 73 L32.7 68.2 L32.7 34.9 Z' fill='%235ee7d6'/%3E%3C/svg%3E" />
   <style>
-    @font-face { font-family: 'KrimsDisplay'; src: url('/fonts/KrimsDisplay-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: 'KrimsDisplay'; src: url('/fonts/KrimsDisplay-Bold.ttf') format('truetype'); font-weight: 700 900; font-display: swap; }
+    :root {
+      color-scheme: dark;
+      --bg: #06090e;
+      --surface: #0c121b;
+      --surface-2: #111926;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(94, 231, 214, 0.36);
+      --text: #eef3f9;
+      --muted: #8494aa;
+      --cyan: #5ee7d6;
+      --blue: #00b4f0;
+      --green: #3ddc97;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+        radial-gradient(ellipse 65% 42% at 50% -10%, rgba(0,180,240,0.16), transparent);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+      color: var(--text);
       min-height: 100vh;
-      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,242,255,0.09) 0%, #05070e 70%);
-      color: #f8fafc;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .topbar {
-      max-width: 1200px; margin: 0 auto; padding: 20px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 9, 14, 0.84);
+      backdrop-filter: blur(14px);
     }
-    .brand { display: flex; align-items: center; gap: 12px; color: #fff; font-family: 'KrimsDisplay', 'Orbitron', sans-serif; font-size: 1.2rem; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; }
-    .nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    .nav a { color: #94a3b8; font-size: 0.92rem; font-weight: 600; }
-    .nav a:hover, .nav a.active { color: #00f2ff; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
-    .eyebrow { font-family: 'Orbitron', sans-serif; font-size: 0.78rem; letter-spacing: 3px; color: #00f2ff; text-transform: uppercase; margin-bottom: 10px; display: inline-block; }
-    h1 { font-family: 'KrimsDisplay', 'Orbitron', sans-serif; font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: 12px; }
-    h2 { font-family: 'KrimsDisplay', 'Orbitron', sans-serif; }
-    .lead { color: #94a3b8; font-size: 1.05rem; max-width: 700px; line-height: 1.6; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; margin-top: 28px; }
+    .nav { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.94rem; letter-spacing: 0.08em; }
+    .brand svg { width: 26px; height: 26px; color: var(--cyan); filter: drop-shadow(0 0 6px rgba(0,229,255,0.5)); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.86rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      color: var(--text); border: 1px solid var(--border); background: var(--surface);
+      transition: border-color 140ms ease;
+    }
+    .nav-cta:hover { border-color: var(--border-hi); color: var(--cyan); }
+    .hero { padding: 68px 0 40px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; color: var(--cyan); font-weight: 600;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      margin-bottom: 20px; letter-spacing: 0.03em;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+      font-weight: 900; letter-spacing: -0.04em; line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 600px; margin: 0 auto 28px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 22px; border-radius: 10px;
+      font-size: 0.92rem; font-weight: 700; transition: all 150ms ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #04101a; box-shadow: 0 8px 24px rgba(0,180,240,0.22); }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--border-hi); }
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--surface); overflow: hidden; margin: 16px 0 44px;
+    }
+    .metric { padding: 18px; border-right: 1px solid var(--border); text-align: center; }
+    .metric:last-child { border-right: none; }
+    .metric-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .metric-val { font-size: 1.15rem; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sec-head a { font-size: 0.82rem; color: var(--cyan); font-weight: 600; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
     .card {
-      background: rgba(13, 18, 32, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 26px;
-      display: flex; flex-direction: column; gap: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      transition: transform 160ms ease, border-color 160ms ease;
+      padding: 22px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: border-color 150ms ease, transform 150ms ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(0,242,255,0.4); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.14); color: #f8fafc; background: rgba(255,255,255,0.04); }
-    .btn.primary { background: #00f2ff; color: #05070e; border-color: #00f2ff; }
-    .pill { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; }
-    .footer { max-width: 1200px; margin: 0 auto; padding: 26px 24px 44px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: #64748b; font-size: 0.88rem; }
+    .card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 56px; }
+    .chip {
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
+      padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 44px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a:hover { color: var(--text); }
+    @media (max-width: 820px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
   </style>
-  <link rel="canonical" href="https://www.krims-code.net/projects/krims-code-ai" />
 </head>
 <body>
-  
-  <header class="topbar">
-    <a class="brand" href="/">
-      <img src="/logo.png" alt="Krims Code AI" />
-      <span>KRIMS CODE</span>
-    </a>
-    <nav class="nav">
-      <a href="/">Home</a>
-      <a href="https://builder.krims-code.net/">Server Builder</a>
-      <a href="/videos">Videos</a>
-      <a href="/projects" class="active">Projects</a>
-      <a href="/portfolio">Portfolio</a>
-      <a href="https://dash.krims-code.net/">Dashboard</a>
-    </nav>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M50 8.3 L78.2 25.4 L83.3 31.8 L83.3 75.5 L59 90.1 L50 91.6 L41 90.1 L16.7 75.5 L16.7 31.8 L21.8 25.4 Z M50 13.7 L25 28.8 L21.2 33.7 L21.2 72.9 L42.6 85.7 L50 86.9 L57.4 85.7 L78.8 72.9 L78.8 33.7 L75 28.8 Z" fill="currentColor"/>
+          <path d="M40.9 30.1 L41 48.7 L60 30.1 L67.2 34.3 L54.7 46.6 L67.3 59 L67.3 68.2 L59.2 73 L59 62.1 L49 52.3 L41 60.1 L41 73 L32.7 68.2 L32.7 34.9 Z" fill="currentColor"/>
+        </svg>
+        <span>KRIMS CODE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects">All Projects</a>
+        <a href="/projects/kryloclient">Krylo Client</a>
+        <a href="/videos">Videos</a>
+        <a href="https://dash.krims-code.net/">Dashboard</a>
+      </nav>
+      <a class="nav-cta" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord HQ &rarr;</a>
+    </div>
   </header>
-  <main class="wrap">
-    <div class="eyebrow" style="color:#00f2ff;">DISCORD BOT • 58 GROUPED COMMANDS</div>
-    <h1>Krims Code AI™</h1>
-    <p class="lead">All-in-one AI Discord bot with 0–100 Security Audit, 4-Step Wizard, 7 Animated Bot Emojis, Smart AI Tickets, RPG & Economy.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
-      <a class="btn primary" href="https://www.krims-code.net" target="_blank" rel="noreferrer">Open Dashboard</a>
-      <a class="btn" href="/projects">← All Projects</a>
-    </div>
 
-    <div class="grid" style="margin-top:34px;">
-      <article class="card">
-        <h2 style="font-size:1.25rem;color:#00f2ff;">Key Highlights</h2>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;color:#e2e8f0;font-size:0.95rem;">
-          <li>• 0–100 Server Security Audit & Auto-Fix</li><li>• 4-Step Security Wizard + Condensed View</li><li>• Smart AI Support Tickets & Web Transcripts</li><li>• RPG, PvP, Staking, Counting & JTC Voice</li>
-        </ul>
-      </article>
-      <article class="card">
-        <h2 style="font-size:1.25rem;color:#00f2ff;">Tech Stack &amp; Link</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <span class="pill">Discord.js v14</span><span class="pill">Neon Cloud Postgres + SQLite</span><span class="pill">Gemini / Multi-Model AI</span><span class="pill">shards.krims-code.net</span>
-        </div>
-        <div style="margin-top:auto;padding-top:14px;color:#94a3b8;font-size:0.88rem;">
-          Direct URL: <span style="font-family:'JetBrains Mono',monospace;color:#00f2ff;">https://www.krims-code.net/projects/krims-code-ai</span>
-        </div>
-      </article>
-    </div>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Discord Bot • 58 Commands</div>
+      <h1>Krims Code AI™</h1>
+      <p class="lead">All-in-one AI Discord bot featuring a 0–100 Security Audit, 4-Step Setup Wizard, Smart AI Tickets, AutoMod, Leveling, RPG, and Economy.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.krims-code.net" target="_blank" rel="noopener">Open Dashboard</a>
+        <a class="btn btn-ghost" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Join Discord HQ</a>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric"><div class="metric-label">Commands</div><div class="metric-val">58 Grouped</div></div>
+      <div class="metric"><div class="metric-label">Category</div><div class="metric-val">Discord Bot</div></div>
+      <div class="metric"><div class="metric-label">Security</div><div class="metric-val">0–100 Audit</div></div>
+      <div class="metric"><div class="metric-label">Status</div><div class="metric-val">Online</div></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Key Features</h2>
+        <a href="/projects">&larr; Back to All Projects</a>
+      </div>
+      <div class="grid-3">
+        <article class="card"><h3>Security &amp; AutoMod</h3><p>0–100 Security Audit, anti-raid, anti-spam, invite filtering, and automated moderation.</p></article>
+        <article class="card"><h3>Smart AI Tickets</h3><p>Context-aware ticket workflows with transcripts, claiming, and instant staff routing.</p></article>
+        <article class="card"><h3>Economy &amp; RPG</h3><p>XP leveling, daily rewards, custom shop, inventory, and server leaderboards.</p></article>
+      </div>
+      <div class="chips">
+        <span class="chip">Discord.js</span>
+        <span class="chip">AI Tickets</span>
+        <span class="chip">AutoMod</span>
+        <span class="chip">Security Audit</span>
+        <span class="chip">Leveling</span>
+        <span class="chip">Economy</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>Krims Code Studio &bull; Built &amp; Owned by Krylo</span>
+      <div class="foot-links">
+        <a href="/projects">All Projects</a>
+        <a href="/projects/kryloclient">Krylo Client</a>
+        <a href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord HQ</a>
+      </div>
+    </footer>
   </main>
-  
-  <footer class="footer">
-    <span>Krims Code Studio &bull; Built &amp; Owned by Krylo</span>
-    <span><a href="/projects">All Projects</a> &bull; <a href="/videos">Trailers</a> &bull; <a href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noreferrer">Discord HQ</a></span>
-  </footer>
   <script src="/bgMusic.js" defer></script>
 </body>
 </html>
