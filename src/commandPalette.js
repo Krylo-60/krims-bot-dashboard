@@ -135,13 +135,6 @@
   `;
   document.body.appendChild(overlay);
 
-  const isMac = /Mac|iPod|iPhone|iPad/i.test(navigator.platform || '');
-  const hint = document.createElement('button');
-  hint.id = 'krims-cmdk-hint';
-  hint.type = 'button';
-  hint.innerHTML = `<span>Quick Jump</span><span class="krims-cmdk-kbd">${isMac ? '⌘K' : 'Ctrl+K'}</span>`;
-  document.body.appendChild(hint);
-
   // Unified personalized Krims Ecosystem Footer across all pages & subdomains
   if (!document.getElementById('krims-eco-footer')) {
     const ecoFooter = document.createElement('div');
@@ -217,7 +210,6 @@
   }
 
   window.openKrimsPalette = openPalette;
-  hint.addEventListener('click', openPalette);
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closePalette();
   });
