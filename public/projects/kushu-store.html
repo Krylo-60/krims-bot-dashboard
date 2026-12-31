@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kushu Store — Free Beta Cosmetics</title>
+  <meta name="description" content="Explore the Kushu Client Cosmetics Store — capes, badges, wings, and partner exclusives. 100% free during Beta!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/projects/kushu-logo.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050914;
+      --surface: #0b1224;
+      --surface-2: #0f1933;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(56, 189, 248, 0.45);
+      --text: #eef3f9;
+      --muted: #8a9ab5;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --green: #3ddc97;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+        radial-gradient(ellipse 65% 45% at 50% -10%, rgba(37,99,235,0.28), transparent);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 9, 20, 0.86);
+      backdrop-filter: blur(14px);
+    }
+    .nav { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.94rem; letter-spacing: 0.08em; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.86rem; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .pill-free {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      color: var(--green); border: 1px solid rgba(61,220,151,0.32); background: rgba(61,220,151,0.1);
+    }
+
+    .hero { padding: 64px 0 36px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--green); letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 5px 13px; border-radius: 999px;
+      border: 1px solid rgba(61,220,151,0.28); background: rgba(61,220,151,0.08);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.04em; line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .grad {
+      background: linear-gradient(135deg, #60a5fa, #38bdf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 580px; margin: 0 auto; }
+
+    /* Tabs */
+    .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 34px 0 28px; }
+    .tab {
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      transition: all 140ms ease;
+    }
+    .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+    .tab.active { background: linear-gradient(135deg, var(--blue), #0ea5e9); color: #fff; border-color: transparent; }
+
+    /* Grid */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 56px; }
+    .item {
+      border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface); overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    .item:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+    .preview {
+      height: 140px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, rgba(37,99,235,0.28), #070d1f 75%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge-rarity {
+      position: absolute; top: 10px; right: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.64rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(5,9,20,0.75); border: 1px solid rgba(56,189,248,0.3); color: var(--sky);
+    }
+    .cape {
+      width: 58px; height: 92px; border-radius: 6px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .orb {
+      width: 68px; height: 68px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.9rem; box-shadow: 0 0 28px rgba(56,189,248,0.45);
+    }
+    .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .cat { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--sky); text-transform: uppercase; }
+    .body h3 { font-size: 1.02rem; }
+    .body p { font-size: 0.8rem; color: var(--muted); flex: 1; }
+    .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+    .price { font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; font-weight: 700; color: var(--green); }
+    .claim-btn {
+      padding: 7px 13px; border-radius: 8px; border: none; cursor: pointer;
+      font-size: 0.78rem; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, var(--blue), #0ea5e9);
+      transition: filter 140ms ease;
+    }
+    .claim-btn:hover { filter: brightness(1.1); }
+    .claim-btn.claimed { background: rgba(61,220,151,0.18); color: var(--green); border: 1px solid rgba(61,220,151,0.4); }
+
+    /* Info Box */
+    .note {
+      padding: 20px 24px; border-radius: 16px;
+      border: 1px solid rgba(56,189,248,0.25); background: rgba(37,99,235,0.08);
+      text-align: center; font-size: 0.88rem; color: #dbeafe; margin-bottom: 52px;
+    }
+    .note a { color: var(--sky); font-weight: 700; text-decoration: underline; }
+
+    /* Modal */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(3, 6, 14, 0.8); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      max-width: 430px; width: 100%; border-radius: 18px;
+      border: 1px solid var(--border-hi); background: var(--surface);
+      padding: 28px; text-align: center;
+    }
+    .modal h3 { font-size: 1.35rem; margin-bottom: 10px; }
+    .modal p { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-ghost {
+      padding: 9px 18px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 44px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--muted);
+    }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/projects/kushu-client">
+        <img src="/projects/kushu-logo.png" alt="Kushu Client" style="width:28px;height:28px;object-fit:contain;" />
+        <span>KUSHU STORE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/projects/kushu-client">Client</a>
+        <a href="/projects/kushu-store" class="active">Store</a>
+        <a href="/projects/kushu-client#downloads">Modpacks</a>
+        <a href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <span class="pill-free">Beta &bull; All Free</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Founding Beta Drop &bull; No Payment Required</div>
+      <h1>Kushu <span class="grad">Cosmetics Store</span></h1>
+      <p>Capes, badges, wings, and partner exclusives — <strong>100% free during beta</strong> while we finish the Kushu Client mod &amp; launcher.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-cat="all">All (8)</button>
+      <button class="tab" data-cat="capes">Capes</button>
+      <button class="tab" data-cat="badges">Badges</button>
+      <button class="tab" data-cat="wings">Wings</button>
+      <button class="tab" data-cat="partner">Partner Exclusives</button>
+    </div>
+
+    <div class="grid" id="store-grid">
+      <article class="item" data-cat="capes">
+        <div class="preview">
+          <span class="badge-rarity">Founding</span>
+          <div class="cape" style="background:linear-gradient(160deg,#2563eb,#06b6d4);">
+            <img src="/projects/kushu-logo.png" alt="" style="width:36px;height:36px;object-fit:contain;" />
+          </div>
+        </div>
+        <div class="body">
+          <span class="cat">Cape</span>
+          <h3>Electric Kushu Cape</h3>
+          <p>Signature blue gradient cape with the glowing K emblem.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Electric Kushu Cape">Claim Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="capes">
+        <div class="preview">
+          <span class="badge-rarity">Beta</span>
+          <div class="cape" style="background:linear-gradient(160deg,#050914,#1d4ed8 65%,#38bdf8);">
+            <span style="font-size:1.3rem;">&#10022;</span>
+          </div>
+        </div>
+        <div class="body">
+          <span class="cat">Cape</span>
+          <h3>Midnight Spark Cape</h3>
+          <p>Deep obsidian fade with a crisp four-point star cutout.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Midnight Spark Cape">Claim Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="badges">
+        <div class="preview">
+          <span class="badge-rarity">Founding</span>
+          <div class="orb" style="background:linear-gradient(135deg,#2563eb,#38bdf8);">
+            <img src="/projects/kushu-logo.png" alt="" style="width:42px;height:42px;object-fit:contain;" />
+          </div>
+        </div>
+        <div class="body">
+          <span class="cat">Badge</span>
+          <h3>Founding K Badge</h3>
+          <p>Shows next to your name inside Kushu Client &amp; Tab list.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Founding K Badge">Claim Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="badges">
+        <div class="preview">
+          <span class="badge-rarity">Beta</span>
+          <div class="orb" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">&#9889;</div>
+        </div>
+        <div class="body">
+          <span class="cat">Badge</span>
+          <h3>Beta Tester Bolt</h3>
+          <p>Exclusive early-supporter bolt for day-one players.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Beta Tester Bolt">Claim Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="wings">
+        <div class="preview">
+          <span class="badge-rarity">Limited</span>
+          <div class="orb" style="background:linear-gradient(135deg,#1e3a8a,#38bdf8);">&#129419;</div>
+        </div>
+        <div class="body">
+          <span class="cat">Wings</span>
+          <h3>Crystal Shard Wings</h3>
+          <p>Sleek translucent electric-blue angled wings.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Crystal Shard Wings">Claim Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="wings">
+        <div class="preview">
+          <span class="badge-rarity">Beta</span>
+          <div class="orb" style="background:linear-gradient(135deg,#0f172a,#2563eb);">&#10024;</div>
+        </div>
+        <div class="body">
+          <span class="cat">Wings</span>
+          <h3>Frost Aura Wings</h3>
+          <p>Clean icy glow wings designed for dark &amp; light shaders.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Frost Aura Wings">Claim Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="partner">
+        <div class="preview">
+          <span class="badge-rarity">Partner</span>
+          <div class="cape" style="background:linear-gradient(160deg,#0284c7,#0ea5e9,#38bdf8);">
+            <span style="font-size:1.3rem;">&#129309;</span>
+          </div>
+        </div>
+        <div class="body">
+          <span class="cat">Partner Exclusive</span>
+          <h3>Custom Server Cape</h3>
+          <p>Branded cape with your Minecraft server&rsquo;s own colors &amp; logo.</p>
+          <div class="foot">
+            <span class="price">PARTNER</span>
+            <button class="claim-btn" data-name="Custom Server Cape">Apply Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="partner">
+        <div class="preview">
+          <span class="badge-rarity">Partner</span>
+          <div class="orb" style="background:linear-gradient(135deg,#4f46e5,#38bdf8);">&#127775;</div>
+        </div>
+        <div class="body">
+          <span class="cat">Partner Exclusive</span>
+          <h3>Creator Crown &amp; Cape</h3>
+          <p>Custom cosmetic set for approved YouTube, TikTok &amp; Twitch partners.</p>
+          <div class="foot">
+            <span class="price">PARTNER</span>
+            <button class="claim-btn" data-name="Creator Crown &amp; Cape">Apply Free</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="note">
+      <strong>No card, no checkout!</strong> Everything in Beta is <strong>$0</strong>. Cosmetics unlock automatically once the Kushu Client in-game mod ships &mdash; reserve yours now via <a href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Kushu Client Discord</a>!
+    </div>
+
+    <footer>
+      <span>&copy; 2026 Kushu Client (Krishiv P B). Not affiliated with Mojang AB or Microsoft.</span>
+      <div style="display:flex;gap:18px;">
+        <a href="/projects/kushu-client">Kushu Client</a>
+        <a href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Discord</a>
+        <a href="/projects">All Projects</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-bg" id="claim-modal">
+    <div class="modal">
+      <h3 id="modal-title">Cosmetic Reserved!</h3>
+      <p id="modal-text">Open a quick ticket in the Kushu Client Discord with your Minecraft username to claim this free Founding Beta cosmetic.</p>
+      <div class="modal-actions">
+        <a class="claim-btn" href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener" style="padding:9px 18px;font-size:0.84rem;">Open Discord &rarr;</a>
+        <button class="btn-ghost" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const items = document.querySelectorAll('#store-grid .item');
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.classList.remove('active'));
+        t.classList.add('active');
+        const cat = t.dataset.cat;
+        items.forEach((el) => {
+          el.style.display = cat === 'all' || el.dataset.cat === cat ? '' : 'none';
+        });
+      });
+    });
+
+    const modal = document.getElementById('claim-modal');
+    const mTitle = document.getElementById('modal-title');
+    const mText = document.getElementById('modal-text');
+    document.querySelectorAll('.claim-btn[data-name]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const isPartner = btn.closest('.item').dataset.cat === 'partner';
+        mTitle.textContent = isPartner ? 'Partner Cosmetic: ' + name : 'Reserved: ' + name;
+        mText.textContent = isPartner
+          ? 'Apply in #apply-partner (or click Partner Application in #help) on our Discord — cosmetics-only, free for approved partners!'
+          : 'Open a Support Ticket in #help on the Kushu Client Discord with your Minecraft username to lock in this free Founding Beta item!';
+        btn.textContent = isPartner ? 'Apply Open' : 'Reserved ✓';
+        btn.classList.add('claimed');
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  </script>
+</body>
+</html>
