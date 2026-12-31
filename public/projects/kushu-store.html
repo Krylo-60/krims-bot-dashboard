@@ -88,7 +88,7 @@
     .tab.active { background: linear-gradient(135deg, var(--blue), #0ea5e9); color: #fff; border-color: transparent; }
 
     /* Grid */
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 56px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 56px; max-width: 920px; margin-left: auto; margin-right: auto; }
     .item {
       border: 1px solid var(--border); border-radius: 16px;
       background: var(--surface); overflow: hidden;
@@ -198,11 +198,9 @@
     </section>
 
     <div class="tabs">
-      <button class="tab active" data-cat="all">All (8)</button>
-      <button class="tab" data-cat="capes">Capes</button>
-      <button class="tab" data-cat="badges">Badges</button>
-      <button class="tab" data-cat="wings">Wings</button>
-      <button class="tab" data-cat="partner">Partner Exclusives</button>
+      <button class="tab active" data-cat="all">All (3)</button>
+      <button class="tab" data-cat="capes">Capes (2)</button>
+      <button class="tab" data-cat="badges">Badges (1)</button>
     </div>
 
     <div class="grid" id="store-grid">
@@ -256,88 +254,6 @@
           <div class="foot">
             <span class="price">FREE</span>
             <button class="claim-btn" data-name="Founding K Badge">Claim Free</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="item" data-cat="badges">
-        <div class="preview">
-          <span class="badge-rarity">Beta</span>
-          <div class="orb" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">&#9889;</div>
-        </div>
-        <div class="body">
-          <span class="cat">Badge</span>
-          <h3>Beta Tester Bolt</h3>
-          <p>Exclusive early-supporter bolt for day-one players.</p>
-          <div class="foot">
-            <span class="price">FREE</span>
-            <button class="claim-btn" data-name="Beta Tester Bolt">Claim Free</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="item" data-cat="wings">
-        <div class="preview">
-          <span class="badge-rarity">Limited</span>
-          <div class="orb" style="background:linear-gradient(135deg,#1e3a8a,#38bdf8);">&#129419;</div>
-        </div>
-        <div class="body">
-          <span class="cat">Wings</span>
-          <h3>Crystal Shard Wings</h3>
-          <p>Sleek translucent electric-blue angled wings.</p>
-          <div class="foot">
-            <span class="price">FREE</span>
-            <button class="claim-btn" data-name="Crystal Shard Wings">Claim Free</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="item" data-cat="wings">
-        <div class="preview">
-          <span class="badge-rarity">Beta</span>
-          <div class="orb" style="background:linear-gradient(135deg,#0f172a,#2563eb);">&#10024;</div>
-        </div>
-        <div class="body">
-          <span class="cat">Wings</span>
-          <h3>Frost Aura Wings</h3>
-          <p>Clean icy glow wings designed for dark &amp; light shaders.</p>
-          <div class="foot">
-            <span class="price">FREE</span>
-            <button class="claim-btn" data-name="Frost Aura Wings">Claim Free</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="item" data-cat="partner">
-        <div class="preview">
-          <span class="badge-rarity">Partner</span>
-          <div class="cape" style="background:linear-gradient(160deg,#0284c7,#0ea5e9,#38bdf8);">
-            <span style="font-size:1.3rem;">&#129309;</span>
-          </div>
-        </div>
-        <div class="body">
-          <span class="cat">Partner Exclusive</span>
-          <h3>Custom Server Cape</h3>
-          <p>Branded cape with your Minecraft server&rsquo;s own colors &amp; logo.</p>
-          <div class="foot">
-            <span class="price">PARTNER</span>
-            <button class="claim-btn" data-name="Custom Server Cape">Apply Free</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="item" data-cat="partner">
-        <div class="preview">
-          <span class="badge-rarity">Partner</span>
-          <div class="orb" style="background:linear-gradient(135deg,#4f46e5,#38bdf8);">&#127775;</div>
-        </div>
-        <div class="body">
-          <span class="cat">Partner Exclusive</span>
-          <h3>Creator Crown &amp; Cape</h3>
-          <p>Custom cosmetic set for approved YouTube, TikTok &amp; Twitch partners.</p>
-          <div class="foot">
-            <span class="price">PARTNER</span>
-            <button class="claim-btn" data-name="Creator Crown &amp; Cape">Apply Free</button>
           </div>
         </div>
       </article>
