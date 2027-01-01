@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keshav Store — Free Beta Cosmetics</title>
+  <meta name="description" content="Explore the Keshav Client Cosmetics Store — HD capes &amp; founding badges. 100% free during Beta!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/projects/keshav-logo.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060a12;
+      --surface: #0c1322;
+      --surface-hi: #121c31;
+      --line: rgba(148, 168, 196, 0.14);
+      --line-hi: rgba(56, 189, 248, 0.5);
+      --text: #f1f5f9;
+      --muted: #94a8c4;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --green: #34d399;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: rgba(37, 99, 235, 0.45); color: #fff; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 75% 40% at 50% -18%, rgba(37, 99, 235, 0.22), transparent),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; text-wrap: balance; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: rgba(6, 10, 18, 0.88);
+      backdrop-filter: blur(14px);
+    }
+    .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.94rem; letter-spacing: 0.06em; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.88rem; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .pill-free {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      color: var(--green); border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.1);
+    }
+
+    .hero {
+      padding: 60px 0 30px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 3.4rem);
+      font-weight: 700; letter-spacing: -0.035em; line-height: 1.05;
+      margin-bottom: 10px;
+    }
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 56ch; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      transition: all 150ms var(--ease);
+    }
+    .tab:hover { color: var(--text); border-color: rgba(148, 168, 196, 0.35); }
+    .tab.active { background: var(--text); color: #060a12; border-color: var(--text); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      margin: 26px 0 44px;
+    }
+    .item {
+      border: 1px solid var(--line); border-radius: 16px;
+      background: var(--surface); overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+    }
+    .item:hover { border-color: var(--line-hi); transform: translateY(-2px); }
+    .preview {
+      height: 168px; display: flex; align-items: center; justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.2), #070d1b 78%);
+      border-bottom: 1px solid var(--line);
+    }
+    .rarity {
+      position: absolute; top: 12px; right: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.66rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(6, 10, 18, 0.8); border: 1px solid rgba(56, 189, 248, 0.28); color: var(--sky);
+    }
+    .cape {
+      width: 64px; height: 102px; border-radius: 6px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .orb {
+      width: 76px; height: 76px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+    .body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .cat { font-size: 0.72rem; font-weight: 700; color: var(--sky); text-transform: uppercase; letter-spacing: 0.05em; }
+    .body h3 { font-size: 1.12rem; letter-spacing: -0.015em; }
+    .body p { font-size: 0.86rem; color: var(--muted); flex: 1; }
+    .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; gap: 10px; }
+    .price { font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; font-weight: 700; color: var(--green); }
+    .claim-btn {
+      padding: 8px 15px; border-radius: 9px; border: none; cursor: pointer;
+      font-size: 0.82rem; font-weight: 700; color: #fff;
+      background: var(--blue);
+      transition: background 150ms var(--ease);
+    }
+    .claim-btn:hover { background: #1d4ed8; }
+    .claim-btn.claimed { background: rgba(52, 211, 153, 0.14); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+
+    .note {
+      padding: 18px 22px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-size: 0.9rem; color: var(--muted); margin-bottom: 56px;
+    }
+    .note strong { color: var(--text); }
+    .note a { color: var(--sky); font-weight: 600; text-underline-offset: 4px; text-decoration: underline; }
+
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(4, 7, 14, 0.82); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      max-width: 440px; width: 100%; border-radius: 16px;
+      border: 1px solid var(--line-hi); background: var(--surface);
+      padding: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal h3 { font-size: 1.35rem; margin-bottom: 10px; }
+    .modal p { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost {
+      padding: 9px 18px; border-radius: 9px; font-size: 0.84rem; font-weight: 600;
+      border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--line-hi); }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 44px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px; font-size: 0.84rem; color: var(--muted);
+    }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/projects/keshav-client">
+        <img src="/projects/keshav-logo.png" alt="Keshav Client" style="width:26px;height:26px;object-fit:contain;" />
+        <span>KESHAV STORE</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/projects">Projects</a>
+        <a href="/projects/keshav-client">Client</a>
+        <a href="/projects/keshavmc">KeshavMC</a>
+        <a href="/projects/keshav-store" class="active">Store</a>
+        <a href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <span class="pill-free">All Free in Beta</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Keshav Cosmetics Store</h1>
+        <p>Founding Beta capes and badges — <strong>100% free</strong> while we finish the Keshav Client desktop launcher. Switch capes in-game with <code>/keshav cape</code>.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-cat="all">All (3)</button>
+        <button class="tab" data-cat="capes">Capes (2)</button>
+        <button class="tab" data-cat="badges">Badges (1)</button>
+      </div>
+    </section>
+
+    <div class="grid" id="store-grid">
+      <article class="item" data-cat="capes">
+        <div class="preview">
+          <span class="rarity">Founding</span>
+          <div class="cape" style="background:linear-gradient(160deg,#2563eb,#06b6d4);">
+            <img src="/projects/keshav-logo.png" alt="" style="width:38px;height:38px;object-fit:contain;" />
+          </div>
+        </div>
+        <div class="body">
+          <span class="cat">Cape</span>
+          <h3>Electric Keshav Cape</h3>
+          <p>Signature blue gradient cape featuring the centered K emblem.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Electric Keshav Cape">Claim Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="capes">
+        <div class="preview">
+          <span class="rarity">Beta</span>
+          <div class="cape" style="background:linear-gradient(160deg,#050914,#1d4ed8 65%,#38bdf8);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
+          </div>
+        </div>
+        <div class="body">
+          <span class="cat">Cape</span>
+          <h3>Midnight Spark Cape</h3>
+          <p>Deep obsidian fade with a crisp four-point star emblem.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Midnight Spark Cape">Claim Free</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="item" data-cat="badges">
+        <div class="preview">
+          <span class="rarity">Founding</span>
+          <div class="orb" style="background:linear-gradient(135deg,#2563eb,#38bdf8);">
+            <img src="/projects/keshav-logo.png" alt="" style="width:44px;height:44px;object-fit:contain;" />
+          </div>
+        </div>
+        <div class="body">
+          <span class="cat">Badge</span>
+          <h3>Founding K Badge</h3>
+          <p>Displays next to your name inside Keshav Client and Tab list.</p>
+          <div class="foot">
+            <span class="price">FREE</span>
+            <button class="claim-btn" data-name="Founding K Badge">Claim Free</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="note">
+      <span><strong>No card, no checkout.</strong> Want to preview capes on your own skin in 3D first?</span>
+      <a href="/projects/keshavmc">Open KeshavMC 3D Preview &rarr;</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2027 Keshav Client (Krishiv P B). Not affiliated with Mojang AB or Microsoft.</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="/projects/keshav-client">Keshav Client</a>
+        <a href="/projects/keshavmc">KeshavMC</a>
+        <a href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Discord</a>
+        <a href="/projects">All Projects</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-bg" id="claim-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title">Cosmetic Reserved</h3>
+      <p id="modal-text">Open a quick ticket in the Keshav Client Discord with your Minecraft username to claim this free Founding Beta cosmetic.</p>
+      <div class="modal-actions">
+        <a class="claim-btn" href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Open Discord &rarr;</a>
+        <button class="btn-ghost" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const items = document.querySelectorAll('#store-grid .item');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.classList.remove('active'));
+      t.classList.add('active');
+      const cat = t.dataset.cat;
+      items.forEach((el) => { el.style.display = cat === 'all' || el.dataset.cat === cat ? '' : 'none'; });
+    }));
+
+    const modal = document.getElementById('claim-modal');
+    const mTitle = document.getElementById('modal-title');
+    const mText = document.getElementById('modal-text');
+    document.querySelectorAll('.claim-btn[data-name]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        mTitle.textContent = 'Reserved: ' + name;
+        mText.textContent = 'Open a Support Ticket in #help on the Keshav Client Discord with your Minecraft username — or grab the Keshav Cosmetics mod directly for free!';
+        btn.textContent = 'Reserved ✓';
+        btn.classList.add('claimed');
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+  </script>
+</body>
+</html>
