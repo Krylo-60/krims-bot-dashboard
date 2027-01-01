@@ -508,7 +508,7 @@
       if (!list.length) { wrap.style.display = 'none'; return; }
       wrap.style.display = 'block';
       box.innerHTML = list.map((x) =>
-        `<button class="recent-item" data-r="${x.username}"><img src="https://mc-heads.net/avatar/${x.uuid}/24" alt="" />${x.username}</button>`
+        `<button class="recent-item" data-r="${x.username}"><img src="https://vzge.me/face/32/${x.uuid.replace(/-/g, '')}" alt="" />${x.username}</button>`
       ).join('');
       box.querySelectorAll('.recent-item').forEach((el) => {
         el.addEventListener('click', () => lookupPlayer(el.dataset.r));
@@ -537,12 +537,12 @@
         document.getElementById('p-name').textContent = p.username;
         document.getElementById('p-uuid').textContent = uuid;
         document.getElementById('p-raw-uuid').textContent = rawUuid;
-        document.getElementById('skin-avatar').src = `https://mc-heads.net/avatar/${uuid}/128`;
-        document.getElementById('skin-body').src = `https://mc-heads.net/body/${uuid}/right`;
-        document.getElementById('mini-avatar').src = `https://mc-heads.net/head/${uuid}/100`;
-        document.getElementById('mini-bust').src = `https://mc-heads.net/player/${uuid}/100`;
-        document.getElementById('mini-raw').src = `https://mc-heads.net/skin/${uuid}`;
-        document.getElementById('download-skin').href = `https://mc-heads.net/download/${uuid}`;
+        document.getElementById('skin-avatar').src = `https://vzge.me/face/128/${rawUuid}`;
+        document.getElementById('skin-body').src = `https://vzge.me/full/384/${rawUuid}`;
+        document.getElementById('mini-avatar').src = `https://vzge.me/head/128/${rawUuid}`;
+        document.getElementById('mini-bust').src = `https://vzge.me/bust/128/${rawUuid}`;
+        document.getElementById('mini-raw').src = `https://vzge.me/skin/${rawUuid}`;
+        document.getElementById('download-skin').href = `https://vzge.me/skin/${rawUuid}`;
         document.getElementById('profile-result').style.display = 'grid';
         saveRecent(p.username, uuid);
       } catch {
