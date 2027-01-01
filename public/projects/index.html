@@ -3,355 +3,481 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects — Krims Code &amp; Krylo Ecosystem</title>
-  <meta name="description" content="Explore every Krylo & Krims Code project: Krylo Client, Krims Code AI, KrimsConfig 1.13.0, KryloPlus 2.7.1, KryloSMP, Automation Studio, Server Builder & Agent API." />
+  <title>Projects — Krims Code &amp; Keshav Client</title>
+  <meta name="description" content="Explore every Krims Code, Krylo & Keshav Client project: Keshav Client modpacks, KeshavMC 3D skin & cape lookup, Krims Code AI, KrimsConfig, KryloPlus, KryloSMP & more." />
   <link rel="canonical" href="https://www.krims-code.net/projects" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/logo.png" />
   <style>
-    @font-face { font-family: 'KrimsDisplay'; src: url('/fonts/KrimsDisplay-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: 'KrimsDisplay'; src: url('/fonts/KrimsDisplay-Bold.ttf') format('truetype'); font-weight: 700 900; font-display: swap; }
     :root {
       color-scheme: dark;
-      --bg: #06090e;
-      --surface: #0c121b;
-      --surface-2: #111926;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hi: rgba(94, 231, 214, 0.36);
-      --text: #eef3f9;
-      --muted: #8494aa;
-      --cyan: #5ee7d6;
-      --blue: #00b4f0;
-      --green: #3ddc97;
+      --bg: #060a12;
+      --surface: #0c1322;
+      --surface-hi: #121c31;
+      --line: rgba(148, 168, 196, 0.14);
+      --line-hi: rgba(56, 189, 248, 0.5);
+      --text: #f1f5f9;
+      --muted: #94a8c4;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --green: #34d399;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    h1, h2, h3, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; }
-    .brand { letter-spacing: 0.06em; }
+    ::selection { background: rgba(37, 99, 235, 0.45); color: #fff; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 999px; border: 2px solid var(--bg); }
     body {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
-        radial-gradient(ellipse 65% 42% at 50% -10%, rgba(0,180,240,0.16), transparent);
-      background-size: 48px 48px, 48px 48px, 100% 100%;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 42% at 50% -18%, rgba(37, 99, 235, 0.2), transparent),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 2px;
+    }
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', system-ui, sans-serif; text-wrap: balance; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* Nav */
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 30;
-      border-bottom: 1px solid var(--border);
-      background: rgba(6, 9, 14, 0.84);
+      border-bottom: 1px solid var(--line);
+      background: rgba(6, 10, 18, 0.88);
       backdrop-filter: blur(14px);
     }
     .nav {
-      height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.94rem; letter-spacing: 0.08em; }
-    .brand svg { width: 26px; height: 26px; color: var(--cyan); filter: drop-shadow(0 0 6px rgba(0,229,255,0.5)); }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.86rem; color: var(--muted); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.94rem; letter-spacing: 0.06em; }
+    .brand svg { width: 24px; height: 24px; color: var(--sky); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.88rem; color: var(--muted); }
+    .nav-links a { transition: color 160ms var(--ease); }
     .nav-links a:hover, .nav-links a.active { color: var(--text); }
     .nav-cta {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      color: var(--text); border: 1px solid var(--border); background: var(--surface);
-      transition: border-color 140ms ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+      color: var(--text); border: 1px solid var(--line); background: var(--surface);
+      transition: border-color 160ms var(--ease), background 160ms var(--ease);
     }
-    .nav-cta:hover { border-color: var(--border-hi); color: var(--cyan); }
+    .nav-cta:hover { border-color: var(--line-hi); background: var(--surface-hi); }
 
     /* Hero */
-    .hero { padding: 64px 0 36px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--cyan); margin-bottom: 14px;
+    .hero {
+      padding: 58px 0 34px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
     }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
     h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.2rem);
-      font-weight: 900; letter-spacing: -0.04em; line-height: 1.06;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.035em; line-height: 1.04;
       margin-bottom: 12px;
     }
-    .lead { color: var(--muted); font-size: 1.02rem; max-width: 600px; }
-
-    /* Controls */
-    .controls {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap; margin: 28px 0 24px;
-      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 58ch; }
+    .hero-meta {
+      display: flex; align-items: center; gap: 18px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted);
+      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
     }
+    .hero-meta strong { color: var(--text); font-weight: 600; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 6px; }
+
+    /* Featured Spotlight */
+    .spotlight {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px;
+      margin-bottom: 42px;
+    }
+    .spot-card {
+      padding: 28px; border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease), background 180ms var(--ease);
+    }
+    .spot-card:hover { border-color: var(--line-hi); transform: translateY(-2px); background: var(--surface-hi); }
+    .spot-card.primary {
+      background: linear-gradient(145deg, #0d1a36 0%, #0c1322 65%);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    .spot-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .spot-icon { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; }
+    .ver-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
+      color: var(--green); background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+    }
+    .ver-pill.sky {
+      color: var(--sky); background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    .spot-card h2 { font-size: 1.55rem; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .spot-card p { color: var(--muted); font-size: 0.94rem; max-width: 52ch; }
+    .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 40px; padding: 0 16px; border-radius: 9px;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-ghost { background: transparent; border-color: var(--line); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--line-hi); background: rgba(255, 255, 255, 0.04); }
+
+    /* Directory Controls */
+    .dir-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+      padding-bottom: 16px; margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dir-head h2 { font-size: 1.15rem; letter-spacing: -0.015em; margin-right: 12px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab {
-      font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.82rem; font-weight: 600;
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600;
       padding: 7px 14px; border-radius: 999px; cursor: pointer;
-      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      transition: all 140ms ease;
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      transition: all 150ms var(--ease);
     }
-    .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
-    .tab.active { background: var(--text); color: #05080d; border-color: var(--text); }
+    .tab:hover { color: var(--text); border-color: rgba(148, 168, 196, 0.35); }
+    .tab.active { background: var(--text); color: #060a12; border-color: var(--text); }
     .search {
-      height: 36px; width: 240px; max-width: 100%;
-      padding: 0 12px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.84rem;
-      outline: none; transition: border-color 140ms ease;
+      height: 38px; width: 240px; max-width: 100%;
+      padding: 0 13px; border-radius: 9px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.86rem;
+      transition: border-color 150ms var(--ease);
     }
-    .search:focus { border-color: var(--border-hi); }
-    .search::placeholder { color: var(--muted); }
+    .search::placeholder { color: #7f94b2; }
+    .search:focus { border-color: var(--line-hi); }
 
-    /* Grid */
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 64px; }
-    .card {
-      padding: 22px; border-radius: 14px;
-      border: 1px solid var(--border); background: var(--surface);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+    /* Compact Directory Rows */
+    .list {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+      margin-bottom: 64px;
     }
-    .card:hover { border-color: var(--border-hi); transform: translateY(-2px); background: #0e1520; }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .tag {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
-      color: var(--cyan); padding: 3px 8px; border-radius: 6px;
-      background: rgba(94, 231, 214, 0.09); border: 1px solid rgba(94, 231, 214, 0.16);
+    .row {
+      padding: 20px; border-radius: 13px;
+      border: 1px solid var(--line); background: var(--surface);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: border-color 160ms var(--ease), background 160ms var(--ease), transform 160ms var(--ease);
     }
-    .ver {
-      font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--muted);
+    .row:hover { border-color: var(--line-hi); background: var(--surface-hi); transform: translateY(-1px); }
+    .row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .row h3 { font-size: 1.06rem; letter-spacing: -0.015em; }
+    .row-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+    .row p { font-size: 0.88rem; color: var(--muted); max-width: 58ch; }
+    .row-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .cat-label { font-size: 0.74rem; font-weight: 600; color: var(--sky); }
+    .row-links { display: flex; gap: 12px; font-size: 0.82rem; font-weight: 600; }
+    .row-links a { color: var(--text); text-underline-offset: 4px; }
+    .row-links a:hover { color: var(--sky); text-decoration: underline; }
+    .row-links a.sec { color: var(--muted); }
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 36px 20px;
+      border: 1px dashed var(--line); border-radius: 13px; color: var(--muted);
+      display: none;
     }
-    .card h2 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 12px; margin-bottom: 6px; }
-    .card p { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
-    .card-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
-    .btn-sm {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 34px; padding: 0 13px; border-radius: 8px;
-      font-size: 0.8rem; font-weight: 600; transition: all 140ms ease;
-    }
-    .btn-sm.primary { background: var(--text); color: #05080d; }
-    .btn-sm.primary:hover { background: var(--cyan); }
-    .btn-sm.ghost { color: var(--muted); padding: 0 4px; }
-    .btn-sm.ghost:hover { color: var(--cyan); }
 
     footer {
-      border-top: 1px solid var(--border); padding: 28px 0 44px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-      font-size: 0.82rem; color: var(--muted);
+      border-top: 1px solid var(--line); padding: 28px 0 44px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px; font-size: 0.84rem; color: var(--muted);
     }
-    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
     footer a:hover { color: var(--text); }
 
-    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .nav-links { display: none; } .search { width: 100%; } }
+    @media (max-width: 860px) {
+      .spotlight, .list { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
       <a class="brand" href="/">
-        <img src="/logo.png" alt="Krims Code" style="width:28px;height:28px;border-radius:7px;" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+          <path d="M12 22V12M12 12L3 7M12 12l9-5"/>
+        </svg>
         <span>KRIMS CODE</span>
       </a>
-      <nav class="nav-links">
-        <a href="/">Home</a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="/projects" class="active">Projects</a>
-        <a href="https://builder.krims-code.net/">Server Builder</a>
-        <a href="/videos">Videos</a>
-        <a href="/portfolio">Portfolio</a>
-        <a href="https://dash.krims-code.net/">Dashboard</a>
+        <a href="/projects/kushu-client">Keshav Client</a>
+        <a href="/projects/keshavmc">KeshavMC</a>
+        <a href="/projects/kushu-store">Store</a>
       </nav>
-      <a class="nav-cta" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord HQ &rarr;</a>
+      <a class="nav-cta" href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Join Discord &rarr;</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow"><span class="dot"></span>Krims Code &amp; Krylo Ecosystem &bull; 13 Projects</div>
-      <h1>Built by Krylo</h1>
-      <p class="lead">Every Minecraft client, Fabric mod, Discord bot, automation studio, and developer API shipped by Krims Code.</p>
+      <div>
+        <h1>Project Directory</h1>
+        <p class="lead">Every Minecraft client, Fabric mod, lookup tool, Discord bot, and story built by Krishiv P B (Krylo) and Krims Code.</p>
+      </div>
+      <div class="hero-meta">
+        <span><span class="live-dot"></span><strong>13</strong> shipped</span>
+        <span><strong>$0</strong> free beta</span>
+      </div>
     </section>
 
-    <div class="controls">
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-cat="all">All (13)</button>
-        <button class="tab" data-cat="minecraft">Minecraft (6)</button>
-        <button class="tab" data-cat="discord">Discord (4)</button>
-        <button class="tab" data-cat="platform">APIs &amp; Tools (2)</button>
-        <button class="tab" data-cat="stories">Stories (1)</button>
-      </div>
-      <input id="project-search" class="search" type="search" placeholder="Filter projects..." aria-label="Filter projects" />
-    </div>
-
-    <div class="grid" id="project-grid">
-      <article class="card" data-cat="minecraft">
+    <section class="spotlight" aria-label="Featured projects">
+      <article class="spot-card primary">
         <div>
-          <div class="card-top"><span class="tag">Skins &amp; Lookup</span><span class="ver">Free Tool</span></div>
-          <h2>KeshavMC</h2>
-          <p>NameMC-style Minecraft lookup tool — check player UUIDs, download skins, preview Keshav HD capes &amp; check live server status.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/keshavmc">Open Lookup</a>
-          <a class="btn-sm ghost" href="/projects/kushu-store">Capes &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="minecraft">
-        <div>
-          <div class="card-top"><span class="tag">Modpacks &amp; Client</span><span class="ver">v1.0.0 Live</span></div>
+          <div class="spot-top">
+            <img class="spot-icon" src="/projects/kushu-logo.png" alt="Keshav Client" />
+            <span class="ver-pill">Modpacks v1.3.0 &bull; Capes v1.2.0</span>
+          </div>
           <h2>Keshav Client</h2>
-          <p>Free Fabric modpacks for 1.21.1, 1.21.11 &amp; 26.2 with Sodium, Lithium, Iris Shaders &amp; cosmetics-only partnerships. Launcher coming soon.</p>
+          <p>Verified Fabric modpacks for 1.21.1, 1.21.11 &amp; 26.2 with 65&ndash;71 FPS mods, Freelook, Simple Voice Chat, Iris shaders, and free HD capes.</p>
         </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/kushu-client">View Project</a>
-          <a class="btn-sm ghost" href="https://github.com/Krylo-60/KushuClient/releases/tag/v1.0.0" target="_blank" rel="noopener">Modpacks &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card" data-cat="stories">
-        <div>
-          <div class="card-top"><span class="tag">Novel</span><span class="ver">8 Chapters</span></div>
-          <h2>Krylo: The Unranked</h2>
-          <p>Read Krishiv P B&rsquo;s 8-chapter fantasy story online &mdash; complete with Table of Contents and a printable real-book layout.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/krylo-the-unranked">Read Book</a>
-          <a class="btn-sm ghost" href="/projects/krylo-the-unranked#ch1">Ch. 1 &rarr;</a>
+        <div class="actions">
+          <a class="btn btn-primary" href="/projects/kushu-client">Open Client Page</a>
+          <a class="btn btn-ghost" href="/projects/kushu-store">Free Capes Store</a>
         </div>
       </article>
 
-      <article class="card" data-cat="minecraft">
+      <article class="spot-card">
         <div>
-          <div class="card-top"><span class="tag">Minecraft Client</span><span class="ver">5 OS Builds</span></div>
-          <h2>Krylo Client</h2>
-          <p>Cross-platform custom Minecraft launcher with KrimsConfig 1.13.0, KryloPlus 2.7.1, Krylo K badges, and anti-spoof Discord RPC.</p>
+          <div class="spot-top">
+            <span class="ver-pill sky">3D SkinViewer</span>
+          </div>
+          <h2>KeshavMC Lookup</h2>
+          <p>Interactive 3D spinning skin &amp; official Mojang cape viewer, UUID copy, raw PNG downloads, Keshav cape previews, and live server status checks.</p>
         </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/kryloclient">View Project</a>
-          <a class="btn-sm ghost" href="https://github.com/Krylo-60/KryloClient/releases/tag/latest" target="_blank" rel="noopener">Download &rarr;</a>
+        <div class="actions">
+          <a class="btn btn-primary" href="/projects/keshavmc">Launch Lookup</a>
+          <a class="btn btn-ghost" href="/projects/keshavmc?player=KryloMCYT">Sample Profile</a>
         </div>
       </article>
+    </section>
 
-      <article class="card" data-cat="discord">
-        <div>
-          <div class="card-top"><span class="tag">Discord Bot</span><span class="ver">58 Commands</span></div>
-          <h2>Krims Code AI&trade;</h2>
-          <p>All-in-one AI Discord bot with 0&ndash;100 Security Audit, 4-Step Wizard, Smart AI Tickets, AutoMod, RPG &amp; Economy.</p>
+    <section aria-label="All projects">
+      <div class="dir-head">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <h2>All Projects</h2>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-cat="all">All (13)</button>
+            <button class="tab" data-cat="minecraft">Minecraft (6)</button>
+            <button class="tab" data-cat="discord">Discord (4)</button>
+            <button class="tab" data-cat="platform">APIs &amp; Tools (2)</button>
+            <button class="tab" data-cat="stories">Stories (1)</button>
+          </div>
         </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/krims-code-ai">View Project</a>
-          <a class="btn-sm ghost" href="https://www.krims-code.net" target="_blank" rel="noopener">Dashboard &rarr;</a>
-        </div>
-      </article>
+        <input id="project-search" class="search" type="search" placeholder="Search projects..." aria-label="Search projects" />
+      </div>
 
-      <article class="card" data-cat="minecraft">
-        <div>
-          <div class="card-top"><span class="tag">Minecraft Mod</span><span class="ver">v1.13.0</span></div>
-          <h2>KrimsConfig</h2>
-          <p>Electric-cyan configuration and HUD framework built across all 7 supported Minecraft versions from 1.8.9 to 26.4.1.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/krimsconfig">View Project</a>
-          <a class="btn-sm ghost" href="https://github.com/Krylo-60/KrimsConfig" target="_blank" rel="noopener">GitHub &rarr;</a>
-        </div>
-      </article>
+      <div class="list" id="project-grid">
+        <article class="row" data-cat="minecraft">
+          <div>
+            <div class="row-top"><h3>Keshav Client</h3><span class="row-meta">v1.3.0</span></div>
+            <p>Free Fabric modpacks (1.21.1 / 1.21.11 / 26.2) with 65&ndash;71 mods, HD capes &amp; upcoming Rust + Tauri launcher.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Minecraft</span>
+            <div class="row-links">
+              <a href="/projects/kushu-client">Open</a>
+              <a class="sec" href="https://github.com/Krylo-60/KeshavClient/releases/tag/v1.3.0" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card" data-cat="minecraft">
-        <div>
-          <div class="card-top"><span class="tag">Minecraft Mod</span><span class="ver">v2.7.1</span></div>
-          <h2>KryloPlus</h2>
-          <p>In-game companion mod with custom menus, live Krylo K nametag &amp; Tab badges, and anti-spoof server status reporting.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/kryloplus">View Project</a>
-          <a class="btn-sm ghost" href="https://github.com/Krylo-60/KryloPlus" target="_blank" rel="noopener">GitHub &rarr;</a>
-        </div>
-      </article>
+        <article class="row" data-cat="minecraft">
+          <div>
+            <div class="row-top"><h3>KeshavMC</h3><span class="row-meta">Live Tool</span></div>
+            <p>NameMC-style 3D spinning skin &amp; Mojang cape viewer, Keshav cape previews, UUID copy &amp; server checker.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Minecraft</span>
+            <div class="row-links">
+              <a href="/projects/keshavmc">Open</a>
+              <a class="sec" href="/projects/kushu-store">Store</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card" data-cat="minecraft">
-        <div>
-          <div class="card-top"><span class="tag">Minecraft SMP</span><span class="ver">Java + Bedrock</span></div>
-          <h2>KryloSMP Network</h2>
-          <p>Crossplay survival multiplayer network featuring custom economy, crates, DiscordSRV sync, and Krims Code AI integration.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/krylosmp">View Project</a>
-          <a class="btn-sm ghost" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord &rarr;</a>
-        </div>
-      </article>
+        <article class="row" data-cat="stories">
+          <div>
+            <div class="row-top"><h3>Krylo: The Unranked</h3><span class="row-meta">8 Chapters</span></div>
+            <p>Read Krishiv P B&rsquo;s 8-chapter fantasy novel online with a table of contents and printable book layout.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Story</span>
+            <div class="row-links">
+              <a href="/projects/krylo-the-unranked">Read</a>
+              <a class="sec" href="/projects/krylo-the-unranked#ch1">Ch. 1</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card" data-cat="platform">
-        <div>
-          <div class="card-top"><span class="tag">No-Code Studio</span><span class="ver">Phase 1</span></div>
-          <h2>Krims Automation Studio</h2>
-          <p>Visual workflow builder connecting Discord triggers, conditions, and automated actions across Krims Code AI and the web.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/automation-studio">View Project</a>
-          <a class="btn-sm ghost" href="https://www.krims-code.net/automations" target="_blank" rel="noopener">Launch &rarr;</a>
-        </div>
-      </article>
+        <article class="row" data-cat="discord">
+          <div>
+            <div class="row-top"><h3>Krims Code AI</h3><span class="row-meta">58 Commands</span></div>
+            <p>All-in-one Discord bot with 0&ndash;100 security audits, 4-step setup wizard, smart AI tickets, AutoMod &amp; RPG.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Discord</span>
+            <div class="row-links">
+              <a href="/projects/krims-code-ai">Details</a>
+              <a class="sec" href="https://www.krims-code.net" target="_blank" rel="noopener">Dashboard</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card" data-cat="discord">
-        <div>
-          <div class="card-top"><span class="tag">Discord Architect</span><span class="ver">Templates</span></div>
-          <h2>1-Click Server Builder</h2>
-          <p>Build full Discord servers with roles, categories, voice hubs &amp; Overwrite Mode &mdash; or clone templates via /export-template.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/server-builder">View Project</a>
-          <a class="btn-sm ghost" href="https://builder.krims-code.net" target="_blank" rel="noopener">Open &rarr;</a>
-        </div>
-      </article>
+        <article class="row" data-cat="minecraft">
+          <div>
+            <div class="row-top"><h3>Krylo Client</h3><span class="row-meta">5 OS Builds</span></div>
+            <p>Cross-platform custom launcher with KrimsConfig, KryloPlus badges, and anti-spoof Discord Rich Presence.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Minecraft</span>
+            <div class="row-links">
+              <a href="/projects/kryloclient">Details</a>
+              <a class="sec" href="https://github.com/Krylo-60/KryloClient/releases/tag/latest" target="_blank" rel="noopener">Download</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card" data-cat="platform">
-        <div>
-          <div class="card-top"><span class="tag">Developer API</span><span class="ver">v1.0</span></div>
-          <h2>Krims Agent API &amp; SKILL.md</h2>
-          <p>Scoped SHA-256 <code>krims_live_...</code> keys per Discord server so AI coding agents can manage servers safely.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/agent-api">View Project</a>
-          <a class="btn-sm ghost" href="https://api.krims-code.net" target="_blank" rel="noopener">API Portal &rarr;</a>
-        </div>
-      </article>
+        <article class="row" data-cat="minecraft">
+          <div>
+            <div class="row-top"><h3>KrimsConfig</h3><span class="row-meta">v1.13.0</span></div>
+            <p>Electric-cyan configuration and HUD framework built across 7 Minecraft versions from 1.8.9 to 26.4.1.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Minecraft</span>
+            <div class="row-links">
+              <a href="/projects/krimsconfig">Details</a>
+              <a class="sec" href="https://github.com/Krylo-60/KrimsConfig" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card" data-cat="discord">
-        <div>
-          <div class="card-top"><span class="tag">Discord Tooling</span><span class="ver">Utilities</span></div>
-          <h2>KryloDisc</h2>
-          <p>Dedicated Discord automation, verification, and community management utilities powering Krylo &amp; Krims servers.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/krylodisc">View Project</a>
-          <a class="btn-sm ghost" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord &rarr;</a>
-        </div>
-      </article>
+        <article class="row" data-cat="minecraft">
+          <div>
+            <div class="row-top"><h3>KryloPlus</h3><span class="row-meta">v2.7.1</span></div>
+            <p>In-game companion mod with custom menus, live Krylo K nametag &amp; Tab badges, and server status reporting.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Minecraft</span>
+            <div class="row-links">
+              <a href="/projects/kryloplus">Details</a>
+              <a class="sec" href="https://github.com/Krylo-60/KryloPlus" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card" data-cat="discord">
-        <div>
-          <div class="card-top"><span class="tag">Rich Presence</span><span class="ver">Zero Deps</span></div>
-          <h2>Krims Code RPC</h2>
-          <p>Live Discord Rich Presence for coding sessions &mdash; displays active workspace, file edits, elapsed timer, and clickable links.</p>
-        </div>
-        <div class="card-actions">
-          <a class="btn-sm primary" href="/projects/krims-rpc">View Project</a>
-          <a class="btn-sm ghost" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord &rarr;</a>
-        </div>
-      </article>
-    </div>
+        <article class="row" data-cat="minecraft">
+          <div>
+            <div class="row-top"><h3>KryloSMP Network</h3><span class="row-meta">Java + Bedrock</span></div>
+            <p>Crossplay survival multiplayer network with custom economy, crates, DiscordSRV sync &amp; bot integration.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Minecraft</span>
+            <div class="row-links">
+              <a href="/projects/krylosmp">Details</a>
+              <a class="sec" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="row" data-cat="platform">
+          <div>
+            <div class="row-top"><h3>Krims Automation Studio</h3><span class="row-meta">Phase 1</span></div>
+            <p>Visual workflow builder connecting Discord triggers, conditions, and automated actions across web and bot.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">APIs &amp; Tools</span>
+            <div class="row-links">
+              <a href="/projects/automation-studio">Details</a>
+              <a class="sec" href="https://www.krims-code.net/automations" target="_blank" rel="noopener">Launch</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="row" data-cat="discord">
+          <div>
+            <div class="row-top"><h3>1-Click Server Builder</h3><span class="row-meta">Templates</span></div>
+            <p>Build complete Discord servers with roles, categories &amp; voice hubs, or clone templates via /export-template.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Discord</span>
+            <div class="row-links">
+              <a href="/projects/server-builder">Details</a>
+              <a class="sec" href="https://builder.krims-code.net" target="_blank" rel="noopener">Open</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="row" data-cat="platform">
+          <div>
+            <div class="row-top"><h3>Krims Agent API</h3><span class="row-meta">v1.0</span></div>
+            <p>Scoped SHA-256 <code>krims_live_...</code> keys per server so AI coding agents can manage Discord safely.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">APIs &amp; Tools</span>
+            <div class="row-links">
+              <a href="/projects/agent-api">Details</a>
+              <a class="sec" href="https://api.krims-code.net" target="_blank" rel="noopener">Portal</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="row" data-cat="discord">
+          <div>
+            <div class="row-top"><h3>KryloDisc</h3><span class="row-meta">Utilities</span></div>
+            <p>Dedicated Discord automation, verification &amp; community management utilities across Krylo &amp; Krims servers.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Discord</span>
+            <div class="row-links">
+              <a href="/projects/krylodisc">Details</a>
+              <a class="sec" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="row" data-cat="discord">
+          <div>
+            <div class="row-top"><h3>Krims Code RPC</h3><span class="row-meta">Zero Deps</span></div>
+            <p>Live Discord Rich Presence for coding sessions showing active workspace, elapsed timer, and quick links.</p>
+          </div>
+          <div class="row-foot">
+            <span class="cat-label">Discord</span>
+            <div class="row-links">
+              <a href="/projects/krims-rpc">Details</a>
+              <a class="sec" href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="empty-state" id="empty-state">No projects match your filter. Try clearing the search box.</div>
+      </div>
+    </section>
 
     <footer>
-      <span>Krims Code Studio &bull; Built &amp; Owned by Krylo</span>
+      <span>&copy; 2027 Krims Code Studio &bull; Built by Krishiv P B (Krylo)</span>
       <div class="foot-links">
-        <a href="/projects/kryloclient">Krylo Client</a>
+        <a href="/projects/kushu-client">Keshav Client</a>
+        <a href="/projects/keshavmc">KeshavMC</a>
+        <a href="/projects/kushu-store">Store</a>
         <a href="/videos">Trailers</a>
-        <a href="https://discord.com/invite/S6eZp5nKs5" target="_blank" rel="noopener">Discord HQ</a>
+        <a href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Discord</a>
       </div>
     </footer>
   </main>
@@ -359,26 +485,27 @@
   <script>
     const tabs = document.querySelectorAll('.tab');
     const search = document.getElementById('project-search');
-    const cards = document.querySelectorAll('#project-grid .card');
+    const cards = document.querySelectorAll('#project-grid .row');
+    const empty = document.getElementById('empty-state');
     let activeCat = 'all';
 
     function filterCards() {
       const q = (search.value || '').trim().toLowerCase();
+      let shown = 0;
       cards.forEach((c) => {
-        const catOk = activeCat === 'all' || c.dataset.cat === activeCat;
-        const textOk = !q || c.textContent.toLowerCase().includes(q);
-        c.style.display = catOk && textOk ? '' : 'none';
+        const ok = (activeCat === 'all' || c.dataset.cat === activeCat) && (!q || c.textContent.toLowerCase().includes(q));
+        c.style.display = ok ? '' : 'none';
+        if (ok) shown++;
       });
+      empty.style.display = shown === 0 ? 'block' : 'none';
     }
 
-    tabs.forEach((t) => {
-      t.addEventListener('click', () => {
-        tabs.forEach((x) => x.classList.remove('active'));
-        t.classList.add('active');
-        activeCat = t.dataset.cat;
-        filterCards();
-      });
-    });
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.classList.remove('active'));
+      t.classList.add('active');
+      activeCat = t.dataset.cat;
+      filterCards();
+    }));
     search.addEventListener('input', filterCards);
   </script>
   <script src="/bgMusic.js" defer></script>
