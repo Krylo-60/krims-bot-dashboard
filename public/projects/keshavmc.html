@@ -315,9 +315,10 @@
             <button class="cape-btn" data-anim="run">Run</button>
             <button class="cape-btn" data-anim="pause">Pause</button>
           </div>
-          <p style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;font-weight:600;">3D Keshav Cape on Back:</p>
+          <p style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;font-weight:600;">3D Cape on Back:</p>
           <div class="cape-picker">
-            <button class="cape-btn active" data-cape="none">No Cape</button>
+            <button class="cape-btn active" data-cape="mojang">MC Cape</button>
+            <button class="cape-btn" data-cape="none">No Cape</button>
             <button class="cape-btn" data-cape="electric">Electric</button>
             <button class="cape-btn" data-cape="midnight">Midnight</button>
             <button class="cape-btn" data-cape="obsidian">Obsidian</button>
@@ -447,7 +448,8 @@
 
     // 3D spinning SkinViewer (NameMC-style!)
     let viewer = null;
-    let currentCape = 'none';
+    let currentCape = 'mojang';
+    let currentMojangCapeUrl = null;
     const capeTextureCache = {};
 
     function makeCapeDataUrl(style) {
@@ -515,6 +517,8 @@
       if (!v) return;
       if (style === 'none') {
         v.loadCape(null);
+      } else if (style === 'mojang') {
+        v.loadCape(currentMojangCapeUrl || null);
       } else {
         v.loadCape(makeCapeDataUrl(style));
       }
@@ -609,11 +613,28 @@
         document.getElementById('mini-raw').src = `https://vzge.me/skin/${rawUuid}`;
         document.getElementById('download-skin').href = `https://vzge.me/skin/${rawUuid}`;
         document.getElementById('profile-result').style.display = 'grid';
+        // Fetch real official Mojang cape & exact skin model (slim/classic) via CORS-friendly minetools
+        currentMojangCapeUrl = null;
+        let skinUrl = `https://vzge.me/skin/${rawUuid}`;
+        let skinModel = 'auto-detect';
+        try {
+          const profRes = await fetch(`https://api.minetools.eu/profile/${rawUuid}`);
+          const prof = await profRes.json();
+          const tex = prof?.decoded?.textures;
+          if (tex?.SKIN?.url) {
+            skinUrl = tex.SKIN.url.replace(/^http:\/\//, 'https://');
+            skinModel = tex.SKIN?.metadata?.model === 'slim' ? 'slim' : 'default';
+          }
+          if (tex?.CAPE?.url) {
+            currentMojangCapeUrl = tex.CAPE.url.replace(/^http:\/\//, 'https://');
+          }
+        } catch {}
+
         const v = ensureViewer();
         if (v) {
           document.getElementById('skin-3d-canvas').style.display = 'block';
           document.getElementById('skin-body').style.display = 'none';
-          v.loadSkin(`https://vzge.me/skin/${rawUuid}`);
+          v.loadSkin(skinUrl, { model: skinModel });
           applyCape3D(currentCape);
         } else {
           document.getElementById('skin-3d-canvas').style.display = 'none';
