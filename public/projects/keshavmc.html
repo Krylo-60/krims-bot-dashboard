@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="/projects/kushu-logo.png" />
+  <link rel="icon" type="image/png" href="/projects/keshav-logo.png" />
   <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.1/bundles/skinview3d.bundle.js"></script>
   <style>
     :root {
@@ -252,14 +252,14 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="/projects/kushu-client">
-        <img src="/projects/kushu-logo.png" alt="Keshav Client" style="width:28px;height:28px;object-fit:contain;" />
+      <a class="brand" href="/projects/keshav-client">
+        <img src="/projects/keshav-logo.png" alt="Keshav Client" style="width:28px;height:28px;object-fit:contain;" />
         <span>KESHAVMC</span>
       </a>
       <nav class="nav-links">
-        <a href="/projects/kushu-client">Client</a>
+        <a href="/projects/keshav-client">Client</a>
         <a href="/projects/keshavmc" class="active">KeshavMC</a>
-        <a href="/projects/kushu-store">Store</a>
+        <a href="/projects/keshav-store">Store</a>
         <a href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Discord</a>
       </nav>
       <span class="pill-free">100% Free Lookup</span>
@@ -344,7 +344,7 @@
 
           <div class="action-row">
             <a class="btn-primary" id="download-skin" href="#" target="_blank" rel="noopener">Download Skin PNG</a>
-            <a class="btn-ghost" href="/projects/kushu-store">Get Free Capes</a>
+            <a class="btn-ghost" href="/projects/keshav-store">Get Free Capes</a>
             <a class="btn-ghost" href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Join Discord</a>
           </div>
 
@@ -385,7 +385,7 @@
 
       <div class="card server-card" id="server-result" style="display:none;">
         <div class="srv-head">
-          <img class="srv-icon" id="srv-icon" src="/projects/kushu-logo.png" alt="Server icon" />
+          <img class="srv-icon" id="srv-icon" src="/projects/keshav-logo.png" alt="Server icon" />
           <div>
             <h2 id="srv-host">—</h2>
             <div id="srv-status" style="font-size:0.86rem;font-weight:700;">—</div>
@@ -412,8 +412,8 @@
     <footer>
       <span>&copy; 2027 Keshav Client &bull; Free Minecraft Lookup Tool</span>
       <div style="display:flex;gap:18px;">
-        <a href="/projects/kushu-client">Modpacks</a>
-        <a href="/projects/kushu-store">Free Store</a>
+        <a href="/projects/keshav-client">Modpacks</a>
+        <a href="/projects/keshav-store">Free Store</a>
         <a href="https://discord.gg/furh3ueV6Y" target="_blank" rel="noopener">Discord</a>
       </div>
     </footer>
@@ -655,7 +655,7 @@
         const st = document.getElementById('srv-status');
         st.textContent = d.online ? 'ONLINE' : 'OFFLINE';
         st.style.color = d.online ? 'var(--green)' : 'var(--red)';
-        document.getElementById('srv-icon').src = d.icon || '/projects/kushu-logo.png';
+        document.getElementById('srv-icon').src = d.icon || '/projects/keshav-logo.png';
         document.getElementById('srv-motd').textContent = (d.motd?.clean || ['No MOTD returned']).join('\n');
         document.getElementById('srv-players').textContent = d.online ? `${d.players?.online ?? 0} / ${d.players?.max ?? 0}` : '0';
         document.getElementById('srv-version').textContent = d.version || '—';
