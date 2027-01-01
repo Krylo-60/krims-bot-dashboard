@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/projects/kushu-logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.1/bundles/skinview3d.bundle.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -303,12 +304,18 @@
 
       <div class="profile-grid" id="profile-result" style="display:none;">
         <div class="card">
-          <div class="render-stage">
-            <img class="skin-body" id="skin-body" src="" alt="Player body render" />
-            <div class="cape-overlay" id="cape-overlay" style="display:none;"></div>
-            <span class="cape-label" id="cape-label" style="display:none;"></span>
+          <div class="render-stage" id="render-stage" style="height:340px;">
+            <canvas id="skin-3d-canvas" style="width:100%;height:100%;cursor:grab;"></canvas>
+            <img class="skin-body" id="skin-body" src="" alt="Player body render" style="display:none;" />
+            <span style="position:absolute;bottom:8px;left:12px;font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);pointer-events:none;z-index:4;">Drag to spin 360&deg; &bull; Scroll to zoom</span>
           </div>
-          <p style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;font-weight:600;">Try Keshav HD Cape Preview:</p>
+          <div style="display:flex;gap:6px;margin-bottom:10px;justify-content:center;">
+            <button class="cape-btn active" data-anim="walk">Walk</button>
+            <button class="cape-btn" data-anim="idle">Idle</button>
+            <button class="cape-btn" data-anim="run">Run</button>
+            <button class="cape-btn" data-anim="pause">Pause</button>
+          </div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;font-weight:600;">3D Keshav Cape on Back:</p>
           <div class="cape-picker">
             <button class="cape-btn active" data-cape="none">No Cape</button>
             <button class="cape-btn" data-cape="electric">Electric</button>
@@ -438,42 +445,100 @@
       });
     });
 
-    // Cape preview styles
-    const CAPES = {
-      none: null,
-      electric: {
-        label: 'Electric Cape',
-        bg: 'linear-gradient(160deg,#2563eb,#06b6d4)',
-        html: '<img src="/projects/kushu-logo.png" alt="" style="width:40px;height:40px;object-fit:contain;" />',
-      },
-      midnight: {
-        label: 'Midnight Spark',
-        bg: 'linear-gradient(160deg,#050914,#1d4ed8 65%,#38bdf8)',
-        html: '<span style="font-size:1.7rem;color:#fff;">&#10022;</span>',
-      },
-      obsidian: {
-        label: 'Obsidian K',
-        bg: 'linear-gradient(160deg,#020617,#0f172a 60%,#1e3a8a)',
-        html: '<img src="/projects/kushu-logo.png" alt="" style="width:40px;height:40px;object-fit:contain;filter:brightness(1.15);" />',
-      },
-    };
-    const capeOverlay = document.getElementById('cape-overlay');
-    const capeLabel = document.getElementById('cape-label');
-    document.querySelectorAll('.cape-btn').forEach((btn) => {
+    // 3D spinning SkinViewer (NameMC-style!)
+    let viewer = null;
+    let currentCape = 'none';
+    const capeTextureCache = {};
+
+    function makeCapeDataUrl(style) {
+      if (capeTextureCache[style]) return capeTextureCache[style];
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 32;
+      const ctx = c.getContext('2d');
+      // Minecraft cape UV: front/back faces are [1..11, 1..17] (10x16) and [12..22, 1..17]
+      const grad = ctx.createLinearGradient(0, 0, 0, 17);
+      if (style === 'electric') {
+        grad.addColorStop(0, '#2563eb');
+        grad.addColorStop(1, '#06b6d4');
+      } else if (style === 'midnight') {
+        grad.addColorStop(0, '#050914');
+        grad.addColorStop(0.65, '#1d4ed8');
+        grad.addColorStop(1, '#38bdf8');
+      } else {
+        grad.addColorStop(0, '#020617');
+        grad.addColorStop(0.6, '#0f172a');
+        grad.addColorStop(1, '#1e3a8a');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 32);
+      // Draw crisp centered emblem on the back face (x=1..11, y=1..17)
+      ctx.fillStyle = '#ffffff';
+      if (style === 'midnight') {
+        ctx.fillRect(5, 6, 2, 6);
+        ctx.fillRect(3, 8, 6, 2);
+      } else {
+        ctx.fillStyle = style === 'obsidian' ? '#38bdf8' : '#e0f2fe';
+        ctx.fillRect(3, 5, 2, 8);
+        ctx.fillRect(5, 8, 2, 2);
+        ctx.fillRect(7, 5, 2, 3);
+        ctx.fillRect(7, 10, 2, 3);
+      }
+      capeTextureCache[style] = c.toDataURL('image/png');
+      return capeTextureCache[style];
+    }
+
+    function ensureViewer() {
+      if (viewer) return viewer;
+      if (typeof skinview3d === 'undefined') return null;
+      const canvas = document.getElementById('skin-3d-canvas');
+      try {
+        viewer = new skinview3d.SkinViewer({
+          canvas,
+          width: 276,
+          height: 336,
+        });
+        viewer.autoRotate = true;
+        viewer.autoRotateSpeed = 0.65;
+        viewer.zoom = 0.88;
+        viewer.animation = new skinview3d.WalkingAnimation();
+        viewer.animation.speed = 0.6;
+        return viewer;
+      } catch {
+        return null;
+      }
+    }
+
+    function applyCape3D(style) {
+      currentCape = style;
+      const v = ensureViewer();
+      if (!v) return;
+      if (style === 'none') {
+        v.loadCape(null);
+      } else {
+        v.loadCape(makeCapeDataUrl(style));
+      }
+    }
+
+    document.querySelectorAll('[data-cape]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.cape-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('[data-cape]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        const c = CAPES[btn.dataset.cape];
-        if (!c) {
-          capeOverlay.style.display = 'none';
-          capeLabel.style.display = 'none';
-        } else {
-          capeOverlay.style.background = c.bg;
-          capeOverlay.innerHTML = c.html;
-          capeOverlay.style.display = 'flex';
-          capeLabel.textContent = c.label;
-          capeLabel.style.display = 'block';
-        }
+        applyCape3D(btn.dataset.cape);
+      });
+    });
+
+    document.querySelectorAll('[data-anim]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-anim]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const v = ensureViewer();
+        if (!v) return;
+        const a = btn.dataset.anim;
+        if (a === 'walk') { v.animation = new skinview3d.WalkingAnimation(); v.animation.speed = 0.6; v.autoRotate = true; }
+        else if (a === 'run') { v.animation = new skinview3d.RunningAnimation(); v.animation.speed = 0.9; v.autoRotate = true; }
+        else if (a === 'idle') { v.animation = new skinview3d.IdleAnimation(); v.autoRotate = true; }
+        else { v.animation = null; v.autoRotate = false; }
       });
     });
 
@@ -544,6 +609,16 @@
         document.getElementById('mini-raw').src = `https://vzge.me/skin/${rawUuid}`;
         document.getElementById('download-skin').href = `https://vzge.me/skin/${rawUuid}`;
         document.getElementById('profile-result').style.display = 'grid';
+        const v = ensureViewer();
+        if (v) {
+          document.getElementById('skin-3d-canvas').style.display = 'block';
+          document.getElementById('skin-body').style.display = 'none';
+          v.loadSkin(`https://vzge.me/skin/${rawUuid}`);
+          applyCape3D(currentCape);
+        } else {
+          document.getElementById('skin-3d-canvas').style.display = 'none';
+          document.getElementById('skin-body').style.display = 'block';
+        }
         saveRecent(p.username, uuid);
       } catch {
         showErr('Could not reach the Minecraft profile API right now.');
